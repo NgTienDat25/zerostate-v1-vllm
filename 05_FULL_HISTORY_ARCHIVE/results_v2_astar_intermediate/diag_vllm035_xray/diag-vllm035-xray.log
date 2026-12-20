@@ -1,0 +1,35 @@
+[{"stream_name":"stderr","time":8.72271732,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.722763149,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.722767704,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.722770368,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.34458696,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.344616321,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.344624608,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.344627199,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.689604265,"data":"2xT4 VERIFIED: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":23.214693093,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":23.214719532,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":23.214725443,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":23.214729778,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":23.417368751,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":23.417406711,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":23.417410853,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":23.417413669,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":23.417416623,"data":"\n"}
+,{"stream_name":"stderr","time":23.417418963,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":23.417422627,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":23.417440808,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":23.417445837,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":25.107177175,"data":"[DIAG] Installing vLLM 0.35.0 into /tmp/vllm_v1_pkg (--no-deps)...\n"}
+,{"stream_name":"stdout","time":25.309838297,"data":"[DIAG] Installing vLLM 0.35.0 into /tmp/vllm_v1_pkg (--no-deps)...\n"}
+,{"stream_name":"stdout","time":101.760862617,"data":"[DIAG] Wrote /kaggle/working/vllm035_xray.json (57,278 bytes)\n"}
+,{"stream_name":"stdout","time":101.96463258,"data":"[DIAG] Wrote /kaggle/working/vllm035_xray.json (57,278 bytes)\n"}
+,{"stream_name":"stderr","time":109.780209205,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":109.780241445,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":109.93458596,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":109.934628315,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":110.71553145,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":110.791462143,"data":"[NbConvertApp] Writing 8528 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":113.494592997,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":114.019910957,"data":"[NbConvertApp] Writing 286729 bytes to __results__.html\n"}
+]

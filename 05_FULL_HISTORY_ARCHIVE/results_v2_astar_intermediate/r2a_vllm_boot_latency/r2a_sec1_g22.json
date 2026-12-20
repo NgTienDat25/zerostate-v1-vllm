@@ -1,0 +1,576 @@
+{
+  "vllm_env": {
+    "installed": true,
+    "vllm_version": "0.35.0",
+    "core_imported": false,
+    "error": "vllm.v1.core import error: ModuleNotFoundError: No module named 'pybase64'"
+  },
+  "tier1_t4_boot_probes": [
+    {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "backend": "TRITON_ATTN",
+      "returncode": 1,
+      "elapsed_sec": 4.5,
+      "status": "boot_failed",
+      "parsed_boot": null,
+      "block_size_log_lines": [],
+      "stderr_tail": "package__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 13, in <module>\n    from vllm.config import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/__init__.py\", line 27, in <module>\n    from vllm.config.model import (\n    ...<4 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/model.py\", line 16, in <module>\n    from vllm.config.multimodal import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/multimodal.py\", line 10, in <module>\n    import pybase64\nModuleNotFoundError: No module named 'pybase64'"
+    },
+    {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "backend": "XFORMERS",
+      "returncode": 1,
+      "elapsed_sec": 2.6,
+      "status": "boot_failed",
+      "parsed_boot": null,
+      "block_size_log_lines": [],
+      "stderr_tail": "package__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 13, in <module>\n    from vllm.config import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/__init__.py\", line 27, in <module>\n    from vllm.config.model import (\n    ...<4 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/model.py\", line 16, in <module>\n    from vllm.config.multimodal import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/multimodal.py\", line 10, in <module>\n    import pybase64\nModuleNotFoundError: No module named 'pybase64'"
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "backend": "TRITON_ATTN",
+      "returncode": 1,
+      "elapsed_sec": 2.7,
+      "status": "boot_failed",
+      "parsed_boot": null,
+      "block_size_log_lines": [],
+      "stderr_tail": "package__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 13, in <module>\n    from vllm.config import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/__init__.py\", line 27, in <module>\n    from vllm.config.model import (\n    ...<4 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/model.py\", line 16, in <module>\n    from vllm.config.multimodal import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/multimodal.py\", line 10, in <module>\n    import pybase64\nModuleNotFoundError: No module named 'pybase64'"
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "backend": "XFORMERS",
+      "returncode": 1,
+      "elapsed_sec": 2.6,
+      "status": "boot_failed",
+      "parsed_boot": null,
+      "block_size_log_lines": [],
+      "stderr_tail": "package__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 13, in <module>\n    from vllm.config import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/__init__.py\", line 27, in <module>\n    from vllm.config.model import (\n    ...<4 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/model.py\", line 16, in <module>\n    from vllm.config.multimodal import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/multimodal.py\", line 10, in <module>\n    import pybase64\nModuleNotFoundError: No module named 'pybase64'"
+    }
+  ],
+  "blockpool_3workload_traces": {
+    "granite_fp32_mamba": {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "kv_pool_budget_mib": 7737.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "trace_engine": "exact_python_lru_simulator",
+            "upstream_blockpool_imported": false,
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+            "block_size": 1040,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 952,
+            "max_logical_blocks": 95,
+            "effective_kv_tokens": 98800,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 72.9
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 53.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "shifted_multiturn_45238": {
+              "hit_rate_pct": 38.06,
+              "fragmentation_waste_pct": 27.2,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "reordered_rag_longbench": {
+              "hit_rate_pct": 1.02,
+              "fragmentation_waste_pct": 19.67,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "trace_engine": "exact_python_lru_simulator",
+            "upstream_blockpool_imported": false,
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+            "block_size": 16,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 955,
+            "max_logical_blocks": 95,
+            "effective_kv_tokens": 1520,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 72.9
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "hit_rate_pct": 5.64,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 497,
+              "max_concurrent_seqs": 4,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "shifted_multiturn_45238": {
+              "hit_rate_pct": 1.01,
+              "fragmentation_waste_pct": 0.82,
+              "preemptions": 500,
+              "max_concurrent_seqs": 3,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "reordered_rag_longbench": {
+              "hit_rate_pct": 9.47,
+              "fragmentation_waste_pct": 0.4,
+              "preemptions": 500,
+              "max_concurrent_seqs": 1,
+              "trace_engine": "exact_python_lru_simulator"
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "trace_engine": "exact_python_lru_simulator",
+            "upstream_blockpool_imported": false,
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 57115,
+            "max_logical_blocks": 57115,
+            "effective_kv_tokens": 913840,
+            "scratchpad_mib": 583.17,
+            "centroid_reserved_mib": 14.38,
+            "mamba_page_mib_all_layers": 72.9
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "shifted_multiturn_45238": {
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "reordered_rag_longbench": {
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 9.25,
+      "capacity_gain_zerostate_vs_all_x": 601.21
+    },
+    "granite_fp16_mamba": {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "kv_pool_budget_mib": 7737.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "trace_engine": "exact_python_lru_simulator",
+            "upstream_blockpool_imported": false,
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+            "block_size": 528,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 1875,
+            "max_logical_blocks": 187,
+            "effective_kv_tokens": 98736,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 36.9
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 31.85,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "shifted_multiturn_45238": {
+              "hit_rate_pct": 39.84,
+              "fragmentation_waste_pct": 16.83,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "reordered_rag_longbench": {
+              "hit_rate_pct": 6.25,
+              "fragmentation_waste_pct": 11.31,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "trace_engine": "exact_python_lru_simulator",
+            "upstream_blockpool_imported": false,
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+            "block_size": 16,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 1887,
+            "max_logical_blocks": 188,
+            "effective_kv_tokens": 3008,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 36.9
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "hit_rate_pct": 16.45,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 401,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "shifted_multiturn_45238": {
+              "hit_rate_pct": 6.39,
+              "fragmentation_waste_pct": 0.58,
+              "preemptions": 499,
+              "max_concurrent_seqs": 7,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "reordered_rag_longbench": {
+              "hit_rate_pct": 7.05,
+              "fragmentation_waste_pct": 0.35,
+              "preemptions": 499,
+              "max_concurrent_seqs": 2,
+              "trace_engine": "exact_python_lru_simulator"
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "trace_engine": "exact_python_lru_simulator",
+            "upstream_blockpool_imported": false,
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 59414,
+            "max_logical_blocks": 59414,
+            "effective_kv_tokens": 950624,
+            "scratchpad_mib": 295.17,
+            "centroid_reserved_mib": 14.96,
+            "mamba_page_mib_all_layers": 36.9
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "shifted_multiturn_45238": {
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "reordered_rag_longbench": {
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 9.63,
+      "capacity_gain_zerostate_vs_all_x": 316.03
+    },
+    "qwen35_fp32_gdn": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "kv_pool_budget_mib": 5166.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "trace_engine": "exact_python_lru_simulator",
+            "upstream_blockpool_imported": false,
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+            "block_size": 528,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 313,
+            "max_logical_blocks": 78,
+            "effective_kv_tokens": 41184,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 49.12
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 31.85,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "shifted_multiturn_45238": {
+              "hit_rate_pct": 4.53,
+              "fragmentation_waste_pct": 16.83,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "reordered_rag_longbench": {
+              "hit_rate_pct": 4.24,
+              "fragmentation_waste_pct": 11.31,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "trace_engine": "exact_python_lru_simulator",
+            "upstream_blockpool_imported": false,
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+            "block_size": 16,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 315,
+            "max_logical_blocks": 78,
+            "effective_kv_tokens": 1248,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 49.12
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "hit_rate_pct": 2.28,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 498,
+              "max_concurrent_seqs": 3,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "shifted_multiturn_45238": {
+              "hit_rate_pct": 0.77,
+              "fragmentation_waste_pct": 0.98,
+              "preemptions": 500,
+              "max_concurrent_seqs": 3,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "reordered_rag_longbench": {
+              "hit_rate_pct": 9.84,
+              "fragmentation_waste_pct": 0.32,
+              "preemptions": 500,
+              "max_concurrent_seqs": 1,
+              "trace_engine": "exact_python_lru_simulator"
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "trace_engine": "exact_python_lru_simulator",
+            "upstream_blockpool_imported": false,
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 9517,
+            "max_logical_blocks": 9517,
+            "effective_kv_tokens": 152272,
+            "scratchpad_mib": 393.0,
+            "centroid_reserved_mib": 14.09,
+            "mamba_page_mib_all_layers": 49.12
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "shifted_multiturn_45238": {
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "reordered_rag_longbench": {
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 3.7,
+      "capacity_gain_zerostate_vs_all_x": 122.01
+    },
+    "ref_51250_784tok": {
+      "model_id": "Qwen/Qwen3.5-MoE-Ref51250",
+      "kv_pool_budget_mib": 5166.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "trace_engine": "exact_python_lru_simulator",
+            "upstream_blockpool_imported": false,
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+            "block_size": 784,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 210,
+            "max_logical_blocks": 52,
+            "effective_kv_tokens": 40768,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 73.12
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 38.95,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "shifted_multiturn_45238": {
+              "hit_rate_pct": 1.77,
+              "fragmentation_waste_pct": 22.44,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "reordered_rag_longbench": {
+              "hit_rate_pct": 1.0,
+              "fragmentation_waste_pct": 16.02,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "trace_engine": "exact_python_lru_simulator",
+            "upstream_blockpool_imported": false,
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+            "block_size": 16,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 211,
+            "max_logical_blocks": 52,
+            "effective_kv_tokens": 832,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 73.12
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 499,
+              "max_concurrent_seqs": 2,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "shifted_multiturn_45238": {
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 1.26,
+              "preemptions": 500,
+              "max_concurrent_seqs": 1,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "reordered_rag_longbench": {
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 0.0,
+              "preemptions": 500,
+              "max_concurrent_seqs": 0,
+              "trace_engine": "exact_python_lru_simulator"
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "trace_engine": "exact_python_lru_simulator",
+            "upstream_blockpool_imported": false,
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 9134,
+            "max_logical_blocks": 9134,
+            "effective_kv_tokens": 146144,
+            "scratchpad_mib": 585.0,
+            "centroid_reserved_mib": 13.52,
+            "mamba_page_mib_all_layers": 73.12
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "shifted_multiturn_45238": {
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            },
+            "reordered_rag_longbench": {
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8,
+              "trace_engine": "exact_python_lru_simulator"
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 3.58,
+      "capacity_gain_zerostate_vs_all_x": 175.65
+    }
+  }
+}

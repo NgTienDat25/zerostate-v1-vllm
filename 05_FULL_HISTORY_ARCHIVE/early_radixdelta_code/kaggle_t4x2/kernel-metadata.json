@@ -1,0 +1,16 @@
+{
+  "id": "khiphmminhxxx/radixdelta-qwen35-gate1-t4x2",
+  "title": "RadixDelta Qwen35 Gate1 T4x2",
+  "code_file": "radixdelta_qwen35_t4x2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

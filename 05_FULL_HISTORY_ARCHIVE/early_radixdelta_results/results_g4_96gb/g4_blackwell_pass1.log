@@ -1,0 +1,52 @@
+WARNING:fla.utils.env:Detected NVIDIA Blackwell (sm120) with Triton 3.8.0. Triton 3.9.0 or newer is recommended for Hopper and Blackwell. Please consider upgrading Triton.
+
+============================================================================================
+PART 1: BLACKWELL sm_120 MONOID-SPLICE BENCHMARK (FP8 / BF16 / FP32) & 32K STABILITY
+============================================================================================
+  prune= 0% B= 1 | FP32=  30.4us (0.73ms/24L) | BF16-Triton= 14.3us (2.12x, err=0.0022) | FP8-Triton= 14.6us (2.08x, err=0.0351)
+  prune= 0% B= 4 | FP32=  57.6us (1.38ms/24L) | BF16-Triton= 20.9us (2.76x, err=0.0022) | FP8-Triton= 20.3us (2.84x, err=0.0352)
+  prune= 0% B= 8 | FP32=  84.6us (2.03ms/24L) | BF16-Triton= 32.2us (2.62x, err=0.0022) | FP8-Triton= 31.6us (2.68x, err=0.0352)
+  prune= 0% B=16 | FP32= 146.3us (3.51ms/24L) | BF16-Triton= 54.1us (2.70x, err=0.0022) | FP8-Triton= 52.0us (2.81x, err=0.0352)
+  prune=50% B= 1 | FP32=  24.5us (0.59ms/24L) | BF16-Triton= 14.4us (1.71x, err=0.0021) | FP8-Triton= 13.6us (1.80x, err=0.0337)
+  prune=50% B= 4 | FP32=  50.7us (1.22ms/24L) | BF16-Triton= 17.3us (2.93x, err=0.0021) | FP8-Triton= 17.1us (2.96x, err=0.0337)
+  prune=50% B= 8 | FP32=  77.4us (1.86ms/24L) | BF16-Triton= 24.5us (3.15x, err=0.0021) | FP8-Triton= 25.0us (3.09x, err=0.0338)
+  prune=50% B=16 | FP32= 118.1us (2.83ms/24L) | BF16-Triton= 42.3us (2.79x, err=0.0021) | FP8-Triton= 43.9us (2.69x, err=0.0338)
+  prune=60% B= 1 | FP32=  25.1us (0.60ms/24L) | BF16-Triton= 13.1us (1.91x, err=0.0021) | FP8-Triton= 13.9us (1.80x, err=0.0332)
+  prune=60% B= 4 | FP32=  49.8us (1.20ms/24L) | BF16-Triton= 16.6us (2.99x, err=0.0021) | FP8-Triton= 17.8us (2.80x, err=0.0331)
+  prune=60% B= 8 | FP32=  67.9us (1.63ms/24L) | BF16-Triton= 22.9us (2.96x, err=0.0021) | FP8-Triton= 23.0us (2.95x, err=0.0332)
+  prune=60% B=16 | FP32= 105.2us (2.53ms/24L) | BF16-Triton= 38.9us (2.70x, err=0.0021) | FP8-Triton= 42.5us (2.48x, err=0.0332)
+  32K Stability L= 4096 ( 8 chunks) | FP32=2.94e-03 | BF16=0.0034 | FP8-Clamped-Triton=0.0285 | FP8-Unclamped=0.0276 | Pruned=28.1%
+  32K Stability L= 8192 (16 chunks) | FP32=2.95e-03 | BF16=0.0034 | FP8-Clamped-Triton=0.0285 | FP8-Unclamped=0.0276 | Pruned=28.1%
+  32K Stability L=16384 (32 chunks) | FP32=2.94e-03 | BF16=0.0034 | FP8-Clamped-Triton=0.0285 | FP8-Unclamped=0.0275 | Pruned=28.1%
+  32K Stability L=32768 (64 chunks) | FP32=2.95e-03 | BF16=0.0034 | FP8-Clamped-Triton=0.0284 | FP8-Unclamped=0.0276 | Pruned=28.1%
+  [32K Weyl Witness d=128] 1-step: Unclamped=0.999934 vs Clamped=0.999934 | 64-step (32K): Unclamped=0.9937 vs Clamped=0.993658
+
+============================================================================================
+BLACKWELL G4 96GB REAL-WEIGHT BENCHMARK: Qwen/Qwen3.5-4B
+============================================================================================
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:140: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[Loaded Qwen/Qwen3.5-4B in 46.7s] Model VRAM=8.49 GB
+/tmp/ipykernel_215903/3356307082.py:538: UserWarning: torch.linalg.svd: During SVD computation with the selected cusolver driver, batches 3, 24 failed to converge. A more accurate method will be used to compute the SVD as a fallback. Check doc at https://pytorch.org/docs/stable/generated/torch.linalg.svd.html (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/cuda/linalg/BatchLinearAlgebraLib.cpp:693.)
+  sn = torch.linalg.matrix_norm(Phi_f32, ord=2)
+  [Qwen3.5-4B] L= 4096 B= 1 | Full=151.84ms (26975.8 tok/s, 14.86GB) | NaiveCopy=114.72ms (14.68GB) | DeltaBlend=119.07ms (34398.6 tok/s, 14.39GB) | Speedup=1.28x vs Full / 0.96x vs Copy
+  [Qwen3.5-4B] L= 4096 B= 4 | Full=651.66ms (25141.8 tok/s, 17.49GB) | NaiveCopy=496.46ms (16.73GB) | DeltaBlend=165.94ms (98732.5 tok/s, 15.55GB) | Speedup=3.93x vs Full / 2.99x vs Copy
+  [Qwen3.5-4B] L= 4096 B= 8 | Full=1317.76ms (24866.4 tok/s, 20.99GB) | NaiveCopy=1003.58ms (19.48GB) | DeltaBlend=299.7ms (109336.5 tok/s, 17.12GB) | Speedup=4.4x vs Full / 3.35x vs Copy
+  [Qwen3.5-4B] L= 4096 B=16 | Full=2634.03ms (24880.5 tok/s, 28.0GB) | NaiveCopy=2003.17ms (24.97GB) | DeltaBlend=589.52ms (111169.2 tok/s, 20.26GB) | Speedup=4.47x vs Full / 3.4x vs Copy
+  [Qwen3.5-4B] L= 8192 B= 1 | Full=320.35ms (25568.9 tok/s, 15.8GB) | NaiveCopy=266.15ms (15.43GB) | DeltaBlend=158.06ms (51823.5 tok/s, 14.84GB) | Speedup=2.03x vs Full / 1.68x vs Copy
+  [Qwen3.5-4B] L= 8192 B= 4 | Full=1342.01ms (24414.1 tok/s, 20.89GB) | NaiveCopy=1126.34ms (19.39GB) | DeltaBlend=333.01ms (98387.9 tok/s, 17.03GB) | Speedup=4.03x vs Full / 3.38x vs Copy
+  [Qwen3.5-4B] L= 8192 B= 8 | Full=2685.84ms (24397.6 tok/s, 27.7GB) | NaiveCopy=2252.56ms (24.69GB) | DeltaBlend=646.31ms (101388.1 tok/s, 19.97GB) | Speedup=4.16x vs Full / 3.49x vs Copy
+  [Qwen3.5-4B] L= 8192 B=16 | Full=5367.3ms (24417.5 tok/s, 41.31GB) | NaiveCopy=4512.55ms (35.3GB) | DeltaBlend=1342.46ms (97623.6 tok/s, 25.85GB) | Speedup=4.0x vs Full / 3.36x vs Copy
+  [Qwen3.5-4B] L=16384 B= 1 | Full=692.14ms (23671.5 tok/s, 17.8GB) | NaiveCopy=701.05ms (17.06GB) | DeltaBlend=227.72ms (71948.0 tok/s, 15.89GB) | Speedup=3.04x vs Full / 3.08x vs Copy
+  [Qwen3.5-4B] L=16384 B= 4 | Full=2777.0ms (23599.6 tok/s, 27.86GB) | NaiveCopy=2735.13ms (24.87GB) | DeltaBlend=785.25ms (83458.7 tok/s, 20.14GB) | Speedup=3.54x vs Full / 3.48x vs Copy
+  [Qwen3.5-4B] L=16384 B= 8 | Full=5567.65ms (23541.7 tok/s, 41.27GB) | NaiveCopy=5463.26ms (35.28GB) | DeltaBlend=1598.08ms (82018.2 tok/s, 25.82GB) | Speedup=3.48x vs Full / 3.42x vs Copy
+  [Qwen3.5-4B] L=16384 B=16 | Full=11214.11ms (23376.3 tok/s, 68.1GB) | NaiveCopy=11116.6ms (56.11GB) | DeltaBlend=3245.06ms (80782.5 tok/s, 37.19GB) | Speedup=3.46x vs Full / 3.43x vs Copy
+  [Qwen3.5-4B] L=32768 B= 1 | Full=1471.65ms (21762.7 tok/s, 21.73GB) | NaiveCopy=1971.51ms (20.23GB) | DeltaBlend=572.98ms (55895.7 tok/s, 17.88GB) | Speedup=2.57x vs Full / 3.44x vs Copy
+  [Qwen3.5-4B] L=32768 B= 4 | Full=5855.93ms (21876.6 tok/s, 41.25GB) | NaiveCopy=7350.5ms (35.22GB) | DeltaBlend=2061.48ms (62143.7 tok/s, 25.84GB) | Speedup=2.84x vs Full / 3.57x vs Copy
+  [Qwen3.5-4B] L=32768 B= 8 | Full=11835.51ms (21648.1 tok/s, 67.28GB) | NaiveCopy=15055.83ms (55.22GB) | DeltaBlend=4113.12ms (62292.4 tok/s, 36.44GB) | Speedup=2.88x vs Full / 3.66x vs Copy
+  [Qwen3.5-4B] L=32768 B=16 | Full=Nonems (None tok/s, NoneGB) | NaiveCopy=Nonems (NoneGB) | DeltaBlend=8250.97ms (62105.7 tok/s, 57.66GB) | Speedup=Nonex vs Full / Nonex vs Copy
+
+[Accuracy Verification on Qwen/Qwen3.5-4B] Mid-Chunk Permuted RAG (n=12) + 32K Long-Doc Retrieval (n=4)...

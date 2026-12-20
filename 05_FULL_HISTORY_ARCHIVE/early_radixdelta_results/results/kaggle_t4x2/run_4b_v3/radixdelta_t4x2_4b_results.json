@@ -1,0 +1,455 @@
+{
+  "project": "RadixDelta",
+  "timestamp_start": "2026-12-03T14:43:35Z",
+  "pytorch_version": "2.11.0+cu130",
+  "transformers_version": "5.20.2",
+  "gpus": [
+    {
+      "idx": 0,
+      "name": "Tesla T4",
+      "vram_gb": 14.56,
+      "sm": "SM75"
+    },
+    {
+      "idx": 1,
+      "name": "Tesla T4",
+      "vram_gb": 14.56,
+      "sm": "SM75"
+    }
+  ],
+  "experiments": {
+    "startup_gpu_self_check": {
+      "device": "cuda:0",
+      "adjoint_promote_root_A_rel_err": 2.0654546517562267e-07,
+      "adjoint_promote_root_B_rel_err": 2.0702415781670425e-07,
+      "adjoint_8branch_cascade_rel_err": 2.593551187146659e-07,
+      "gpu_cliff_k256_naive_fp8_err": Infinity,
+      "gpu_cliff_k256_clamp_bf16_tb_err": 9.436652183532715,
+      "gpu_cliff_k256_clamp_fp32_tb_err": 0.027187664061784744,
+      "passed": true
+    },
+    "exp4_radix_promote_tree": {
+      "qwen35_state_mib": 48.0,
+      "qwen35_l_max_tokens_fp16": 85.33,
+      "coalition_tree": {
+        "vllm_eager": {
+          "total_gdn_hbm_gib": 385.5,
+          "peak_gdn_vram_mib": 816.0
+        },
+        "replay_ssm_h16": {
+          "total_gdn_hbm_gib": 224.109,
+          "peak_gdn_vram_mib": 816.0
+        },
+        "single_node_greedy": {
+          "total_gdn_hbm_gib": 276.068,
+          "peak_gdn_vram_mib": 1513.3
+        },
+        "radix_promote_tree": {
+          "total_gdn_hbm_gib": 179.022,
+          "peak_gdn_vram_mib": 927.0
+        },
+        "offline_lb": {
+          "total_gdn_hbm_gib": 176.162,
+          "peak_gdn_vram_mib": 48.0
+        }
+      },
+      "beam_search_w16": {
+        "vllm_eager": {
+          "total_gdn_hbm_gib": 384.0,
+          "peak_gdn_vram_mib": 768.0
+        },
+        "replay_ssm_h16": {
+          "total_gdn_hbm_gib": 223.125,
+          "peak_gdn_vram_mib": 912.0
+        },
+        "single_node_greedy": {
+          "total_gdn_hbm_gib": 91.362,
+          "peak_gdn_vram_mib": 531.0
+        },
+        "radix_promote_tree": {
+          "total_gdn_hbm_gib": 88.591,
+          "peak_gdn_vram_mib": 495.0
+        },
+        "offline_lb": {
+          "total_gdn_hbm_gib": 85.734,
+          "peak_gdn_vram_mib": 48.0
+        }
+      }
+    },
+    "qwen3_5_4b": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "hidden_size": 2560,
+      "num_layers": 32,
+      "num_gdn_layers": 24,
+      "num_full_attn_layers": 8,
+      "gdn_k_heads": 16,
+      "gdn_v_heads": 32,
+      "gdn_head_dim": 128,
+      "gdn_state_fp32_mib": 48.0,
+      "vram_after_load": {
+        "gpu0_alloc_gb": 5.348,
+        "gpu0_reserved_gb": 5.357,
+        "gpu1_alloc_gb": 3.115,
+        "gpu1_reserved_gb": 3.131
+      },
+      "exp1_telemetry_and_singularity": {
+        "total_gdn_v_heads": 768,
+        "alpha_quantiles": {
+          "p05": 0.3028,
+          "p25": 0.873334,
+          "p50": 0.988641,
+          "p75": 0.999171,
+          "p95": 0.99997,
+          "p99": 0.999995
+        },
+        "beta_quantiles": {
+          "p05": 0.018265,
+          "p25": 0.129272,
+          "p50": 0.345215,
+          "p75": 0.643555,
+          "p95": 0.924316,
+          "max": 0.999512
+        },
+        "page_tb_fro_quantiles": {
+          "p50": 4.1614,
+          "p95": 4.6642,
+          "max": 5.3268
+        },
+        "horizon_1e3_tokens": {
+          "fast_heads_le_64": 249,
+          "fast_heads_frac": 0.3242,
+          "slow_heads_gt_256": 377,
+          "ultraslow_heads_gt_1024": 192,
+          "median_horizon_toks": 234.7,
+          "p90_horizon_toks": 1969.7
+        },
+        "native_256tok_state_rel_err": {
+          "rd_adjoint_fp16_fp32tb_mean": 0.000126,
+          "rd_adjoint_fp8_clamp_fp32tb_mean": 0.017734
+        },
+        "real_sink_neg_eigval_k256_singularity": {
+          "clamp_fp8_with_bf16_tb_mean_err": 0.4489,
+          "clamp_fp8_with_fp8_tb_mean_err": 8324184670003.2,
+          "clamp_fp8_with_fp32_tb_mean_err": 0.104552,
+          "fp32_vs_bf16_tb_ratio": 4.29
+        }
+      },
+      "exp2_fidelity_and_reasoning": {
+        "tree_16branch_fidelity": {
+          "eager_fp32": {
+            "marginal_gdn_branch_mb": 48.0,
+            "compression_vs_eager_x": 1.0,
+            "max_logit_diff_mean": 0.0,
+            "kl_div_mean": 0.0,
+            "top1_match_pct": 100.0,
+            "seq16_exact_match_pct": 100.0
+          },
+          "rd_adjoint_fp16_fp32tb": {
+            "marginal_gdn_branch_mb": 22.409,
+            "compression_vs_eager_x": 2.14,
+            "max_logit_diff_mean": 0.026529,
+            "kl_div_mean": 2.45e-05,
+            "top1_match_pct": 100.0,
+            "seq16_exact_match_pct": 100.0
+          },
+          "rd_adjoint_fp8_clamp_fp32tb": {
+            "marginal_gdn_branch_mb": 12.532,
+            "compression_vs_eager_x": 3.83,
+            "max_logit_diff_mean": 0.109129,
+            "kl_div_mean": 0.0001718,
+            "top1_match_pct": 100.0,
+            "seq16_exact_match_pct": 100.0
+          },
+          "rd_direct_fp16": {
+            "marginal_gdn_branch_mb": 20.603,
+            "compression_vs_eager_x": 2.33,
+            "max_logit_diff_mean": 0.027429,
+            "kl_div_mean": 2.83e-05,
+            "top1_match_pct": 100.0,
+            "seq16_exact_match_pct": 100.0
+          },
+          "rd_direct_fp8_clamp": {
+            "marginal_gdn_branch_mb": 10.726,
+            "compression_vs_eager_x": 4.47,
+            "max_logit_diff_mean": 0.10211,
+            "kl_div_mean": 0.0001446,
+            "top1_match_pct": 100.0,
+            "seq16_exact_match_pct": 100.0
+          },
+          "suffix_replay_w32": {
+            "marginal_gdn_branch_mb": 9.984,
+            "compression_vs_eager_x": 4.81,
+            "max_logit_diff_mean": 4.131294,
+            "kl_div_mean": 0.2719218,
+            "top1_match_pct": 93.75,
+            "seq16_exact_match_pct": 43.75
+          },
+          "suffix_replay_w64": {
+            "marginal_gdn_branch_mb": 19.195,
+            "compression_vs_eager_x": 2.5,
+            "max_logit_diff_mean": 3.667442,
+            "kl_div_mean": 0.2205978,
+            "top1_match_pct": 93.75,
+            "seq16_exact_match_pct": 43.75
+          }
+        },
+        "stateful_ledger_retrieval": {
+          "n_trials": 20,
+          "accuracy_pct": {
+            "eager_fp32": 100.0,
+            "rd_adjoint_fp16_fp32tb": 100.0,
+            "rd_adjoint_fp8_clamp_fp32tb": 100.0,
+            "rd_direct_fp16": 100.0,
+            "rd_direct_fp8_clamp": 100.0,
+            "suffix_replay_w32": 100.0,
+            "suffix_replay_w64": 100.0
+          },
+          "mean_kl_vs_eager": {
+            "eager_fp32": 0.0,
+            "rd_adjoint_fp16_fp32tb": 1e-06,
+            "rd_adjoint_fp8_clamp_fp32tb": 2e-06,
+            "rd_direct_fp16": 1e-06,
+            "rd_direct_fp8_clamp": 3e-06,
+            "suffix_replay_w32": 0.002351,
+            "suffix_replay_w64": 0.002072
+          }
+        },
+        "multi_update_register_tracking": {
+          "n_trials": 16,
+          "accuracy_pct": {
+            "eager_fp32": 100.0,
+            "rd_adjoint_fp16_fp32tb": 100.0,
+            "rd_adjoint_fp8_clamp_fp32tb": 100.0,
+            "rd_direct_fp16": 100.0,
+            "rd_direct_fp8_clamp": 100.0,
+            "suffix_replay_w32": 100.0,
+            "suffix_replay_w64": 100.0
+          },
+          "agree_with_eager_pct": {
+            "eager_fp32": 100.0,
+            "rd_adjoint_fp16_fp32tb": 100.0,
+            "rd_adjoint_fp8_clamp_fp32tb": 100.0,
+            "rd_direct_fp16": 100.0,
+            "rd_direct_fp8_clamp": 100.0,
+            "suffix_replay_w32": 100.0,
+            "suffix_replay_w64": 100.0
+          },
+          "mean_kl_vs_eager": {
+            "eager_fp32": 0.0,
+            "rd_adjoint_fp16_fp32tb": 3e-06,
+            "rd_adjoint_fp8_clamp_fp32tb": 9e-06,
+            "rd_direct_fp16": 2e-06,
+            "rd_direct_fp8_clamp": 7e-06,
+            "suffix_replay_w32": 0.020775,
+            "suffix_replay_w64": 0.022714
+          }
+        },
+        "gsm8k_shared_prefix": {
+          "n_problems": 24,
+          "max_new_tokens": 256,
+          "accuracy_pct": {
+            "eager_fp32": 87.5,
+            "rd_adjoint_fp16_fp32tb": 87.5,
+            "rd_adjoint_fp8_clamp_fp32tb": 87.5,
+            "suffix_replay_w32": 83.33
+          },
+          "answer_agree_with_eager_pct": {
+            "eager_fp32": 100.0,
+            "rd_adjoint_fp16_fp32tb": 100.0,
+            "rd_adjoint_fp8_clamp_fp32tb": 95.83,
+            "suffix_replay_w32": 83.33
+          },
+          "samples": [
+            {
+              "idx": 0,
+              "gt": 260,
+              "eager_fp32_pred": 260,
+              "eager_fp32_txt": "Seattle has 20 sheep.\nCharleston has 4 times as many sheep as Seattle, so Charleston has 4 * 20 = 80 sheep.\nToulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep.\nThe total number of sheep is 20 + 80 + 160 = 260.\nFinal Answer: 260",
+              "rd_adjoint_fp16_fp32tb_pred": 260,
+              "rd_adjoint_fp16_fp32tb_txt": "Seattle has 20 sheep.\nCharleston has 4 times as many sheep as Seattle, so Charleston has 4 * 20 = 80 sheep.\nToulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep.\nThe total number of sheep is 20 + 80 + 160 = 260.\nFinal Answer: 260",
+              "rd_adjoint_fp8_clamp_fp32tb_pred": 260,
+              "rd_adjoint_fp8_clamp_fp32tb_txt": "Seattle has 20 sheep.\nCharleston has 4 times as many sheep as Seattle, so Charleston has 4 * 20 = 80 sheep.\nToulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep.\nThe total number of sheep is 20 + 80 + 160 = 260.\nFinal Answer: 260",
+              "suffix_replay_w32_pred": 260,
+              "suffix_replay_w32_txt": "First, find the number of sheep in Charleston. Since Charleston has 4 times as many sheep as Seattle, and Seattle has 20 sheep:\nCharleston = $4 \\times 20 = 80$ sheep.\n\nNext, find the number of sheep in Toulouse. Toulouse has twice as many sheep as Charleston:\n"
+            },
+            {
+              "idx": 1,
+              "gt": 160,
+              "eager_fp32_pred": 160,
+              "eager_fp32_txt": "The download takes 200/2=100 minutes normally.\n40% of the way through is 0.4*100=40 minutes.\nSo the first part takes 40 minutes.\nThen there is a 20 minute restart.\nThen she has to restart the download from the beginning, which means she has to download the fir",
+              "rd_adjoint_fp16_fp32tb_pred": 160,
+              "rd_adjoint_fp16_fp32tb_txt": "The download takes 200/2=100 minutes normally.\n40% of the way through is 0.4*100=40 minutes.\nSo the first part takes 40 minutes.\nThen there is a 20 minute restart.\nThen she has to restart the download from the beginning, which means she has to download the fir",
+              "rd_adjoint_fp8_clamp_fp32tb_pred": 160,
+              "rd_adjoint_fp8_clamp_fp32tb_txt": "The download takes 200/2=100 minutes normally.\n40% of the way through is 0.4*100=40 minutes.\nSo the restart takes 20 minutes.\nThen she has to restart the download from the beginning, which means she has to download the first 40 minutes worth of data again, plu",
+              "suffix_replay_w32_pred": 160,
+              "suffix_replay_w32_txt": "First, calculate the download time for the first 40% of the file:\n$200 \\text{ GB} \\times 0.40 = 80 \\text{ GB}$.\nAt a speed of 2 GB/minute, this takes $80 / 2 = 40$ minutes.\n\nNext, add the time for the Windows update restart:\n$40 \\text{ minutes} + 20 \\text{ min"
+            },
+            {
+              "idx": 2,
+              "gt": 45,
+              "eager_fp32_pred": 45,
+              "eager_fp32_txt": "John drives 3 hours at 60 mph, so he is 3 * 60 = 180 miles away from home.\nHe then spends 2 hours in traffic, so he is still 180 miles away.\nHe drives for 0.5 hours at 30 mph, covering 0.5 * 30 = 15 miles.\nHe is now 180 - 15 = 165 miles away from home.\nHe driv",
+              "rd_adjoint_fp16_fp32tb_pred": 45,
+              "rd_adjoint_fp16_fp32tb_txt": "John drives 3 hours at 60 mph, so he is 3 * 60 = 180 miles away from home.\nHe then spends 2 hours in traffic, so he is still 180 miles away.\nHe drives for 0.5 hours at 30 mph, covering 0.5 * 30 = 15 miles.\nHe is now 180 - 15 = 165 miles away from home.\nHe driv",
+              "rd_adjoint_fp8_clamp_fp32tb_pred": 45,
+              "rd_adjoint_fp8_clamp_fp32tb_txt": "John drives 3 hours at 60 mph, so he is 3 * 60 = 180 miles away from home.\nHe then spends 2 hours in traffic, so he is still 180 miles away.\nHe drives for 0.5 hours at 30 mph, covering 0.5 * 30 = 15 miles.\nHe is now 180 - 15 = 165 miles away from home.\nHe driv",
+              "suffix_replay_w32_pred": 5,
+              "suffix_replay_w32_txt": "Let's break down John's journey step by step to determine his distance from home.\n\n**1. Initial Trip (Away from Home):**\n*   Time: 3 hours\n*   Speed: 60 mph\n*   Distance traveled away from home: $3 \\text{ hours} \\times 60 \\text{ mph} = 180 \\text{ miles}$.\n*   "
+            }
+          ]
+        }
+      },
+      "exp3_cacheblend_rag": {
+        "layer0_exact_splicing_proof": {
+          "rd_adjoint_rel_state_err": 0.0002092,
+          "rd_direct_transplant_rel_state_err": 0.67814,
+          "adjoint_improvement_over_direct_x": 3240.9
+        },
+        "end_to_end_permuted_rag": {
+          "n_queries": 20,
+          "modes": {
+            "full_prefill_oracle": {
+              "accuracy_pct": 100.0,
+              "top1_match_vs_oracle_pct": 100.0,
+              "mean_kl_vs_oracle": 0.0,
+              "gdn_recompute_pct": 100.0
+            },
+            "rd_adjoint_0pct_recompute": {
+              "accuracy_pct": 30.0,
+              "top1_match_vs_oracle_pct": 45.0,
+              "mean_kl_vs_oracle": 1.362824,
+              "gdn_recompute_pct": 0.0
+            },
+            "rd_adjoint_cacheblend_1page": {
+              "accuracy_pct": 20.0,
+              "top1_match_vs_oracle_pct": 25.0,
+              "mean_kl_vs_oracle": 1.885799,
+              "gdn_recompute_pct": 13.11
+            },
+            "rd_direct_transplant_1page": {
+              "accuracy_pct": 15.0,
+              "top1_match_vs_oracle_pct": 25.0,
+              "mean_kl_vs_oracle": 1.875586,
+              "gdn_recompute_pct": 13.11
+            },
+            "suffix_replay_rag_w32": {
+              "accuracy_pct": 95.0,
+              "top1_match_vs_oracle_pct": 95.0,
+              "mean_kl_vs_oracle": 0.124012,
+              "gdn_recompute_pct": 8.74
+            }
+          },
+          "samples": [
+            {
+              "q_idx": 1,
+              "gt": 876,
+              "is_sum": false,
+              "oracle": "876",
+              "adj_0pct": "471",
+              "rd_adjoint_cacheblend_1page": "471",
+              "rd_direct_transplant_1page": "471",
+              "suffix_replay_w32": "876"
+            },
+            {
+              "q_idx": 2,
+              "gt": 291,
+              "is_sum": false,
+              "oracle": "291",
+              "adj_0pct": "471",
+              "rd_adjoint_cacheblend_1page": "471",
+              "rd_direct_transplant_1page": "471",
+              "suffix_replay_w32": "291"
+            },
+            {
+              "q_idx": 3,
+              "gt": 876,
+              "is_sum": false,
+              "oracle": "876",
+              "adj_0pct": "291",
+              "rd_adjoint_cacheblend_1page": "291",
+              "rd_direct_transplant_1page": "291",
+              "suffix_replay_w32": "876"
+            },
+            {
+              "q_idx": 4,
+              "gt": 937,
+              "is_sum": true,
+              "oracle": "937",
+              "adj_0pct": "471",
+              "rd_adjoint_cacheblend_1page": "517",
+              "rd_direct_transplant_1page": "517",
+              "suffix_replay_w32": "937"
+            }
+          ]
+        }
+      },
+      "exp5_vlm_4k_case_study": {
+        "microstrip_vit_1536px_audit": {
+          "n_raw_vit_patches": 9216,
+          "standard_vit_attn_workspace_mb": 2592.0,
+          "microstrip_q256_workspace_mb": 72.0,
+          "workspace_reduction_x": 36.0,
+          "pooler_output_rel_err": 0.0116442
+        },
+        "chartqa_multimodal_branching": {
+          "n_images": 16,
+          "relaxed_accuracy_pct": {
+            "eager_fp32": 81.25,
+            "rd_adjoint_fp16_fp32tb": 81.25,
+            "rd_adjoint_fp8_clamp_fp32tb": 81.25,
+            "suffix_replay_w32": 87.5
+          },
+          "exact_agree_with_eager_pct": {
+            "eager_fp32": 100.0,
+            "rd_adjoint_fp16_fp32tb": 100.0,
+            "rd_adjoint_fp8_clamp_fp32tb": 100.0,
+            "suffix_replay_w32": 93.75
+          },
+          "samples": [
+            {
+              "idx": 0,
+              "q": "How many food item is shown in the bar graph?",
+              "gt": "14",
+              "eager_fp32": "13",
+              "rd_adjoint_fp16_fp32tb": "13",
+              "rd_adjoint_fp8_clamp_fp32tb": "13",
+              "suffix_replay_w32": "13"
+            },
+            {
+              "idx": 1,
+              "q": "What is the difference in value between Lamb and Corn?",
+              "gt": "0.57",
+              "eager_fp32": "0.57",
+              "rd_adjoint_fp16_fp32tb": "0.57",
+              "rd_adjoint_fp8_clamp_fp32tb": "0.57",
+              "suffix_replay_w32": "0.57"
+            },
+            {
+              "idx": 2,
+              "q": "How many bars are shown in the chart?",
+              "gt": "3",
+              "eager_fp32": "3",
+              "rd_adjoint_fp16_fp32tb": "3",
+              "rd_adjoint_fp8_clamp_fp32tb": "3",
+              "suffix_replay_w32": "3"
+            }
+          ]
+        },
+        "microstrip_vit_4k_probe": {
+          "resolution": "3840x2160",
+          "n_raw_vit_patches": 32640,
+          "n_merged_llm_visual_tokens": 8160,
+          "standard_vit_attn_workspace_mb": 32512.5,
+          "microstrip_q256_workspace_mb": 255.0,
+          "workspace_reduction_x": 127.5,
+          "vit_forward_sec": 80.867,
+          "oom": false
+        }
+      },
+      "elapsed_sec": 1899.9
+    }
+  },
+  "total_elapsed_sec": 1902.0,
+  "timestamp_end": "2026-12-03T15:15:40Z",
+  "status": "COMPLETED_ALL_PASS"
+}

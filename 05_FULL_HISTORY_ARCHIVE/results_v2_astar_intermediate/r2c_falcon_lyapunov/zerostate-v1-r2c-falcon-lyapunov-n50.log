@@ -1,0 +1,600 @@
+[{"stream_name":"stderr","time":6.397055565,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.397113128,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.397119218,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.397123359,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.947164708,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.947211955,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.947217449,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.947221964,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.046655332,"data":"2xT4 VERIFIED: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":36.196694462,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":36.196724377,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.196730373,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.196735064,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.196739473,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.399429807,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":36.399465131,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.399470992,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.399475069,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.399478929,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.399482855,"data":"\n"}
+,{"stream_name":"stderr","time":36.399486223,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":36.399496564,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.39949981,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.399502577,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.399520025,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":39.877415853,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":40.080085812,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":40.080110687,"data":"\n"}
+,{"stream_name":"stderr","time":40.080115742,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":66.225398478,"data":"python /tmp/_official_nvidia_ruler/scripts/data/synthetic/niah.py             --save_dir  /tmp/_ruler_gen_4096             --save_name niah_multikey_2             --subset validation             --tokenizer_path Qwen/Qwen3.5-4B             --tokenizer_type hf             --max_seq_length 4096             --tokens_to_generate 128             --num_samples 30             --random_seed 42             --type_haystack needle --type_needle_k words --type_needle_v numbers --num_needle_k 1 --num_needle_v 1 --num_needle_q 1                                       --template \"Some special magic {type_needle_v} are hidden within the following text. Make sure to memorize it. I will quiz you about the {type_needle_v} afterwards.\n"}
+,{"stream_name":"stdout","time":66.225446283,"data":"{context}\n"}
+,{"stream_name":"stdout","time":66.225463236,"data":"What are all the special magic {type_needle_v} for {query} mentioned in the provided text? The special magic {type_needle_v} for {query} mentioned in the provided text are\"             \n"}
+,{"stream_name":"stdout","time":66.225469761,"data":"Output:\n"}
+,{"stream_name":"stdout","time":66.225474927,"data":"\n"}
+,{"stream_name":"stdout","time":66.225620688,"data":"Prepare niah_multikey_2 with lines: 30 to /tmp/_ruler_gen_4096/niah_multikey_2/validation.jsonl\n"}
+,{"stream_name":"stdout","time":66.225631952,"data":"Used time: 0.3 minutes\n"}
+,{"stream_name":"stdout","time":66.428296757,"data":"python /tmp/_official_nvidia_ruler/scripts/data/synthetic/niah.py             --save_dir  /tmp/_ruler_gen_4096             --save_name niah_multikey_2             --subset validation             --tokenizer_path Qwen/Qwen3.5-4B             --tokenizer_type hf             --max_seq_length 4096             --tokens_to_generate 128             --num_samples 30             --random_seed 42             --type_haystack needle --type_needle_k words --type_needle_v numbers --num_needle_k 1 --num_needle_v 1 --num_needle_q 1                                       --template \"Some special magic {type_needle_v} are hidden within the following text. Make sure to memorize it. I will quiz you about the {type_needle_v} afterwards.\n"}
+,{"stream_name":"stdout","time":66.428332095,"data":"{context}\n"}
+,{"stream_name":"stdout","time":66.42833606,"data":"What are all the special magic {type_needle_v} for {query} mentioned in the provided text? The special magic {type_needle_v} for {query} mentioned in the provided text are\"             \n"}
+,{"stream_name":"stdout","time":66.428339427,"data":"Output:\n"}
+,{"stream_name":"stdout","time":66.428342095,"data":"\n"}
+,{"stream_name":"stdout","time":66.428344872,"data":"Prepare niah_multikey_2 with lines: 30 to /tmp/_ruler_gen_4096/niah_multikey_2/validation.jsonl\n"}
+,{"stream_name":"stdout","time":66.428347804,"data":"Used time: 0.3 minutes\n"}
+,{"stream_name":"stdout","time":72.731820154,"data":"python /tmp/_official_nvidia_ruler/scripts/data/synthetic/common_words_extraction.py             --save_dir  /tmp/_ruler_gen_4096             --save_name cwe             --subset validation             --tokenizer_path Qwen/Qwen3.5-4B             --tokenizer_type hf             --max_seq_length 4096             --tokens_to_generate 120             --num_samples 30             --random_seed 42             --freq_cw 30 --freq_ucw 3 --num_cw 10                                       --template \"Below is a numbered list of words. In these words, some appear more often than others. Memorize the ones that appear most often.\n"}
+,{"stream_name":"stdout","time":72.731870329,"data":"{context}\n"}
+,{"stream_name":"stdout","time":72.731874591,"data":"Question: What are the 10 most common words in the above list? Answer: The top 10 words that appear most often in the list are:\"             \n"}
+,{"stream_name":"stdout","time":72.731878291,"data":"Error output: INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-4B \"HTTP/1.1 200 OK\"\n"}
+,{"stream_name":"stdout","time":72.731881943,"data":"INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-4B/tree/main/additional_chat_templates?recursive=false\u0026expand=false \"HTTP/1.1 404 Not Found\"\n"}
+,{"stream_name":"stdout","time":72.731886084,"data":"INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-4B/tree/main?recursive=true\u0026expand=false \"HTTP/1.1 200 OK\"\n"}
+,{"stream_name":"stdout","time":72.731891631,"data":"INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-4B \"HTTP/1.1 200 OK\"\n"}
+,{"stream_name":"stdout","time":72.731898239,"data":"INFO:__main__:loaded 8166 wonderwords\n"}
+,{"stream_name":"stdout","time":72.731900559,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":72.731902784,"data":"  File \"/tmp/_official_nvidia_ruler/scripts/data/synthetic/common_words_extraction.py\", line 82, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":72.731905327,"data":"    randle_words = list(json.load(f).values())\n"}
+,{"stream_name":"stdout","time":72.731907509,"data":"                        ~~~~~~~~~^^^\n"}
+,{"stream_name":"stdout","time":72.731909783,"data":"  File \"/usr/lib/python3.13/json/__init__.py\", line 298, in load\n"}
+,{"stream_name":"stdout","time":72.731912124,"data":"    return loads(fp.read(),\n"}
+,{"stream_name":"stdout","time":72.731914281,"data":"        cls=cls, object_hook=object_hook,\n"}
+,{"stream_name":"stdout","time":72.731916475,"data":"        parse_float=parse_float, parse_int=parse_int,\n"}
+,{"stream_name":"stdout","time":72.731918805,"data":"        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)\n"}
+,{"stream_name":"stdout","time":72.731921079,"data":"  File \"/usr/lib/python3.13/json/__init__.py\", line 352, in loads\n"}
+,{"stream_name":"stdout","time":72.731923369,"data":"    return _default_decoder.decode(s)\n"}
+,{"stream_name":"stdout","time":72.731925546,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~^^^\n"}
+,{"stream_name":"stdout","time":72.731927839,"data":"  File \"/usr/lib/python3.13/json/decoder.py\", line 345, in decode\n"}
+,{"stream_name":"stdout","time":72.731931669,"data":"    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n"}
+,{"stream_name":"stdout","time":72.731933946,"data":"               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":72.731936155,"data":"  File \"/usr/lib/python3.13/json/decoder.py\", line 363, in raw_decode\n"}
+,{"stream_name":"stdout","time":72.731938509,"data":"    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\n"}
+,{"stream_name":"stdout","time":72.731940839,"data":"json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"}
+,{"stream_name":"stdout","time":72.731943117,"data":"\n"}
+,{"stream_name":"stdout","time":72.731947911,"data":"Prepare cwe with lines: 30 to /tmp/_ruler_gen_4096/cwe/validation.jsonl\n"}
+,{"stream_name":"stdout","time":72.731950262,"data":"Used time: 0.1 minutes\n"}
+,{"stream_name":"stdout","time":72.936398772,"data":"python /tmp/_official_nvidia_ruler/scripts/data/synthetic/common_words_extraction.py             --save_dir  /tmp/_ruler_gen_4096             --save_name cwe             --subset validation             --tokenizer_path Qwen/Qwen3.5-4B             --tokenizer_type hf             --max_seq_length 4096             --tokens_to_generate 120             --num_samples 30             --random_seed 42             --freq_cw 30 --freq_ucw 3 --num_cw 10                                       --template \"Below is a numbered list of words. In these words, some appear more often than others. Memorize the ones that appear most often.\n"}
+,{"stream_name":"stdout","time":72.936427905,"data":"{context}\n"}
+,{"stream_name":"stdout","time":72.936433195,"data":"Question: What are the 10 most common words in the above list? Answer: The top 10 words that appear most often in the list are:\"             \n"}
+,{"stream_name":"stdout","time":72.936437166,"data":"Error output: INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-4B \"HTTP/1.1 200 OK\"\n"}
+,{"stream_name":"stdout","time":72.936440857,"data":"INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-4B/tree/main/additional_chat_templates?recursive=false\u0026expand=false \"HTTP/1.1 404 Not Found\"\n"}
+,{"stream_name":"stdout","time":72.936445126,"data":"INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-4B/tree/main?recursive=true\u0026expand=false \"HTTP/1.1 200 OK\"\n"}
+,{"stream_name":"stdout","time":72.936448791,"data":"INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-4B \"HTTP/1.1 200 OK\"\n"}
+,{"stream_name":"stdout","time":72.936452268,"data":"INFO:__main__:loaded 8166 wonderwords\n"}
+,{"stream_name":"stdout","time":72.936455514,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":72.936458751,"data":"  File \"/tmp/_official_nvidia_ruler/scripts/data/synthetic/common_words_extraction.py\", line 82, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":72.936462457,"data":"    randle_words = list(json.load(f).values())\n"}
+,{"stream_name":"stdout","time":72.936465785,"data":"                        ~~~~~~~~~^^^\n"}
+,{"stream_name":"stdout","time":72.936468898,"data":"  File \"/usr/lib/python3.13/json/__init__.py\", line 298, in load\n"}
+,{"stream_name":"stdout","time":72.936472333,"data":"    return loads(fp.read(),\n"}
+,{"stream_name":"stdout","time":72.93647551,"data":"        cls=cls, object_hook=object_hook,\n"}
+,{"stream_name":"stdout","time":72.93647874,"data":"        parse_float=parse_float, parse_int=parse_int,\n"}
+,{"stream_name":"stdout","time":72.936482042,"data":"        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)\n"}
+,{"stream_name":"stdout","time":72.936485467,"data":"  File \"/usr/lib/python3.13/json/__init__.py\", line 352, in loads\n"}
+,{"stream_name":"stdout","time":72.936494635,"data":"    return _default_decoder.decode(s)\n"}
+,{"stream_name":"stdout","time":72.93649806,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~^^^\n"}
+,{"stream_name":"stdout","time":72.93651514,"data":"  File \"/usr/lib/python3.13/json/decoder.py\", line 345, in decode\n"}
+,{"stream_name":"stdout","time":72.936520693,"data":"    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n"}
+,{"stream_name":"stdout","time":72.93652485,"data":"               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":72.936528779,"data":"  File \"/usr/lib/python3.13/json/decoder.py\", line 363, in raw_decode\n"}
+,{"stream_name":"stdout","time":72.936541326,"data":"    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\n"}
+,{"stream_name":"stdout","time":72.936544899,"data":"json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"}
+,{"stream_name":"stdout","time":72.93654827,"data":"\n"}
+,{"stream_name":"stdout","time":72.936551257,"data":"Prepare cwe with lines: 30 to /tmp/_ruler_gen_4096/cwe/validation.jsonl\n"}
+,{"stream_name":"stdout","time":72.936554668,"data":"Used time: 0.1 minutes\n"}
+,{"stream_name":"stdout","time":72.957778012,"data":"[Official RULER] Method 1 unavailable (FileNotFoundError: [Errno 2] No such file or directory: '/tmp/_ruler_gen_4096/cwe/validation.jsonl'), using Method 2 official HF mirror...\n"}
+,{"stream_name":"stdout","time":73.159888443,"data":"[Official RULER] Method 1 unavailable (FileNotFoundError: [Errno 2] No such file or directory: '/tmp/_ruler_gen_4096/cwe/validation.jsonl'), using Method 2 official HF mirror...\n"}
+,{"stream_name":"stdout","time":76.891167539,"data":"[r2c_falcon_lyapunov] Official Benchmarks locked (sha=46ccda48c2fe9ca8) | RULER4K=Method2_Official_HF_Mirror (lighteval/RULER-4096-Qwen-3)\n"}
+,{"stream_name":"stdout","time":77.096315677,"data":"[r2c_falcon_lyapunov] Official Benchmarks locked (sha=46ccda48c2fe9ca8) | RULER4K=Method2_Official_HF_Mirror (lighteval/RULER-4096-Qwen-3)\n"}
+,{"stream_name":"stdout","time":80.777913869,"data":"[GPU0:FalconH1-S0] Loading tiiuae/Falcon-H1-3B-Instruct BF16 on Tesla T4...\n"}
+,{"stream_name":"stdout","time":80.980289929,"data":"[GPU0:FalconH1-S0] Loading tiiuae/Falcon-H1-3B-Instruct BF16 on Tesla T4...\n"}
+,{"stream_name":"stderr","time":81.044827254,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":81.245024288,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":81.245050995,"data":"\n"}
+,{"stream_name":"stderr","time":81.245055926,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":82.463554084,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":82.666267145,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":82.666292897,"data":"\n"}
+,{"stream_name":"stderr","time":82.666298553,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":83.237319393,"data":"[GPU1:FalconH1-S1] Loading tiiuae/Falcon-H1-3B-Instruct BF16 on Tesla T4...\n"}
+,{"stream_name":"stdout","time":83.439991287,"data":"[GPU1:FalconH1-S1] Loading tiiuae/Falcon-H1-3B-Instruct BF16 on Tesla T4...\n"}
+,{"stream_name":"stderr","time":83.909031221,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":84.111854655,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":84.111889434,"data":"\n"}
+,{"stream_name":"stderr","time":84.111894512,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":88.912652957,"data":"\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":105.224460379,"data":"\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:  50%|█████     | 1/2 [00:16\u003c00:16, 16.30s/it]\rFetching 2 files:  50%|█████     | 1/2 [00:16\u003c00:16, 16.34s/it]\rFetching 2 files:  50%|█████     | 1/2 [00:16\u003c00:16, 16.30s/it]\rFetching 2 files:  50%|█████     | 1/2 [00:16\u003c00:16, 16.34s/it]\n"}
+,{"stream_name":"stderr","time":120.642811227,"data":"\rFetching 2 files:  50%|█████     | 1/2 [00:16\u003c00:16, 16.30s/it]\rFetching 2 files:  50%|█████     | 1/2 [00:16\u003c00:16, 16.34s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:31\u003c00:00, 15.91s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:31\u003c00:00, 15.97s/it]\n"}
+,{"stream_name":"stderr","time":120.688955935,"data":"\rFetching 2 files: 100%|██████████| 2/2 [00:31\u003c00:00, 15.92s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:31\u003c00:00, 15.98s/it]\n"}
+,{"stream_name":"stderr","time":120.845203668,"data":"\rFetching 2 files: 100%|██████████| 2/2 [00:31\u003c00:00, 15.91s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:31\u003c00:00, 15.97s/it]\n"}
+,{"stream_name":"stderr","time":120.84523242,"data":"\rFetching 2 files: 100%|██████████| 2/2 [00:31\u003c00:00, 15.92s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:31\u003c00:00, 15.98s/it]\n"}
+,{"stream_name":"stderr","time":120.845238366,"data":"\n"}
+,{"stream_name":"stderr","time":120.845243093,"data":"\rFetching 2 files: 100%|██████████| 2/2 [00:31\u003c00:00, 15.91s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:31\u003c00:00, 15.97s/it]\n"}
+,{"stream_name":"stderr","time":120.845248196,"data":"\rFetching 2 files: 100%|██████████| 2/2 [00:31\u003c00:00, 15.92s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:31\u003c00:00, 15.98s/it]\n"}
+,{"stream_name":"stderr","time":121.262048726,"data":"\rLoading weights:   0%|          | 0/547 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 0/547 [00:00\u003c?, ?it/s]\rLoading weights:   2%|▏         | 13/547 [00:00\u003c00:04, 125.43it/s]\rLoading weights:   2%|▏         | 13/547 [00:00\u003c00:04, 122.71it/s]\rLoading weights:   0%|          | 0/547 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 0/547 [00:00\u003c?, ?it/s]\rLoading weights:   2%|▏         | 13/547 [00:00\u003c00:04, 125.43it/s]\rLoading weights:   2%|▏         | 13/547 [00:00\u003c00:04, 122.71it/s]\n"}
+,{"stream_name":"stderr","time":121.468771677,"data":"\rLoading weights:   0%|          | 0/547 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 0/547 [00:00\u003c?, ?it/s]\rLoading weights:   2%|▏         | 13/547 [00:00\u003c00:04, 125.43it/s]\rLoading weights:   2%|▏         | 13/547 [00:00\u003c00:04, 122.71it/s]\rLoading weights:   7%|▋         | 40/547 [00:00\u003c00:02, 205.30it/s]\rLoading weights:   8%|▊         | 42/547 [00:00\u003c00:02, 218.48it/s]\rLoading weights:  14%|█▎        | 74/547 [00:00\u003c00:01, 259.39it/s]\rLoading weights:  14%|█▎        | 74/547 [00:00\u003c00:01, 262.02it/s]\rLoading weights:   7%|▋         | 40/547 [00:00\u003c00:02, 205.30it/s]\rLoading weights:   8%|▊         | 42/547 [00:00\u003c00:02, 218.48it/s]\rLoading weights:  14%|█▎        | 74/547 [00:00\u003c00:01, 259.39it/s]\rLoading weights:  14%|█▎        | 74/547 [00:00\u003c00:01, 262.02it/s]\n"}
+,{"stream_name":"stderr","time":121.681408165,"data":"\rLoading weights:   7%|▋         | 40/547 [00:00\u003c00:02, 205.30it/s]\rLoading weights:   8%|▊         | 42/547 [00:00\u003c00:02, 218.48it/s]\rLoading weights:  14%|█▎        | 74/547 [00:00\u003c00:01, 259.39it/s]\rLoading weights:  14%|█▎        | 74/547 [00:00\u003c00:01, 262.02it/s]\rLoading weights:  20%|█▉        | 108/547 [00:00\u003c00:01, 281.56it/s]\rLoading weights:  20%|█▉        | 108/547 [00:00\u003c00:01, 279.56it/s]\rLoading weights:  26%|██▌       | 140/547 [00:00\u003c00:01, 288.99it/s]\rLoading weights:  26%|██▌       | 140/547 [00:00\u003c00:01, 288.01it/s]\rLoading weights:  20%|█▉        | 108/547 [00:00\u003c00:01, 281.56it/s]\rLoading weights:  20%|█▉        | 108/547 [00:00\u003c00:01, 279.56it/s]\rLoading weights:  26%|██▌       | 140/547 [00:00\u003c00:01, 288.99it/s]\rLoading weights:  26%|██▌       | 140/547 [00:00\u003c00:01, 288.01it/s]\n"}
+,{"stream_name":"stderr","time":121.889733325,"data":"\rLoading weights:  20%|█▉        | 108/547 [00:00\u003c00:01, 281.56it/s]\rLoading weights:  20%|█▉        | 108/547 [00:00\u003c00:01, 279.56it/s]\rLoading weights:  26%|██▌       | 140/547 [00:00\u003c00:01, 288.99it/s]\rLoading weights:  26%|██▌       | 140/547 [00:00\u003c00:01, 288.01it/s]\rLoading weights:  31%|███       | 169/547 [00:00\u003c00:01, 288.20it/s]\rLoading weights:  31%|███▏      | 171/547 [00:00\u003c00:01, 281.54it/s]\rLoading weights:  36%|███▌      | 198/547 [00:00\u003c00:01, 265.65it/s]\rLoading weights:  37%|███▋      | 201/547 [00:00\u003c00:01, 284.34it/s]\rLoading weights:  31%|███       | 169/547 [00:00\u003c00:01, 288.20it/s]\rLoading weights:  31%|███▏      | 171/547 [00:00\u003c00:01, 281.54it/s]\rLoading weights:  36%|███▌      | 198/547 [00:00\u003c00:01, 265.65it/s]\rLoading weights:  37%|███▋      | 201/547 [00:00\u003c00:01, 284.34it/s]\n"}
+,{"stream_name":"stderr","time":122.121918251,"data":"\rLoading weights:  31%|███       | 169/547 [00:00\u003c00:01, 288.20it/s]\rLoading weights:  31%|███▏      | 171/547 [00:00\u003c00:01, 281.54it/s]\rLoading weights:  36%|███▌      | 198/547 [00:00\u003c00:01, 265.65it/s]\rLoading weights:  37%|███▋      | 201/547 [00:00\u003c00:01, 284.34it/s]\rLoading weights:  42%|████▏     | 231/547 [00:00\u003c00:01, 279.98it/s]\rLoading weights:  43%|████▎     | 234/547 [00:00\u003c00:01, 283.67it/s]\rLoading weights:  48%|████▊     | 265/547 [00:00\u003c00:00, 290.42it/s]\rLoading weights:  49%|████▉     | 268/547 [00:00\u003c00:00, 298.19it/s]\rLoading weights:  42%|████▏     | 231/547 [00:00\u003c00:01, 279.98it/s]\rLoading weights:  43%|████▎     | 234/547 [00:00\u003c00:01, 283.67it/s]\rLoading weights:  48%|████▊     | 265/547 [00:00\u003c00:00, 290.42it/s]\rLoading weights:  49%|████▉     | 268/547 [00:00\u003c00:00, 298.19it/s]\n"}
+,{"stream_name":"stderr","time":122.336881477,"data":"\rLoading weights:  42%|████▏     | 231/547 [00:00\u003c00:01, 279.98it/s]\rLoading weights:  43%|████▎     | 234/547 [00:00\u003c00:01, 283.67it/s]\rLoading weights:  48%|████▊     | 265/547 [00:00\u003c00:00, 290.42it/s]\rLoading weights:  49%|████▉     | 268/547 [00:00\u003c00:00, 298.19it/s]\rLoading weights:  54%|█████▍    | 295/547 [00:01\u003c00:00, 287.53it/s]\rLoading weights:  54%|█████▍    | 298/547 [00:01\u003c00:00, 295.12it/s]\rLoading weights:  60%|█████▉    | 327/547 [00:01\u003c00:00, 295.48it/s]\rLoading weights:  60%|█████▉    | 328/547 [00:01\u003c00:00, 295.60it/s]\rLoading weights:  54%|█████▍    | 295/547 [00:01\u003c00:00, 287.53it/s]\rLoading weights:  54%|█████▍    | 298/547 [00:01\u003c00:00, 295.12it/s]\rLoading weights:  60%|█████▉    | 327/547 [00:01\u003c00:00, 295.48it/s]\rLoading weights:  60%|█████▉    | 328/547 [00:01\u003c00:00, 295.60it/s]\n"}
+,{"stream_name":"stderr","time":122.543159007,"data":"\rLoading weights:  54%|█████▍    | 295/547 [00:01\u003c00:00, 287.53it/s]\rLoading weights:  54%|█████▍    | 298/547 [00:01\u003c00:00, 295.12it/s]\rLoading weights:  60%|█████▉    | 327/547 [00:01\u003c00:00, 295.48it/s]\rLoading weights:  60%|█████▉    | 328/547 [00:01\u003c00:00, 295.60it/s]\rLoading weights:  66%|██████▌   | 361/547 [00:01\u003c00:00, 304.28it/s]\rLoading weights:  66%|██████▌   | 361/547 [00:01\u003c00:00, 296.79it/s]\rLoading weights:  72%|███████▏  | 392/547 [00:01\u003c00:00, 303.52it/s]\rLoading weights:  72%|███████▏  | 392/547 [00:01\u003c00:00, 299.49it/s]\rLoading weights:  66%|██████▌   | 361/547 [00:01\u003c00:00, 304.28it/s]\rLoading weights:  66%|██████▌   | 361/547 [00:01\u003c00:00, 296.79it/s]\rLoading weights:  72%|███████▏  | 392/547 [00:01\u003c00:00, 303.52it/s]\rLoading weights:  72%|███████▏  | 392/547 [00:01\u003c00:00, 299.49it/s]\n"}
+,{"stream_name":"stderr","time":122.757804141,"data":"\rLoading weights:  66%|██████▌   | 361/547 [00:01\u003c00:00, 304.28it/s]\rLoading weights:  66%|██████▌   | 361/547 [00:01\u003c00:00, 296.79it/s]\rLoading weights:  72%|███████▏  | 392/547 [00:01\u003c00:00, 303.52it/s]\rLoading weights:  72%|███████▏  | 392/547 [00:01\u003c00:00, 299.49it/s]\rLoading weights:  77%|███████▋  | 422/547 [00:01\u003c00:00, 295.96it/s]\rLoading weights:  77%|███████▋  | 423/547 [00:01\u003c00:00, 295.15it/s]\rLoading weights:  83%|████████▎ | 452/547 [00:01\u003c00:00, 288.80it/s]\rLoading weights:  83%|████████▎ | 455/547 [00:01\u003c00:00, 294.38it/s]\rLoading weights:  77%|███████▋  | 422/547 [00:01\u003c00:00, 295.96it/s]\rLoading weights:  77%|███████▋  | 423/547 [00:01\u003c00:00, 295.15it/s]\rLoading weights:  83%|████████▎ | 452/547 [00:01\u003c00:00, 288.80it/s]\rLoading weights:  83%|████████▎ | 455/547 [00:01\u003c00:00, 294.38it/s]\n"}
+,{"stream_name":"stderr","time":122.969558817,"data":"\rLoading weights:  77%|███████▋  | 422/547 [00:01\u003c00:00, 295.96it/s]\rLoading weights:  77%|███████▋  | 423/547 [00:01\u003c00:00, 295.15it/s]\rLoading weights:  83%|████████▎ | 452/547 [00:01\u003c00:00, 288.80it/s]\rLoading weights:  83%|████████▎ | 455/547 [00:01\u003c00:00, 294.38it/s]\rLoading weights:  88%|████████▊ | 482/547 [00:01\u003c00:00, 290.57it/s]\rLoading weights:  89%|████████▉ | 486/547 [00:01\u003c00:00, 289.37it/s]\rLoading weights:  94%|█████████▍| 514/547 [00:01\u003c00:00, 297.16it/s]\rLoading weights:  94%|█████████▍| 516/547 [00:01\u003c00:00, 286.70it/s]\rLoading weights:  88%|████████▊ | 482/547 [00:01\u003c00:00, 290.57it/s]\rLoading weights:  89%|████████▉ | 486/547 [00:01\u003c00:00, 289.37it/s]\rLoading weights:  94%|█████████▍| 514/547 [00:01\u003c00:00, 297.16it/s]\rLoading weights:  94%|█████████▍| 516/547 [00:01\u003c00:00, 286.70it/s]\n"}
+,{"stream_name":"stderr","time":122.971837079,"data":"\rLoading weights:  88%|████████▊ | 482/547 [00:01\u003c00:00, 290.57it/s]\rLoading weights:  89%|████████▉ | 486/547 [00:01\u003c00:00, 289.37it/s]\rLoading weights:  94%|█████████▍| 514/547 [00:01\u003c00:00, 297.16it/s]\rLoading weights:  94%|█████████▍| 516/547 [00:01\u003c00:00, 286.70it/s]\rLoading weights: 100%|██████████| 547/547 [00:01\u003c00:00, 285.91it/s]\n"}
+,{"stream_name":"stderr","time":122.978004821,"data":"\rLoading weights:  99%|█████████▉| 544/547 [00:01\u003c00:00, 291.53it/s]\rLoading weights: 100%|██████████| 547/547 [00:01\u003c00:00, 286.77it/s]\n"}
+,{"stream_name":"stderr","time":123.173812961,"data":"\rLoading weights: 100%|██████████| 547/547 [00:01\u003c00:00, 285.91it/s]\n"}
+,{"stream_name":"stderr","time":123.173841843,"data":"\rLoading weights:  99%|█████████▉| 544/547 [00:01\u003c00:00, 291.53it/s]\rLoading weights: 100%|██████████| 547/547 [00:01\u003c00:00, 286.77it/s]\n"}
+,{"stream_name":"stderr","time":123.173848199,"data":"\n"}
+,{"stream_name":"stderr","time":123.173852407,"data":"\rLoading weights: 100%|██████████| 547/547 [00:01\u003c00:00, 285.91it/s]\n"}
+,{"stream_name":"stderr","time":123.173857031,"data":"\rLoading weights:  99%|█████████▉| 544/547 [00:01\u003c00:00, 291.53it/s]\rLoading weights: 100%|██████████| 547/547 [00:01\u003c00:00, 286.77it/s]\n"}
+,{"stream_name":"stderr","time":123.507171199,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":123.507200289,"data":"WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":123.709254501,"data":"\rFetching 8 files:   0%|          | 0/8 [00:00\u003c?, ?it/s]\rFetching 8 files:   0%|          | 0/8 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":123.709278725,"data":"WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":123.709284239,"data":"\rFetching 8 files:   0%|          | 0/8 [00:00\u003c?, ?it/s]\rFetching 8 files:   0%|          | 0/8 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":123.709288873,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":123.70929307,"data":"WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":123.934994557,"data":"\rFetching 8 files:   0%|          | 0/8 [00:00\u003c?, ?it/s]\rFetching 8 files:   0%|          | 0/8 [00:00\u003c?, ?it/s]\rFetching 8 files:  25%|██▌       | 2/8 [00:00\u003c00:00, 18.20it/s]\rFetching 8 files:  25%|██▌       | 2/8 [00:00\u003c00:00, 15.23it/s]\rFetching 8 files:  25%|██▌       | 2/8 [00:00\u003c00:00, 18.20it/s]\rFetching 8 files:  25%|██▌       | 2/8 [00:00\u003c00:00, 15.23it/s]\n"}
+,{"stream_name":"stderr","time":124.334714443,"data":"\rFetching 8 files:  25%|██▌       | 2/8 [00:00\u003c00:00, 18.20it/s]\rFetching 8 files:  25%|██▌       | 2/8 [00:00\u003c00:00, 15.23it/s]\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 10.92it/s]\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 11.24it/s]\n"}
+,{"stream_name":"stderr","time":124.346140624,"data":"\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 10.89it/s]\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 11.11it/s]\n"}
+,{"stream_name":"stderr","time":124.536080814,"data":"\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 10.92it/s]\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 11.24it/s]\n"}
+,{"stream_name":"stderr","time":124.536116504,"data":"\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 10.89it/s]\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 11.11it/s]\n"}
+,{"stream_name":"stderr","time":124.536132205,"data":"\n"}
+,{"stream_name":"stderr","time":124.536135863,"data":"\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 10.92it/s]\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 11.24it/s]\n"}
+,{"stream_name":"stderr","time":124.536139971,"data":"\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 10.89it/s]\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 11.11it/s]\n"}
+,{"stream_name":"stderr","time":124.97150699,"data":"Process SpawnProcess-1:\n"}
+,{"stream_name":"stderr","time":124.976530808,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":124.977427683,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/_internal/tuf.py\", line 117, in __init__\n"}
+,{"stream_name":"stderr","time":124.977444171,"data":"    self._updater = Updater(\n"}
+,{"stream_name":"stderr","time":124.977448214,"data":"                    ~~~~~~~^\n"}
+,{"stream_name":"stderr","time":124.977451809,"data":"        metadata_dir=str(self._metadata_dir),\n"}
+,{"stream_name":"stderr","time":124.977455113,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.977458452,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":124.977488933,"data":"        bootstrap=root_json,\n"}
+,{"stream_name":"stderr","time":124.977492511,"data":"        ^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.977496047,"data":"    )\n"}
+,{"stream_name":"stderr","time":124.977499296,"data":"    ^\n"}
+,{"stream_name":"stderr","time":124.977502624,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tuf/ngclient/updater.py\", line 148, in __init__\n"}
+,{"stream_name":"stderr","time":124.977506263,"data":"    self._update_root_symlink()\n"}
+,{"stream_name":"stderr","time":124.977509624,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":124.977512954,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tuf/ngclient/updater.py\", line 373, in _update_root_symlink\n"}
+,{"stream_name":"stderr","time":124.977516673,"data":"    os.symlink(current, linkname)\n"}
+,{"stream_name":"stderr","time":124.977520054,"data":"    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.977523363,"data":"FileExistsError: [Errno 17] File exists: 'root_history/15.root.json' -\u003e '/root/.local/share/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json'\n"}
+,{"stream_name":"stderr","time":124.977528576,"data":"\n"}
+,{"stream_name":"stderr","time":124.977531819,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":124.977534908,"data":"\n"}
+,{"stream_name":"stderr","time":124.97753781,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":124.979892149,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313, in _bootstrap\n"}
+,{"stream_name":"stderr","time":124.979906571,"data":"    self.run()\n"}
+,{"stream_name":"stderr","time":124.979910606,"data":"    ~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":124.979914069,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108, in run\n"}
+,{"stream_name":"stderr","time":124.979917725,"data":"    self._target(*self._args, **self._kwargs)\n"}
+,{"stream_name":"stderr","time":124.979921237,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.979932423,"data":"  File \"/kaggle/working/run_exp.py\", line 2108, in run_falcon_shard_worker\n"}
+,{"stream_name":"stderr","time":124.979936431,"data":"    mdl = AutoModelForCausalLM.from_pretrained(\n"}
+,{"stream_name":"stderr","time":124.979939889,"data":"        FALCON_MODEL_ID, torch_dtype=torch.bfloat16, device_map={\"\": gpu_id}, attn_implementation=\"sdpa\"\n"}
+,{"stream_name":"stderr","time":124.979943724,"data":"    )\n"}
+,{"stream_name":"stderr","time":124.979947219,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py\", line 471, in from_pretrained\n"}
+,{"stream_name":"stderr","time":124.979951056,"data":"    return model_class.from_pretrained(\n"}
+,{"stream_name":"stderr","time":124.979954457,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":124.979957858,"data":"        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs\n"}
+,{"stream_name":"stderr","time":124.979961438,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.979965013,"data":"    )\n"}
+,{"stream_name":"stderr","time":124.979968329,"data":"    ^\n"}
+,{"stream_name":"stderr","time":124.979971595,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 4496, in from_pretrained\n"}
+,{"stream_name":"stderr","time":124.979975225,"data":"    model.set_use_kernels(use_kernels, kernel_config, kernels_mode, device_map)\n"}
+,{"stream_name":"stderr","time":124.979978752,"data":"    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.979982273,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 3922, in set_use_kernels\n"}
+,{"stream_name":"stderr","time":124.979986034,"data":"    kernelize(self, device_map=device_map)\n"}
+,{"stream_name":"stderr","time":124.979989476,"data":"    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.979992948,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 341, in wrapper\n"}
+,{"stream_name":"stderr","time":124.979996626,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":124.979999984,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/hub_kernels.py\", line 569, in kernelize\n"}
+,{"stream_name":"stderr","time":124.980003669,"data":"    _kernels_kernelize(model, device=used_device, mode=used_mode, use_fallback=KernelizeFallback.ALL)\n"}
+,{"stream_name":"stderr","time":124.980007278,"data":"    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.980010808,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/kernelize.py\", line 291, in kernelize\n"}
+,{"stream_name":"stderr","time":124.980014502,"data":"    kernelize_layer(\n"}
+,{"stream_name":"stderr","time":124.980017824,"data":"    ~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":124.980021116,"data":"        module,\n"}
+,{"stream_name":"stderr","time":124.980024398,"data":"        ^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.980027691,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":124.980031894,"data":"        device_index=device_index,\n"}
+,{"stream_name":"stderr","time":124.980035374,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.980038736,"data":"    )\n"}
+,{"stream_name":"stderr","time":124.98004197,"data":"    ^\n"}
+,{"stream_name":"stderr","time":124.980048656,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py\", line 690, in kernelize_layer\n"}
+,{"stream_name":"stderr","time":124.980052429,"data":"    layer = _get_layer_memoize(repo, module_class)\n"}
+,{"stream_name":"stderr","time":124.980055816,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py\", line 822, in _get_layer_memoize\n"}
+,{"stream_name":"stderr","time":124.98005952,"data":"    layer = repo.load()\n"}
+,{"stream_name":"stderr","time":124.980062848,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py\", line 148, in load\n"}
+,{"stream_name":"stderr","time":124.980066454,"data":"    kernel = get_kernel(\n"}
+,{"stream_name":"stderr","time":124.980069779,"data":"        self._repo_id,\n"}
+,{"stream_name":"stderr","time":124.980073059,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":124.98007646,"data":"        check_arch=self._check_arch,\n"}
+,{"stream_name":"stderr","time":124.980079829,"data":"    )\n"}
+,{"stream_name":"stderr","time":124.980083052,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/load.py\", line 194, in get_kernel\n"}
+,{"stream_name":"stderr","time":124.980086695,"data":"    return get_kernel_with_resolver(\n"}
+,{"stream_name":"stderr","time":124.980090055,"data":"        api=api,\n"}
+,{"stream_name":"stderr","time":124.980093406,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":124.980096791,"data":"        metadata_validator=AllMetadataValidator(validators=validators),\n"}
+,{"stream_name":"stderr","time":124.980099914,"data":"    )\n"}
+,{"stream_name":"stderr","time":124.980102893,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/load.py\", line 122, in get_kernel_with_resolver\n"}
+,{"stream_name":"stderr","time":124.980106345,"data":"    tree_only_local.validate_kernel(kernel_validator)\n"}
+,{"stream_name":"stderr","time":124.980109501,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.980112785,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/deps.py\", line 72, in validate_kernel\n"}
+,{"stream_name":"stderr","time":124.980116395,"data":"    validator.validate_kernel(kernel=self.location)\n"}
+,{"stream_name":"stderr","time":124.980119613,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.980122736,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/validate.py\", line 249, in validate_kernel\n"}
+,{"stream_name":"stderr","time":124.980126246,"data":"    validator.validate_kernel(kernel=kernel)\n"}
+,{"stream_name":"stderr","time":124.980129632,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.980133053,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/validate.py\", line 186, in validate_kernel\n"}
+,{"stream_name":"stderr","time":124.980136579,"data":"    result = verify_signature(kernel.variant_path, policy=self.policy, location=location)\n"}
+,{"stream_name":"stderr","time":124.980254924,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/verify.py\", line 243, in verify_signature\n"}
+,{"stream_name":"stderr","time":124.980262403,"data":"    verifier = Verifier.production()\n"}
+,{"stream_name":"stderr","time":124.980265867,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/verify/verifier.py\", line 112, in production\n"}
+,{"stream_name":"stderr","time":124.980269497,"data":"    config = ClientTrustConfig.production(offline=offline)\n"}
+,{"stream_name":"stderr","time":124.980278478,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/models.py\", line 937, in production\n"}
+,{"stream_name":"stderr","time":124.980282105,"data":"    return cls.from_tuf(DEFAULT_TUF_URL, offline)\n"}
+,{"stream_name":"stderr","time":124.980285424,"data":"           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":124.980288567,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/models.py\", line 963, in from_tuf\n"}
+,{"stream_name":"stderr","time":124.980291913,"data":"    updater = TrustUpdater(url, offline, bootstrap_root)\n"}
+,{"stream_name":"stderr","time":124.980295158,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/_internal/tuf.py\", line 129, in __init__\n"}
+,{"stream_name":"stderr","time":124.980298616,"data":"    raise TUFError(\"Failed to refresh TUF metadata\") from e\n"}
+,{"stream_name":"stderr","time":124.980302218,"data":"sigstore.errors.TUFError: Failed to refresh TUF metadata\n"}
+,{"stream_name":"stderr","time":125.174014687,"data":"Process SpawnProcess-1:\n"}
+,{"stream_name":"stderr","time":125.174043144,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":125.174046374,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/_internal/tuf.py\", line 117, in __init__\n"}
+,{"stream_name":"stderr","time":125.174075813,"data":"    self._updater = Updater(\n"}
+,{"stream_name":"stderr","time":125.174080364,"data":"                    ~~~~~~~^\n"}
+,{"stream_name":"stderr","time":125.174084171,"data":"        metadata_dir=str(self._metadata_dir),\n"}
+,{"stream_name":"stderr","time":125.174087701,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174091392,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":125.174095613,"data":"        bootstrap=root_json,\n"}
+,{"stream_name":"stderr","time":125.174098913,"data":"        ^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174104571,"data":"    )\n"}
+,{"stream_name":"stderr","time":125.174107776,"data":"    ^\n"}
+,{"stream_name":"stderr","time":125.17411098,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tuf/ngclient/updater.py\", line 148, in __init__\n"}
+,{"stream_name":"stderr","time":125.174114604,"data":"    self._update_root_symlink()\n"}
+,{"stream_name":"stderr","time":125.174117913,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":125.174121127,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tuf/ngclient/updater.py\", line 373, in _update_root_symlink\n"}
+,{"stream_name":"stderr","time":125.174124748,"data":"    os.symlink(current, linkname)\n"}
+,{"stream_name":"stderr","time":125.174127955,"data":"    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174131244,"data":"FileExistsError: [Errno 17] File exists: 'root_history/15.root.json' -\u003e '/root/.local/share/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json'\n"}
+,{"stream_name":"stderr","time":125.174135074,"data":"\n"}
+,{"stream_name":"stderr","time":125.17413815,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":125.174141479,"data":"\n"}
+,{"stream_name":"stderr","time":125.174149403,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":125.17415239,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313, in _bootstrap\n"}
+,{"stream_name":"stderr","time":125.17415487,"data":"    self.run()\n"}
+,{"stream_name":"stderr","time":125.17415704,"data":"    ~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":125.174167099,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108, in run\n"}
+,{"stream_name":"stderr","time":125.17416958,"data":"    self._target(*self._args, **self._kwargs)\n"}
+,{"stream_name":"stderr","time":125.174171916,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174174114,"data":"  File \"/kaggle/working/run_exp.py\", line 2108, in run_falcon_shard_worker\n"}
+,{"stream_name":"stderr","time":125.174176526,"data":"    mdl = AutoModelForCausalLM.from_pretrained(\n"}
+,{"stream_name":"stderr","time":125.174185317,"data":"        FALCON_MODEL_ID, torch_dtype=torch.bfloat16, device_map={\"\": gpu_id}, attn_implementation=\"sdpa\"\n"}
+,{"stream_name":"stderr","time":125.17418795,"data":"    )\n"}
+,{"stream_name":"stderr","time":125.174190149,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py\", line 471, in from_pretrained\n"}
+,{"stream_name":"stderr","time":125.174192624,"data":"    return model_class.from_pretrained(\n"}
+,{"stream_name":"stderr","time":125.174194819,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":125.174197,"data":"        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs\n"}
+,{"stream_name":"stderr","time":125.174199419,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174201842,"data":"    )\n"}
+,{"stream_name":"stderr","time":125.174204022,"data":"    ^\n"}
+,{"stream_name":"stderr","time":125.174206187,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 4496, in from_pretrained\n"}
+,{"stream_name":"stderr","time":125.174210344,"data":"    model.set_use_kernels(use_kernels, kernel_config, kernels_mode, device_map)\n"}
+,{"stream_name":"stderr","time":125.174212696,"data":"    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174214949,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 3922, in set_use_kernels\n"}
+,{"stream_name":"stderr","time":125.174217276,"data":"    kernelize(self, device_map=device_map)\n"}
+,{"stream_name":"stderr","time":125.174219467,"data":"    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174221656,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 341, in wrapper\n"}
+,{"stream_name":"stderr","time":125.174223979,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":125.174226151,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/hub_kernels.py\", line 569, in kernelize\n"}
+,{"stream_name":"stderr","time":125.174228754,"data":"    _kernels_kernelize(model, device=used_device, mode=used_mode, use_fallback=KernelizeFallback.ALL)\n"}
+,{"stream_name":"stderr","time":125.174231187,"data":"    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174233589,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/kernelize.py\", line 291, in kernelize\n"}
+,{"stream_name":"stderr","time":125.174235927,"data":"    kernelize_layer(\n"}
+,{"stream_name":"stderr","time":125.174238164,"data":"    ~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":125.174240291,"data":"        module,\n"}
+,{"stream_name":"stderr","time":125.174242519,"data":"        ^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174244614,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":125.174249656,"data":"        device_index=device_index,\n"}
+,{"stream_name":"stderr","time":125.17425207,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174254417,"data":"    )\n"}
+,{"stream_name":"stderr","time":125.174256539,"data":"    ^\n"}
+,{"stream_name":"stderr","time":125.174258641,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py\", line 690, in kernelize_layer\n"}
+,{"stream_name":"stderr","time":125.174261013,"data":"    layer = _get_layer_memoize(repo, module_class)\n"}
+,{"stream_name":"stderr","time":125.174263227,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py\", line 822, in _get_layer_memoize\n"}
+,{"stream_name":"stderr","time":125.174265572,"data":"    layer = repo.load()\n"}
+,{"stream_name":"stderr","time":125.17426772,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py\", line 148, in load\n"}
+,{"stream_name":"stderr","time":125.174270026,"data":"    kernel = get_kernel(\n"}
+,{"stream_name":"stderr","time":125.174272186,"data":"        self._repo_id,\n"}
+,{"stream_name":"stderr","time":125.174274322,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":125.174276566,"data":"        check_arch=self._check_arch,\n"}
+,{"stream_name":"stderr","time":125.174278744,"data":"    )\n"}
+,{"stream_name":"stderr","time":125.174280837,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/load.py\", line 194, in get_kernel\n"}
+,{"stream_name":"stderr","time":125.174283182,"data":"    return get_kernel_with_resolver(\n"}
+,{"stream_name":"stderr","time":125.174285332,"data":"        api=api,\n"}
+,{"stream_name":"stderr","time":125.17428747,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":125.174289681,"data":"        metadata_validator=AllMetadataValidator(validators=validators),\n"}
+,{"stream_name":"stderr","time":125.174291906,"data":"    )\n"}
+,{"stream_name":"stderr","time":125.17429401,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/load.py\", line 122, in get_kernel_with_resolver\n"}
+,{"stream_name":"stderr","time":125.174296409,"data":"    tree_only_local.validate_kernel(kernel_validator)\n"}
+,{"stream_name":"stderr","time":125.174298962,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.17430122,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/deps.py\", line 72, in validate_kernel\n"}
+,{"stream_name":"stderr","time":125.174303557,"data":"    validator.validate_kernel(kernel=self.location)\n"}
+,{"stream_name":"stderr","time":125.174305751,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174307926,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/validate.py\", line 249, in validate_kernel\n"}
+,{"stream_name":"stderr","time":125.174310284,"data":"    validator.validate_kernel(kernel=kernel)\n"}
+,{"stream_name":"stderr","time":125.174312483,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174314691,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/validate.py\", line 186, in validate_kernel\n"}
+,{"stream_name":"stderr","time":125.174317055,"data":"    result = verify_signature(kernel.variant_path, policy=self.policy, location=location)\n"}
+,{"stream_name":"stderr","time":125.174319354,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/verify.py\", line 243, in verify_signature\n"}
+,{"stream_name":"stderr","time":125.174324018,"data":"    verifier = Verifier.production()\n"}
+,{"stream_name":"stderr","time":125.174326246,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/verify/verifier.py\", line 112, in production\n"}
+,{"stream_name":"stderr","time":125.174328562,"data":"    config = ClientTrustConfig.production(offline=offline)\n"}
+,{"stream_name":"stderr","time":125.174330807,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/models.py\", line 937, in production\n"}
+,{"stream_name":"stderr","time":125.174333139,"data":"    return cls.from_tuf(DEFAULT_TUF_URL, offline)\n"}
+,{"stream_name":"stderr","time":125.174335329,"data":"           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174337516,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/models.py\", line 963, in from_tuf\n"}
+,{"stream_name":"stderr","time":125.174339821,"data":"    updater = TrustUpdater(url, offline, bootstrap_root)\n"}
+,{"stream_name":"stderr","time":125.174342022,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/_internal/tuf.py\", line 129, in __init__\n"}
+,{"stream_name":"stderr","time":125.17434436,"data":"    raise TUFError(\"Failed to refresh TUF metadata\") from e\n"}
+,{"stream_name":"stderr","time":125.174346672,"data":"sigstore.errors.TUFError: Failed to refresh TUF metadata\n"}
+,{"stream_name":"stderr","time":125.174348897,"data":"\n"}
+,{"stream_name":"stderr","time":125.174351099,"data":"Process SpawnProcess-1:\n"}
+,{"stream_name":"stderr","time":125.174353242,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":125.174356432,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/_internal/tuf.py\", line 117, in __init__\n"}
+,{"stream_name":"stderr","time":125.17435875,"data":"    self._updater = Updater(\n"}
+,{"stream_name":"stderr","time":125.174360928,"data":"                    ~~~~~~~^\n"}
+,{"stream_name":"stderr","time":125.174363092,"data":"        metadata_dir=str(self._metadata_dir),\n"}
+,{"stream_name":"stderr","time":125.174365349,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174367543,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":125.174369732,"data":"        bootstrap=root_json,\n"}
+,{"stream_name":"stderr","time":125.174371967,"data":"        ^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.17437413,"data":"    )\n"}
+,{"stream_name":"stderr","time":125.174376281,"data":"    ^\n"}
+,{"stream_name":"stderr","time":125.174378396,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tuf/ngclient/updater.py\", line 148, in __init__\n"}
+,{"stream_name":"stderr","time":125.174380692,"data":"    self._update_root_symlink()\n"}
+,{"stream_name":"stderr","time":125.174382857,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":125.174385484,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tuf/ngclient/updater.py\", line 373, in _update_root_symlink\n"}
+,{"stream_name":"stderr","time":125.174387873,"data":"    os.symlink(current, linkname)\n"}
+,{"stream_name":"stderr","time":125.174390075,"data":"    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174392312,"data":"FileExistsError: [Errno 17] File exists: 'root_history/15.root.json' -\u003e '/root/.local/share/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json'\n"}
+,{"stream_name":"stderr","time":125.174394776,"data":"\n"}
+,{"stream_name":"stderr","time":125.174396871,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":125.174401352,"data":"\n"}
+,{"stream_name":"stderr","time":125.174403482,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":125.174405684,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313, in _bootstrap\n"}
+,{"stream_name":"stderr","time":125.174407996,"data":"    self.run()\n"}
+,{"stream_name":"stderr","time":125.174410142,"data":"    ~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":125.174412306,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108, in run\n"}
+,{"stream_name":"stderr","time":125.174414558,"data":"    self._target(*self._args, **self._kwargs)\n"}
+,{"stream_name":"stderr","time":125.174416756,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174418956,"data":"  File \"/kaggle/working/run_exp.py\", line 2108, in run_falcon_shard_worker\n"}
+,{"stream_name":"stderr","time":125.174421208,"data":"    mdl = AutoModelForCausalLM.from_pretrained(\n"}
+,{"stream_name":"stderr","time":125.174423419,"data":"        FALCON_MODEL_ID, torch_dtype=torch.bfloat16, device_map={\"\": gpu_id}, attn_implementation=\"sdpa\"\n"}
+,{"stream_name":"stderr","time":125.174425865,"data":"    )\n"}
+,{"stream_name":"stderr","time":125.174427979,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py\", line 471, in from_pretrained\n"}
+,{"stream_name":"stderr","time":125.174430417,"data":"    return model_class.from_pretrained(\n"}
+,{"stream_name":"stderr","time":125.17443258,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":125.174434761,"data":"        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs\n"}
+,{"stream_name":"stderr","time":125.174437091,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174439439,"data":"    )\n"}
+,{"stream_name":"stderr","time":125.174441537,"data":"    ^\n"}
+,{"stream_name":"stderr","time":125.174443694,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 4496, in from_pretrained\n"}
+,{"stream_name":"stderr","time":125.174446101,"data":"    model.set_use_kernels(use_kernels, kernel_config, kernels_mode, device_map)\n"}
+,{"stream_name":"stderr","time":125.174448344,"data":"    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174450572,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 3922, in set_use_kernels\n"}
+,{"stream_name":"stderr","time":125.174452899,"data":"    kernelize(self, device_map=device_map)\n"}
+,{"stream_name":"stderr","time":125.174455074,"data":"    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174457241,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 341, in wrapper\n"}
+,{"stream_name":"stderr","time":125.174459557,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":125.174462004,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/hub_kernels.py\", line 569, in kernelize\n"}
+,{"stream_name":"stderr","time":125.174464391,"data":"    _kernels_kernelize(model, device=used_device, mode=used_mode, use_fallback=KernelizeFallback.ALL)\n"}
+,{"stream_name":"stderr","time":125.174466724,"data":"    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174469023,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/kernelize.py\", line 291, in kernelize\n"}
+,{"stream_name":"stderr","time":125.174477189,"data":"    kernelize_layer(\n"}
+,{"stream_name":"stderr","time":125.174479511,"data":"    ~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":125.174481651,"data":"        module,\n"}
+,{"stream_name":"stderr","time":125.174483794,"data":"        ^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174485932,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":125.174488134,"data":"        device_index=device_index,\n"}
+,{"stream_name":"stderr","time":125.174490325,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174492503,"data":"    )\n"}
+,{"stream_name":"stderr","time":125.174494582,"data":"    ^\n"}
+,{"stream_name":"stderr","time":125.174496679,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py\", line 690, in kernelize_layer\n"}
+,{"stream_name":"stderr","time":125.174499035,"data":"    layer = _get_layer_memoize(repo, module_class)\n"}
+,{"stream_name":"stderr","time":125.174501228,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py\", line 822, in _get_layer_memoize\n"}
+,{"stream_name":"stderr","time":125.174503568,"data":"    layer = repo.load()\n"}
+,{"stream_name":"stderr","time":125.17450571,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py\", line 148, in load\n"}
+,{"stream_name":"stderr","time":125.174508018,"data":"    kernel = get_kernel(\n"}
+,{"stream_name":"stderr","time":125.174510166,"data":"        self._repo_id,\n"}
+,{"stream_name":"stderr","time":125.174512284,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":125.174514484,"data":"        check_arch=self._check_arch,\n"}
+,{"stream_name":"stderr","time":125.174516653,"data":"    )\n"}
+,{"stream_name":"stderr","time":125.17451877,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/load.py\", line 194, in get_kernel\n"}
+,{"stream_name":"stderr","time":125.174521098,"data":"    return get_kernel_with_resolver(\n"}
+,{"stream_name":"stderr","time":125.174523347,"data":"        api=api,\n"}
+,{"stream_name":"stderr","time":125.174525466,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":125.17452766,"data":"        metadata_validator=AllMetadataValidator(validators=validators),\n"}
+,{"stream_name":"stderr","time":125.174529945,"data":"    )\n"}
+,{"stream_name":"stderr","time":125.174532191,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/load.py\", line 122, in get_kernel_with_resolver\n"}
+,{"stream_name":"stderr","time":125.174534551,"data":"    tree_only_local.validate_kernel(kernel_validator)\n"}
+,{"stream_name":"stderr","time":125.17453675,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174539163,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/deps.py\", line 72, in validate_kernel\n"}
+,{"stream_name":"stderr","time":125.174541531,"data":"    validator.validate_kernel(kernel=self.location)\n"}
+,{"stream_name":"stderr","time":125.174543729,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174545918,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/validate.py\", line 249, in validate_kernel\n"}
+,{"stream_name":"stderr","time":125.17454825,"data":"    validator.validate_kernel(kernel=kernel)\n"}
+,{"stream_name":"stderr","time":125.174550421,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174552603,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/validate.py\", line 186, in validate_kernel\n"}
+,{"stream_name":"stderr","time":125.174557368,"data":"    result = verify_signature(kernel.variant_path, policy=self.policy, location=location)\n"}
+,{"stream_name":"stderr","time":125.17455981,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/verify.py\", line 243, in verify_signature\n"}
+,{"stream_name":"stderr","time":125.174562136,"data":"    verifier = Verifier.production()\n"}
+,{"stream_name":"stderr","time":125.174564318,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/verify/verifier.py\", line 112, in production\n"}
+,{"stream_name":"stderr","time":125.174566605,"data":"    config = ClientTrustConfig.production(offline=offline)\n"}
+,{"stream_name":"stderr","time":125.174568823,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/models.py\", line 937, in production\n"}
+,{"stream_name":"stderr","time":125.174571187,"data":"    return cls.from_tuf(DEFAULT_TUF_URL, offline)\n"}
+,{"stream_name":"stderr","time":125.174573362,"data":"           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":125.174575567,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/models.py\", line 963, in from_tuf\n"}
+,{"stream_name":"stderr","time":125.174577836,"data":"    updater = TrustUpdater(url, offline, bootstrap_root)\n"}
+,{"stream_name":"stderr","time":125.174580048,"data":"  File \"/usr/local/lib/python3.13/dist-packages/sigstore/_internal/tuf.py\", line 129, in __init__\n"}
+,{"stream_name":"stderr","time":125.174582342,"data":"    raise TUFError(\"Failed to refresh TUF metadata\") from e\n"}
+,{"stream_name":"stderr","time":125.174584626,"data":"sigstore.errors.TUFError: Failed to refresh TUF metadata\n"}
+,{"stream_name":"stderr","time":126.903453642,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files:   5%|▍         | 1/21 [00:00\u003c00:02,  8.30it/s]\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files:   5%|▍         | 1/21 [00:00\u003c00:02,  8.30it/s]\n"}
+,{"stream_name":"stderr","time":127.137109946,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files:   5%|▍         | 1/21 [00:00\u003c00:02,  8.30it/s]\rFetching 21 files:  43%|████▎     | 9/21 [00:00\u003c00:00, 43.95it/s]\rFetching 21 files:  81%|████████  | 17/21 [00:00\u003c00:00, 55.64it/s]\rFetching 21 files:  43%|████▎     | 9/21 [00:00\u003c00:00, 43.95it/s]\rFetching 21 files:  81%|████████  | 17/21 [00:00\u003c00:00, 55.64it/s]\n"}
+,{"stream_name":"stderr","time":127.163703864,"data":"\rFetching 21 files:  43%|████▎     | 9/21 [00:00\u003c00:00, 43.95it/s]\rFetching 21 files:  81%|████████  | 17/21 [00:00\u003c00:00, 55.64it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 45.36it/s]\n"}
+,{"stream_name":"stderr","time":127.365802318,"data":"\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 45.36it/s]\n"}
+,{"stream_name":"stderr","time":127.365827792,"data":"\n"}
+,{"stream_name":"stderr","time":127.365832845,"data":"\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 45.36it/s]\n"}
+,{"stream_name":"stderr","time":127.855133058,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files:   2%|▏         | 1/43 [00:00\u003c00:05,  7.44it/s]\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files:   2%|▏         | 1/43 [00:00\u003c00:05,  7.44it/s]\n"}
+,{"stream_name":"stderr","time":128.089944039,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files:   2%|▏         | 1/43 [00:00\u003c00:05,  7.44it/s]\rFetching 43 files:  21%|██        | 9/43 [00:00\u003c00:00, 44.74it/s]\rFetching 43 files:  37%|███▋      | 16/43 [00:00\u003c00:00, 53.37it/s]\rFetching 43 files:  21%|██        | 9/43 [00:00\u003c00:00, 44.74it/s]\rFetching 43 files:  37%|███▋      | 16/43 [00:00\u003c00:00, 53.37it/s]\n"}
+,{"stream_name":"stderr","time":128.309989423,"data":"\rFetching 43 files:  21%|██        | 9/43 [00:00\u003c00:00, 44.74it/s]\rFetching 43 files:  37%|███▋      | 16/43 [00:00\u003c00:00, 53.37it/s]\rFetching 43 files:  53%|█████▎    | 23/43 [00:00\u003c00:00, 57.21it/s]\rFetching 43 files:  70%|██████▉   | 30/43 [00:00\u003c00:00, 59.73it/s]\rFetching 43 files:  53%|█████▎    | 23/43 [00:00\u003c00:00, 57.21it/s]\rFetching 43 files:  70%|██████▉   | 30/43 [00:00\u003c00:00, 59.73it/s]\n"}
+,{"stream_name":"stderr","time":128.530578473,"data":"\rFetching 43 files:  53%|█████▎    | 23/43 [00:00\u003c00:00, 57.21it/s]\rFetching 43 files:  70%|██████▉   | 30/43 [00:00\u003c00:00, 59.73it/s]\rFetching 43 files:  86%|████████▌ | 37/43 [00:00\u003c00:00, 60.73it/s]\rFetching 43 files:  86%|████████▌ | 37/43 [00:00\u003c00:00, 60.73it/s]\n"}
+,{"stream_name":"stderr","time":132.749508207,"data":"\rFetching 43 files:  86%|████████▌ | 37/43 [00:00\u003c00:00, 60.73it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:05\u003c00:00,  8.44it/s]\n"}
+,{"stream_name":"stderr","time":132.951730959,"data":"\rFetching 43 files: 100%|██████████| 43/43 [00:05\u003c00:00,  8.44it/s]\n"}
+,{"stream_name":"stderr","time":132.951751358,"data":"\n"}
+,{"stream_name":"stderr","time":132.951754397,"data":"\rFetching 43 files: 100%|██████████| 43/43 [00:05\u003c00:00,  8.44it/s]\n"}
+,{"stream_name":"stderr","time":138.828688625,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1436.92it/s]\n"}
+,{"stream_name":"stderr","time":138.85876142,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1607.89it/s]\n"}
+,{"stream_name":"stderr","time":139.019885369,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1436.92it/s]\n"}
+,{"stream_name":"stderr","time":139.019909574,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1607.89it/s]\n"}
+,{"stream_name":"stderr","time":139.019915568,"data":"\n"}
+,{"stream_name":"stderr","time":139.01991973,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1436.92it/s]\n"}
+,{"stream_name":"stderr","time":139.019924527,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1607.89it/s]\n"}
+,{"stream_name":"stderr","time":139.499741408,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1448.02it/s]\n"}
+,{"stream_name":"stderr","time":139.529490813,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1634.75it/s]\n"}
+,{"stream_name":"stderr","time":139.687321745,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1448.02it/s]\n"}
+,{"stream_name":"stderr","time":139.687372665,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1634.75it/s]\n"}
+,{"stream_name":"stderr","time":139.687378292,"data":"\n"}
+,{"stream_name":"stderr","time":139.687380993,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1448.02it/s]\n"}
+,{"stream_name":"stderr","time":139.687384251,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1634.75it/s]\n"}
+,{"stream_name":"stderr","time":140.157969999,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1457.49it/s]\n"}
+,{"stream_name":"stderr","time":140.189693548,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1520.52it/s]\n"}
+,{"stream_name":"stderr","time":140.345981182,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1457.49it/s]\n"}
+,{"stream_name":"stderr","time":140.346014134,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1520.52it/s]\n"}
+,{"stream_name":"stderr","time":140.346019588,"data":"\n"}
+,{"stream_name":"stderr","time":140.346022995,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1457.49it/s]\n"}
+,{"stream_name":"stderr","time":140.346027176,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1520.52it/s]\n"}
+,{"stream_name":"stderr","time":140.823764496,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1435.61it/s]\n"}
+,{"stream_name":"stderr","time":140.854498743,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1575.07it/s]\n"}
+,{"stream_name":"stderr","time":141.011481452,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1435.61it/s]\n"}
+,{"stream_name":"stderr","time":141.011515561,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1575.07it/s]\n"}
+,{"stream_name":"stderr","time":141.011521828,"data":"\n"}
+,{"stream_name":"stderr","time":141.011525928,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1435.61it/s]\n"}
+,{"stream_name":"stderr","time":141.011534349,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1575.07it/s]\n"}
+,{"stream_name":"stderr","time":141.610288334,"data":"\rFetching 7 files:   0%|          | 0/7 [00:00\u003c?, ?it/s]\rFetching 7 files:  29%|██▊       | 2/7 [00:00\u003c00:00, 17.49it/s]\rFetching 7 files:   0%|          | 0/7 [00:00\u003c?, ?it/s]\rFetching 7 files:  29%|██▊       | 2/7 [00:00\u003c00:00, 17.49it/s]\n"}
+,{"stream_name":"stderr","time":142.208359112,"data":"\rFetching 7 files:   0%|          | 0/7 [00:00\u003c?, ?it/s]\rFetching 7 files:  29%|██▊       | 2/7 [00:00\u003c00:00, 17.49it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00,  8.39it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00,  8.75it/s]\n"}
+,{"stream_name":"stderr","time":142.407371054,"data":"\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00,  8.39it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00,  8.75it/s]\n"}
+,{"stream_name":"stderr","time":142.407403898,"data":"\n"}
+,{"stream_name":"stderr","time":142.407407349,"data":"\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00,  8.39it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00,  8.75it/s]\n"}
+,{"stream_name":"stderr","time":143.315854205,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files:   5%|▍         | 1/21 [00:00\u003c00:02,  8.13it/s]\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files:   5%|▍         | 1/21 [00:00\u003c00:02,  8.13it/s]\n"}
+,{"stream_name":"stderr","time":143.475723185,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files:   5%|▍         | 1/21 [00:00\u003c00:02,  8.13it/s]\rFetching 21 files:  48%|████▊     | 10/21 [00:00\u003c00:00, 49.53it/s]\rFetching 21 files:  86%|████████▌ | 18/21 [00:00\u003c00:00, 59.43it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 57.99it/s]\n"}
+,{"stream_name":"stderr","time":143.548621172,"data":"\rFetching 21 files:  48%|████▊     | 10/21 [00:00\u003c00:00, 49.53it/s]\rFetching 21 files:  86%|████████▌ | 18/21 [00:00\u003c00:00, 59.43it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 57.99it/s]\n"}
+,{"stream_name":"stderr","time":143.548652372,"data":"\n"}
+,{"stream_name":"stderr","time":143.548655992,"data":"\rFetching 21 files:  48%|████▊     | 10/21 [00:00\u003c00:00, 49.53it/s]\rFetching 21 files:  86%|████████▌ | 18/21 [00:00\u003c00:00, 59.43it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 57.99it/s]\n"}
+,{"stream_name":"stderr","time":204.850685773,"data":"[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.\n"}
+,{"stream_name":"stderr","time":205.060092781,"data":"[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.\n"}
+,{"stream_name":"stderr","time":205.060118461,"data":"\n"}
+,{"stream_name":"stderr","time":205.060148127,"data":"[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.\n"}
+,{"stream_name":"stdout","time":625.087634348,"data":"[GPU1:FalconH1-S1] [2wikimqa] 5/15 (7.9m, Hq=0.84) | Or=60.0 LKV+P=60.0 S0=60.0 S1=60.0 S2=60.0 S3=60.0 S4=60.0\n"}
+,{"stream_name":"stdout","time":625.298143373,"data":"[GPU1:FalconH1-S1] [2wikimqa] 5/15 (7.9m, Hq=0.84) | Or=60.0 LKV+P=60.0 S0=60.0 S1=60.0 S2=60.0 S3=60.0 S4=60.0\n"}
+,{"stream_name":"stdout","time":1327.40877881,"data":"[GPU1:FalconH1-S1] [2wikimqa] 10/15 (19.6m, Hq=0.83) | Or=55.2 LKV+P=41.8 S0=70.0 S1=68.3 S2=60.0 S3=60.0 S4=50.0\n"}
+,{"stream_name":"stdout","time":1327.617083385,"data":"[GPU1:FalconH1-S1] [2wikimqa] 10/15 (19.6m, Hq=0.83) | Or=55.2 LKV+P=41.8 S0=70.0 S1=68.3 S2=60.0 S3=60.0 S4=50.0\n"}
+,{"stream_name":"stdout","time":1722.303122753,"data":"[GPU1:FalconH1-S1] [2wikimqa] 15/15 (26.2m, Hq=0.82) | Or=53.5 LKV+P=37.9 S0=63.3 S1=62.2 S2=56.7 S3=56.7 S4=50.0\n"}
+,{"stream_name":"stdout","time":1722.514572222,"data":"[GPU1:FalconH1-S1] [2wikimqa] 15/15 (26.2m, Hq=0.82) | Or=53.5 LKV+P=37.9 S0=63.3 S1=62.2 S2=56.7 S3=56.7 S4=50.0\n"}
+,{"stream_name":"stdout","time":2027.03681095,"data":"[GPU1:FalconH1-S1] [niah_multikey_2] 5/15 (5.1m, Hq=0.88) | Or=100.0 LKV+P=60.0 S0=40.0 S1=40.0 S2=60.0 S3=60.0 S4=60.0\n"}
+,{"stream_name":"stdout","time":2027.247374507,"data":"[GPU1:FalconH1-S1] [niah_multikey_2] 5/15 (5.1m, Hq=0.88) | Or=100.0 LKV+P=60.0 S0=40.0 S1=40.0 S2=60.0 S3=60.0 S4=60.0\n"}
+,{"stream_name":"stdout","time":2332.070980874,"data":"[GPU1:FalconH1-S1] [niah_multikey_2] 10/15 (10.2m, Hq=0.88) | Or=100.0 LKV+P=70.0 S0=60.0 S1=60.0 S2=70.0 S3=80.0 S4=80.0\n"}
+,{"stream_name":"stdout","time":2332.277344435,"data":"[GPU1:FalconH1-S1] [niah_multikey_2] 10/15 (10.2m, Hq=0.88) | Or=100.0 LKV+P=70.0 S0=60.0 S1=60.0 S2=70.0 S3=80.0 S4=80.0\n"}
+,{"stream_name":"stdout","time":2635.427176312,"data":"[GPU1:FalconH1-S1] [niah_multikey_2] 15/15 (15.2m, Hq=0.88) | Or=100.0 LKV+P=66.7 S0=60.0 S1=60.0 S2=66.7 S3=80.0 S4=80.0\n"}
+,{"stream_name":"stdout","time":2635.638656456,"data":"[GPU1:FalconH1-S1] [niah_multikey_2] 15/15 (15.2m, Hq=0.88) | Or=100.0 LKV+P=66.7 S0=60.0 S1=60.0 S2=66.7 S3=80.0 S4=80.0\n"}
+,{"stream_name":"stdout","time":3212.630256833,"data":"[GPU1:FalconH1-S1] [cwe] 5/15 (9.6m, Hq=0.89) | Or=90.0 LKV+P=70.0 S0=60.0 S1=62.0 S2=64.0 S3=66.0 S4=66.0\n"}
+,{"stream_name":"stdout","time":3212.83649195,"data":"[GPU1:FalconH1-S1] [cwe] 5/15 (9.6m, Hq=0.89) | Or=90.0 LKV+P=70.0 S0=60.0 S1=62.0 S2=64.0 S3=66.0 S4=66.0\n"}
+,{"stream_name":"stdout","time":3798.871273466,"data":"[GPU1:FalconH1-S1] [cwe] 10/15 (19.4m, Hq=0.89) | Or=80.0 LKV+P=65.0 S0=56.0 S1=59.0 S2=60.0 S3=60.0 S4=67.0\n"}
+,{"stream_name":"stdout","time":3799.077691603,"data":"[GPU1:FalconH1-S1] [cwe] 10/15 (19.4m, Hq=0.89) | Or=80.0 LKV+P=65.0 S0=56.0 S1=59.0 S2=60.0 S3=60.0 S4=67.0\n"}
+,{"stream_name":"stdout","time":4381.353517373,"data":"[GPU1:FalconH1-S1] [cwe] 15/15 (29.1m, Hq=0.89) | Or=80.7 LKV+P=66.7 S0=57.3 S1=58.0 S2=60.0 S3=60.0 S4=64.0\n"}
+,{"stream_name":"stdout","time":4381.560185564,"data":"[GPU1:FalconH1-S1] [cwe] 15/15 (29.1m, Hq=0.89) | Or=80.7 LKV+P=66.7 S0=57.3 S1=58.0 S2=60.0 S3=60.0 S4=64.0\n"}
+,{"stream_name":"stdout","time":4455.445292069,"data":"[GPU1:FalconH1-S1] [Lyapunov Falcon] 5/25 (1.2m)\n"}
+,{"stream_name":"stdout","time":4455.651501692,"data":"[GPU1:FalconH1-S1] [Lyapunov Falcon] 5/25 (1.2m)\n"}
+,{"stream_name":"stdout","time":4529.417907994,"data":"[GPU1:FalconH1-S1] [Lyapunov Falcon] 10/25 (2.5m)\n"}
+,{"stream_name":"stdout","time":4529.627718892,"data":"[GPU1:FalconH1-S1] [Lyapunov Falcon] 10/25 (2.5m)\n"}
+,{"stream_name":"stdout","time":4603.59352069,"data":"[GPU1:FalconH1-S1] [Lyapunov Falcon] 15/25 (3.7m)\n"}
+,{"stream_name":"stdout","time":4603.800226121,"data":"[GPU1:FalconH1-S1] [Lyapunov Falcon] 15/25 (3.7m)\n"}
+,{"stream_name":"stdout","time":4677.26649616,"data":"[GPU1:FalconH1-S1] [Lyapunov Falcon] 20/25 (4.9m)\n"}
+,{"stream_name":"stdout","time":4677.473227391,"data":"[GPU1:FalconH1-S1] [Lyapunov Falcon] 20/25 (4.9m)\n"}
+,{"stream_name":"stdout","time":4751.11727494,"data":"[GPU1:FalconH1-S1] [Lyapunov Falcon] 25/25 (6.2m)\n"}
+,{"stream_name":"stdout","time":4751.119315471,"data":"[GPU1:FalconH1-S1] PHASE A COMPLETE in 77.8 min -\u003e /kaggle/working/r2c_falcon_lyapunov_falcon_s1.json\n"}
+,{"stream_name":"stdout","time":4751.324000786,"data":"[GPU1:FalconH1-S1] [Lyapunov Falcon] 25/25 (6.2m)\n"}
+,{"stream_name":"stdout","time":4751.324028398,"data":"[GPU1:FalconH1-S1] PHASE A COMPLETE in 77.8 min -\u003e /kaggle/working/r2c_falcon_lyapunov_falcon_s1.json\n"}
+,{"stream_name":"stderr","time":4753.914583991,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4753.914996362,"data":"  File \"/kaggle/working/run_exp.py\", line 2613, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":4753.915021274,"data":"    main()\n"}
+,{"stream_name":"stderr","time":4753.915025055,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":4753.915027887,"data":"  File \"/kaggle/working/run_exp.py\", line 2496, in main\n"}
+,{"stream_name":"stderr","time":4753.915031027,"data":"    raise RuntimeError(f\"Phase A Falcon failed: s0={p0.exitcode}, s1={p1.exitcode}\")\n"}
+,{"stream_name":"stderr","time":4753.915034102,"data":"RuntimeError: Phase A Falcon failed: s0=1, s1=0\n"}
+,{"stream_name":"stderr","time":4754.117332205,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4754.117371744,"data":"  File \"/kaggle/working/run_exp.py\", line 2613, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":4754.117377455,"data":"    main()\n"}
+,{"stream_name":"stderr","time":4754.11738178,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":4754.117386052,"data":"  File \"/kaggle/working/run_exp.py\", line 2496, in main\n"}
+,{"stream_name":"stderr","time":4754.117390923,"data":"    raise RuntimeError(f\"Phase A Falcon failed: s0={p0.exitcode}, s1={p1.exitcode}\")\n"}
+,{"stream_name":"stderr","time":4754.117395395,"data":"RuntimeError: Phase A Falcon failed: s0=1, s1=0\n"}
+,{"stream_name":"stderr","time":4754.117399597,"data":"\n"}
+,{"stream_name":"stderr","time":4754.117403913,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4754.117408218,"data":"  File \"/kaggle/working/run_exp.py\", line 2613, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":4754.117412598,"data":"    main()\n"}
+,{"stream_name":"stderr","time":4754.117416606,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":4754.117420801,"data":"  File \"/kaggle/working/run_exp.py\", line 2496, in main\n"}
+,{"stream_name":"stderr","time":4754.117425265,"data":"    raise RuntimeError(f\"Phase A Falcon failed: s0={p0.exitcode}, s1={p1.exitcode}\")\n"}
+,{"stream_name":"stderr","time":4754.11742981,"data":"RuntimeError: Phase A Falcon failed: s0=1, s1=0\n"}
+,{"stream_name":"stderr","time":4755.399239611,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4755.400006101,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":4755.400020171,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":4755.400026804,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4755.400031689,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":4755.400049062,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":4755.400060816,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4755.400063658,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":4755.400079093,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":4755.400095077,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":4755.400099427,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":4755.400103554,"data":"Exception encountered at \"In [2]\":\n"}
+,{"stream_name":"stderr","time":4755.400107282,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":4755.400111269,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":4755.400115324,"data":"/tmp/ipykernel_23/1679365134.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":4755.400118881,"data":"      4 rc = subprocess.call([sys.executable, \"-u\", \"/kaggle/working/run_exp.py\"])\n"}
+,{"stream_name":"stderr","time":4755.400122567,"data":"      5 if rc != 0:\n"}
+,{"stream_name":"stderr","time":4755.400125703,"data":"----\u003e 6     raise RuntimeError(f\"Experiment exited with code {rc}\")\n"}
+,{"stream_name":"stderr","time":4755.400129241,"data":"\n"}
+,{"stream_name":"stderr","time":4755.400132412,"data":"RuntimeError: Experiment exited with code 1\n"}
+,{"stream_name":"stderr","time":4755.400135661,"data":"\n"}
+,{"stream_name":"stderr","time":4757.538372468,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4757.538400914,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4757.679251628,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4757.679278457,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4758.442557201,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4758.526233433,"data":"[NbConvertApp] Writing 167421 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4761.067669067,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4761.594462857,"data":"[NbConvertApp] Writing 558337 bytes to __results__.html\n"}
+]

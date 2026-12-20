@@ -1,0 +1,841 @@
+{
+  "step0_vllm_env": {
+    "tmp_pkg_dir": "/tmp/vllm_v1_pkg",
+    "torch_before": "2.11.0+cu130",
+    "transformers_before": "5.27.1",
+    "installed_deps": [
+      "pybase64",
+      "cbor2",
+      "msgspec",
+      "py-cpuinfo",
+      "partial-json-parser",
+      "pyzmq",
+      "python-json-logger",
+      "ijson",
+      "setproctitle",
+      "compressed-tensors",
+      "depyf",
+      "llguidance",
+      "outlines-core",
+      "xgrammar",
+      "mistral-common",
+      "prometheus-fastapi-instrumentator",
+      "model-hosting-container-standards",
+      "oss-harmony",
+      "opentelemetry-api",
+      "opentelemetry-sdk",
+      "opentelemetry-exporter-otlp",
+      "opentelemetry-semantic-conventions-ai",
+      "protobuf",
+      "outlines_core",
+      "mistral_common",
+      "pyyaml",
+      "anthropic",
+      "mcp"
+    ],
+    "auto_healed_deps": [
+      "tvm-ffi"
+    ],
+    "vllm_version": "0.35.0",
+    "imported_modules": {
+      "vllm": true,
+      "vllm.v1.kv_cache_interface": true,
+      "vllm.v1.core.block_pool": true,
+      "vllm.v1.core.kv_cache_utils": true,
+      "vllm.v1.core.kv_cache_coordinator": true,
+      "vllm.v1.core.kv_cache_manager": true,
+      "vllm.entrypoints.llm": false
+    },
+    "all_core_imported": false,
+    "error": "Cannot auto-heal tvm_ffi (-> tvm-ffi): ModuleNotFoundError: No module named 'tvm_ffi'",
+    "torch_after": "2.11.0+cu130",
+    "transformers_after": "5.27.1"
+  },
+  "proof1_real_upstream_vllm_v1_blockpool": {
+    "granite_fp32_mamba": {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "kv_pool_budget_mib": 7737.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "ImportError: cannot import name 'FullAttentionSpec' from 'vllm.v1.kv_cache_interface' (/tmp/vllm_v1_pkg/vllm/v1/kv_cache_interface.py)",
+            "block_size": 1040,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 952,
+            "max_logical_blocks": 95,
+            "effective_kv_tokens": 98800,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 72.9
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 53.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 38.06,
+              "fragmentation_waste_pct": 27.2,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 1.02,
+              "fragmentation_waste_pct": 19.67,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "ImportError: cannot import name 'FullAttentionSpec' from 'vllm.v1.kv_cache_interface' (/tmp/vllm_v1_pkg/vllm/v1/kv_cache_interface.py)",
+            "block_size": 16,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 955,
+            "max_logical_blocks": 95,
+            "effective_kv_tokens": 1520,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 72.9
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 5.64,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 497,
+              "max_concurrent_seqs": 4
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 1.01,
+              "fragmentation_waste_pct": 0.82,
+              "preemptions": 500,
+              "max_concurrent_seqs": 3
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 9.47,
+              "fragmentation_waste_pct": 0.4,
+              "preemptions": 500,
+              "max_concurrent_seqs": 1
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "ImportError: cannot import name 'FullAttentionSpec' from 'vllm.v1.kv_cache_interface' (/tmp/vllm_v1_pkg/vllm/v1/kv_cache_interface.py)",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 57115,
+            "max_logical_blocks": 57115,
+            "effective_kv_tokens": 913840,
+            "scratchpad_mib": 583.17,
+            "centroid_reserved_mib": 14.38,
+            "mamba_page_mib_all_layers": 72.9
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 9.25,
+      "capacity_gain_zerostate_vs_all_x": 601.21
+    },
+    "granite_fp16_mamba": {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "kv_pool_budget_mib": 7737.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "ImportError: cannot import name 'FullAttentionSpec' from 'vllm.v1.kv_cache_interface' (/tmp/vllm_v1_pkg/vllm/v1/kv_cache_interface.py)",
+            "block_size": 528,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 1875,
+            "max_logical_blocks": 187,
+            "effective_kv_tokens": 98736,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 36.9
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 31.85,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 39.84,
+              "fragmentation_waste_pct": 16.83,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 6.25,
+              "fragmentation_waste_pct": 11.31,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "ImportError: cannot import name 'FullAttentionSpec' from 'vllm.v1.kv_cache_interface' (/tmp/vllm_v1_pkg/vllm/v1/kv_cache_interface.py)",
+            "block_size": 16,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 1887,
+            "max_logical_blocks": 188,
+            "effective_kv_tokens": 3008,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 36.9
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 16.45,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 401,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 6.39,
+              "fragmentation_waste_pct": 0.58,
+              "preemptions": 499,
+              "max_concurrent_seqs": 7
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 7.05,
+              "fragmentation_waste_pct": 0.35,
+              "preemptions": 499,
+              "max_concurrent_seqs": 2
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "ImportError: cannot import name 'FullAttentionSpec' from 'vllm.v1.kv_cache_interface' (/tmp/vllm_v1_pkg/vllm/v1/kv_cache_interface.py)",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 59414,
+            "max_logical_blocks": 59414,
+            "effective_kv_tokens": 950624,
+            "scratchpad_mib": 295.17,
+            "centroid_reserved_mib": 14.96,
+            "mamba_page_mib_all_layers": 36.9
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 9.63,
+      "capacity_gain_zerostate_vs_all_x": 316.03
+    },
+    "qwen35_fp32_gdn": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "kv_pool_budget_mib": 5166.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "ImportError: cannot import name 'FullAttentionSpec' from 'vllm.v1.kv_cache_interface' (/tmp/vllm_v1_pkg/vllm/v1/kv_cache_interface.py)",
+            "block_size": 528,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 313,
+            "max_logical_blocks": 78,
+            "effective_kv_tokens": 41184,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 49.12
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 31.85,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 4.53,
+              "fragmentation_waste_pct": 16.83,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 4.24,
+              "fragmentation_waste_pct": 11.31,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "ImportError: cannot import name 'FullAttentionSpec' from 'vllm.v1.kv_cache_interface' (/tmp/vllm_v1_pkg/vllm/v1/kv_cache_interface.py)",
+            "block_size": 16,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 315,
+            "max_logical_blocks": 78,
+            "effective_kv_tokens": 1248,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 49.12
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 2.28,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 498,
+              "max_concurrent_seqs": 3
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 0.77,
+              "fragmentation_waste_pct": 0.98,
+              "preemptions": 500,
+              "max_concurrent_seqs": 3
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 9.84,
+              "fragmentation_waste_pct": 0.32,
+              "preemptions": 500,
+              "max_concurrent_seqs": 1
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "ImportError: cannot import name 'FullAttentionSpec' from 'vllm.v1.kv_cache_interface' (/tmp/vllm_v1_pkg/vllm/v1/kv_cache_interface.py)",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 9517,
+            "max_logical_blocks": 9517,
+            "effective_kv_tokens": 152272,
+            "scratchpad_mib": 393.0,
+            "centroid_reserved_mib": 14.09,
+            "mamba_page_mib_all_layers": 49.12
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 3.7,
+      "capacity_gain_zerostate_vs_all_x": 122.01
+    },
+    "ref_51250_784tok": {
+      "model_id": "Qwen/Qwen3.5-MoE-Ref51250",
+      "kv_pool_budget_mib": 5166.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "ImportError: cannot import name 'FullAttentionSpec' from 'vllm.v1.kv_cache_interface' (/tmp/vllm_v1_pkg/vllm/v1/kv_cache_interface.py)",
+            "block_size": 784,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 210,
+            "max_logical_blocks": 52,
+            "effective_kv_tokens": 40768,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 73.12
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 38.95,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 1.77,
+              "fragmentation_waste_pct": 22.44,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 1.0,
+              "fragmentation_waste_pct": 16.02,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "ImportError: cannot import name 'FullAttentionSpec' from 'vllm.v1.kv_cache_interface' (/tmp/vllm_v1_pkg/vllm/v1/kv_cache_interface.py)",
+            "block_size": 16,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 211,
+            "max_logical_blocks": 52,
+            "effective_kv_tokens": 832,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 73.12
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 499,
+              "max_concurrent_seqs": 2
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 1.26,
+              "preemptions": 500,
+              "max_concurrent_seqs": 1
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 0.0,
+              "preemptions": 500,
+              "max_concurrent_seqs": 0
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "upstream_mamba_spec_verified": false,
+            "upstream_attn_spec_verified": false,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "ImportError: cannot import name 'FullAttentionSpec' from 'vllm.v1.kv_cache_interface' (/tmp/vllm_v1_pkg/vllm/v1/kv_cache_interface.py)",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 9134,
+            "max_logical_blocks": 9134,
+            "effective_kv_tokens": 146144,
+            "scratchpad_mib": 585.0,
+            "centroid_reserved_mib": 13.52,
+            "mamba_page_mib_all_layers": 73.12
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "fallback_after_error(AttributeError)",
+              "upstream_eviction_verified": false,
+              "upstream_pool_error": "AttributeError: 'list' object has no attribute 'is_null'",
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 3.58,
+      "capacity_gain_zerostate_vs_all_x": 175.65
+    }
+  },
+  "proof2_live_tier1_llm_boot_t4": {
+    "granite": {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "booted": false,
+      "attempts": [
+        {
+          "model_id": "ibm-granite/granite-4.0-h-micro",
+          "backend": "AUTO",
+          "gpu_id": 0,
+          "returncode": 1,
+          "elapsed_sec": 12.3,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [],
+          "stderr_tail": "tput/backend_xgrammar.py\", line 243, in XgrammarGrammar\n    matcher: xgr.GrammarMatcher = field(hash=False)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 392, in __getattr__\n    self._module = self._load()\n                   ~~~~~~~~~~^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 382, in _load\n    raise err from None\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 376, in _load\n    module = importlib.import_module(self.__name__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/xgrammar/__init__.py\", line 1, in <module>\n    from . import exception, load_binding, structural_tag, testing\n  File \"/tmp/vllm_v1_pkg/xgrammar/exception.py\", line 3, in <module>\n    from tvm_ffi import register_error\nModuleNotFoundError: No module named 'tvm_ffi'"
+        },
+        {
+          "model_id": "ibm-granite/granite-4.0-h-micro",
+          "backend": "TRITON_ATTN",
+          "gpu_id": 0,
+          "returncode": 1,
+          "elapsed_sec": 10.0,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [],
+          "stderr_tail": "tput/backend_xgrammar.py\", line 243, in XgrammarGrammar\n    matcher: xgr.GrammarMatcher = field(hash=False)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 392, in __getattr__\n    self._module = self._load()\n                   ~~~~~~~~~~^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 382, in _load\n    raise err from None\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 376, in _load\n    module = importlib.import_module(self.__name__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/xgrammar/__init__.py\", line 1, in <module>\n    from . import exception, load_binding, structural_tag, testing\n  File \"/tmp/vllm_v1_pkg/xgrammar/exception.py\", line 3, in <module>\n    from tvm_ffi import register_error\nModuleNotFoundError: No module named 'tvm_ffi'"
+        },
+        {
+          "model_id": "ibm-granite/granite-4.0-h-micro",
+          "backend": "XFORMERS",
+          "gpu_id": 0,
+          "returncode": 1,
+          "elapsed_sec": 10.2,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [],
+          "stderr_tail": "tput/backend_xgrammar.py\", line 243, in XgrammarGrammar\n    matcher: xgr.GrammarMatcher = field(hash=False)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 392, in __getattr__\n    self._module = self._load()\n                   ~~~~~~~~~~^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 382, in _load\n    raise err from None\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 376, in _load\n    module = importlib.import_module(self.__name__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/xgrammar/__init__.py\", line 1, in <module>\n    from . import exception, load_binding, structural_tag, testing\n  File \"/tmp/vllm_v1_pkg/xgrammar/exception.py\", line 3, in <module>\n    from tvm_ffi import register_error\nModuleNotFoundError: No module named 'tvm_ffi'"
+        },
+        {
+          "model_id": "ibm-granite/granite-4.0-h-micro",
+          "backend": "FLEX_ATTENTION",
+          "gpu_id": 0,
+          "returncode": 1,
+          "elapsed_sec": 10.0,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [],
+          "stderr_tail": "tput/backend_xgrammar.py\", line 243, in XgrammarGrammar\n    matcher: xgr.GrammarMatcher = field(hash=False)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 392, in __getattr__\n    self._module = self._load()\n                   ~~~~~~~~~~^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 382, in _load\n    raise err from None\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 376, in _load\n    module = importlib.import_module(self.__name__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/xgrammar/__init__.py\", line 1, in <module>\n    from . import exception, load_binding, structural_tag, testing\n  File \"/tmp/vllm_v1_pkg/xgrammar/exception.py\", line 3, in <module>\n    from tvm_ffi import register_error\nModuleNotFoundError: No module named 'tvm_ffi'"
+        }
+      ]
+    },
+    "qwen35": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "booted": false,
+      "attempts": [
+        {
+          "model_id": "Qwen/Qwen3.5-4B",
+          "backend": "AUTO",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 10.0,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [],
+          "stderr_tail": "tput/backend_xgrammar.py\", line 243, in XgrammarGrammar\n    matcher: xgr.GrammarMatcher = field(hash=False)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 392, in __getattr__\n    self._module = self._load()\n                   ~~~~~~~~~~^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 382, in _load\n    raise err from None\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 376, in _load\n    module = importlib.import_module(self.__name__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/xgrammar/__init__.py\", line 1, in <module>\n    from . import exception, load_binding, structural_tag, testing\n  File \"/tmp/vllm_v1_pkg/xgrammar/exception.py\", line 3, in <module>\n    from tvm_ffi import register_error\nModuleNotFoundError: No module named 'tvm_ffi'"
+        },
+        {
+          "model_id": "Qwen/Qwen3.5-4B",
+          "backend": "TRITON_ATTN",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 10.1,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [],
+          "stderr_tail": "tput/backend_xgrammar.py\", line 243, in XgrammarGrammar\n    matcher: xgr.GrammarMatcher = field(hash=False)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 392, in __getattr__\n    self._module = self._load()\n                   ~~~~~~~~~~^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 382, in _load\n    raise err from None\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 376, in _load\n    module = importlib.import_module(self.__name__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/xgrammar/__init__.py\", line 1, in <module>\n    from . import exception, load_binding, structural_tag, testing\n  File \"/tmp/vllm_v1_pkg/xgrammar/exception.py\", line 3, in <module>\n    from tvm_ffi import register_error\nModuleNotFoundError: No module named 'tvm_ffi'"
+        },
+        {
+          "model_id": "Qwen/Qwen3.5-4B",
+          "backend": "XFORMERS",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 10.0,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [],
+          "stderr_tail": "tput/backend_xgrammar.py\", line 243, in XgrammarGrammar\n    matcher: xgr.GrammarMatcher = field(hash=False)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 392, in __getattr__\n    self._module = self._load()\n                   ~~~~~~~~~~^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 382, in _load\n    raise err from None\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 376, in _load\n    module = importlib.import_module(self.__name__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/xgrammar/__init__.py\", line 1, in <module>\n    from . import exception, load_binding, structural_tag, testing\n  File \"/tmp/vllm_v1_pkg/xgrammar/exception.py\", line 3, in <module>\n    from tvm_ffi import register_error\nModuleNotFoundError: No module named 'tvm_ffi'"
+        },
+        {
+          "model_id": "Qwen/Qwen3.5-4B",
+          "backend": "FLEX_ATTENTION",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 10.2,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [],
+          "stderr_tail": "tput/backend_xgrammar.py\", line 243, in XgrammarGrammar\n    matcher: xgr.GrammarMatcher = field(hash=False)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 392, in __getattr__\n    self._module = self._load()\n                   ~~~~~~~~~~^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 382, in _load\n    raise err from None\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 376, in _load\n    module = importlib.import_module(self.__name__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/xgrammar/__init__.py\", line 1, in <module>\n    from . import exception, load_binding, structural_tag, testing\n  File \"/tmp/vllm_v1_pkg/xgrammar/exception.py\", line 3, in <module>\n    from tvm_ffi import register_error\nModuleNotFoundError: No module named 'tvm_ffi'"
+        },
+        {
+          "model_id": "Qwen/Qwen3.5-4B",
+          "backend": "TORCH_SDPA",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 10.0,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [],
+          "stderr_tail": "tput/backend_xgrammar.py\", line 243, in XgrammarGrammar\n    matcher: xgr.GrammarMatcher = field(hash=False)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 392, in __getattr__\n    self._module = self._load()\n                   ~~~~~~~~~~^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 382, in _load\n    raise err from None\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 376, in _load\n    module = importlib.import_module(self.__name__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/xgrammar/__init__.py\", line 1, in <module>\n    from . import exception, load_binding, structural_tag, testing\n  File \"/tmp/vllm_v1_pkg/xgrammar/exception.py\", line 3, in <module>\n    from tvm_ffi import register_error\nModuleNotFoundError: No module named 'tvm_ffi'"
+        }
+      ]
+    },
+    "granite_1b_extra": {
+      "model_id": "ibm-granite/granite-4.0-h-1b",
+      "booted": false,
+      "attempts": [
+        {
+          "model_id": "ibm-granite/granite-4.0-h-1b",
+          "backend": "AUTO",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 10.0,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [],
+          "stderr_tail": "tput/backend_xgrammar.py\", line 243, in XgrammarGrammar\n    matcher: xgr.GrammarMatcher = field(hash=False)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 392, in __getattr__\n    self._module = self._load()\n                   ~~~~~~~~~~^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 382, in _load\n    raise err from None\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 376, in _load\n    module = importlib.import_module(self.__name__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/xgrammar/__init__.py\", line 1, in <module>\n    from . import exception, load_binding, structural_tag, testing\n  File \"/tmp/vllm_v1_pkg/xgrammar/exception.py\", line 3, in <module>\n    from tvm_ffi import register_error\nModuleNotFoundError: No module named 'tvm_ffi'"
+        },
+        {
+          "model_id": "ibm-granite/granite-4.0-h-1b",
+          "backend": "TRITON_ATTN",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 10.0,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [],
+          "stderr_tail": "tput/backend_xgrammar.py\", line 243, in XgrammarGrammar\n    matcher: xgr.GrammarMatcher = field(hash=False)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 392, in __getattr__\n    self._module = self._load()\n                   ~~~~~~~~~~^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 382, in _load\n    raise err from None\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 376, in _load\n    module = importlib.import_module(self.__name__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/xgrammar/__init__.py\", line 1, in <module>\n    from . import exception, load_binding, structural_tag, testing\n  File \"/tmp/vllm_v1_pkg/xgrammar/exception.py\", line 3, in <module>\n    from tvm_ffi import register_error\nModuleNotFoundError: No module named 'tvm_ffi'"
+        },
+        {
+          "model_id": "ibm-granite/granite-4.0-h-1b",
+          "backend": "XFORMERS",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 9.9,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [],
+          "stderr_tail": "tput/backend_xgrammar.py\", line 243, in XgrammarGrammar\n    matcher: xgr.GrammarMatcher = field(hash=False)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 392, in __getattr__\n    self._module = self._load()\n                   ~~~~~~~~~~^^\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 382, in _load\n    raise err from None\n  File \"/tmp/vllm_v1_pkg/vllm/utils/import_utils.py\", line 376, in _load\n    module = importlib.import_module(self.__name__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm_v1_pkg/xgrammar/__init__.py\", line 1, in <module>\n    from . import exception, load_binding, structural_tag, testing\n  File \"/tmp/vllm_v1_pkg/xgrammar/exception.py\", line 3, in <module>\n    from tvm_ffi import register_error\nModuleNotFoundError: No module named 'tvm_ffi'"
+        }
+      ]
+    }
+  },
+  "elapsed_sec": 180.3
+}

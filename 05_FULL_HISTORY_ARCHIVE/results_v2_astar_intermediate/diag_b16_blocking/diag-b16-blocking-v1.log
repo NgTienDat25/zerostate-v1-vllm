@@ -1,0 +1,72 @@
+[{"stream_name":"stderr","time":6.697702348,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.697758626,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.697765554,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.697769721,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.25047202,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.250500314,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.25050504,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.250508681,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.558807515,"data":"2xT4 VERIFIED: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":26.16625173,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":26.368979781,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":44.747627104,"data":"[Step 0] Installing 33 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":44.949915811,"data":"[Step 0] Installing 33 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stderr","time":55.021478293,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":55.226532127,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":55.226557867,"data":"\n"}
+,{"stream_name":"stderr","time":55.226567036,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stdout","time":75.460598187,"data":"[DIAG] vllm env: {'vllm_version': '0.35.0', 'all_core_imported': True, 'error': None}\n"}
+,{"stream_name":"stdout","time":75.461106932,"data":"[DIAG] patch: {'patched_files': ['/tmp/vllm_v1_pkg/vllm/v1/core/zerostate_v1_block16.py', '/tmp/vllm_v1_pkg/vllm/__init__.py'], 'patch_module_loc': 242, 'init_hook_loc': 5, 'total_loc': 247, 'loc_limit': 250, 'within_loc_budget': True, 'env_toggle': 'VLLM_ZERO_STATE=1'}\n"}
+,{"stream_name":"stdout","time":75.663543143,"data":"[DIAG] vllm env: {'vllm_version': '0.35.0', 'all_core_imported': True, 'error': None}\n"}
+,{"stream_name":"stdout","time":75.66358632,"data":"[DIAG] patch: {'patched_files': ['/tmp/vllm_v1_pkg/vllm/v1/core/zerostate_v1_block16.py', '/tmp/vllm_v1_pkg/vllm/__init__.py'], 'patch_module_loc': 242, 'init_hook_loc': 5, 'total_loc': 247, 'loc_limit': 250, 'within_loc_budget': True, 'env_toggle': 'VLLM_ZERO_STATE=1'}\n"}
+,{"stream_name":"stdout","time":110.541183493,"data":"=== 1b_W0: rc=1 elapsed=19.2s err=ValidationError: 1 validation error for ModelConfig\n"}
+,{"stream_name":"stdout","time":110.541214622,"data":"  Value error, Model architectures ['GraniteMoeHybridForCausalLM'] failed to be inspected. Please check the logs for more details. [type=value_error, input_value=ArgsKwargs((), {'model': ...nderer_num_workers': 1}), input_type=ArgsKwargs]\n"}
+,{"stream_name":"stdout","time":110.541235504,"data":"    For further information visit https://errors.pydantic.dev/2.14/v/value_error\n"}
+,{"stream_name":"stdout","time":110.541238834,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":110.541252261,"data":"  File \"/tmp/diag_worker.py\", line 87, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":110.54127182,"data":"    llm = LLM(\n"}
+,{"stream_name":"stdout","time":110.541275887,"data":"        model=model_id, dty\n"}
+,{"stream_name":"stdout","time":110.541279882,"data":"=== micro_W0: rc=1 elapsed=19.2s err=ValidationError: 1 validation error for ModelConfig\n"}
+,{"stream_name":"stdout","time":110.541284876,"data":"  Value error, Model architectures ['GraniteMoeHybridForCausalLM'] failed to be inspected. Please check the logs for more details. [type=value_error, input_value=ArgsKwargs((), {'model': ...nderer_num_workers': 1}), input_type=ArgsKwargs]\n"}
+,{"stream_name":"stdout","time":110.541289269,"data":"    For further information visit https://errors.pydantic.dev/2.14/v/value_error\n"}
+,{"stream_name":"stdout","time":110.54129312,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":110.541296374,"data":"  File \"/tmp/diag_worker.py\", line 87, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":110.541299975,"data":"    llm = LLM(\n"}
+,{"stream_name":"stdout","time":110.541303764,"data":"        model=model_id, dty\n"}
+,{"stream_name":"stdout","time":110.541307607,"data":"=== 1b_W64: rc=1 elapsed=15.8s err=ValidationError: 1 validation error for ModelConfig\n"}
+,{"stream_name":"stdout","time":110.541311169,"data":"  Value error, Model architectures ['GraniteMoeHybridForCausalLM'] failed to be inspected. Please check the logs for more details. [type=value_error, input_value=ArgsKwargs((), {'model': ...nderer_num_workers': 1}), input_type=ArgsKwargs]\n"}
+,{"stream_name":"stdout","time":110.541315105,"data":"    For further information visit https://errors.pydantic.dev/2.14/v/value_error\n"}
+,{"stream_name":"stdout","time":110.541318611,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":110.541321982,"data":"  File \"/tmp/diag_worker.py\", line 87, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":110.541325557,"data":"    llm = LLM(\n"}
+,{"stream_name":"stdout","time":110.541328902,"data":"        model=model_id, dty\n"}
+,{"stream_name":"stdout","time":110.745957358,"data":"=== 1b_W0: rc=1 elapsed=19.2s err=ValidationError: 1 validation error for ModelConfig\n"}
+,{"stream_name":"stdout","time":110.745985879,"data":"  Value error, Model architectures ['GraniteMoeHybridForCausalLM'] failed to be inspected. Please check the logs for more details. [type=value_error, input_value=ArgsKwargs((), {'model': ...nderer_num_workers': 1}), input_type=ArgsKwargs]\n"}
+,{"stream_name":"stdout","time":110.745989282,"data":"    For further information visit https://errors.pydantic.dev/2.14/v/value_error\n"}
+,{"stream_name":"stdout","time":110.745992704,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":110.746013471,"data":"  File \"/tmp/diag_worker.py\", line 87, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":110.746018351,"data":"    llm = LLM(\n"}
+,{"stream_name":"stdout","time":110.746022303,"data":"        model=model_id, dty\n"}
+,{"stream_name":"stdout","time":110.746026437,"data":"=== micro_W0: rc=1 elapsed=19.2s err=ValidationError: 1 validation error for ModelConfig\n"}
+,{"stream_name":"stdout","time":110.746031027,"data":"  Value error, Model architectures ['GraniteMoeHybridForCausalLM'] failed to be inspected. Please check the logs for more details. [type=value_error, input_value=ArgsKwargs((), {'model': ...nderer_num_workers': 1}), input_type=ArgsKwargs]\n"}
+,{"stream_name":"stdout","time":110.746043189,"data":"    For further information visit https://errors.pydantic.dev/2.14/v/value_error\n"}
+,{"stream_name":"stdout","time":110.746055269,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":110.746064143,"data":"  File \"/tmp/diag_worker.py\", line 87, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":110.746067028,"data":"    llm = LLM(\n"}
+,{"stream_name":"stdout","time":110.746069346,"data":"        model=model_id, dty\n"}
+,{"stream_name":"stdout","time":110.746071884,"data":"=== 1b_W64: rc=1 elapsed=15.8s err=ValidationError: 1 validation error for ModelConfig\n"}
+,{"stream_name":"stdout","time":110.746074324,"data":"  Value error, Model architectures ['GraniteMoeHybridForCausalLM'] failed to be inspected. Please check the logs for more details. [type=value_error, input_value=ArgsKwargs((), {'model': ...nderer_num_workers': 1}), input_type=ArgsKwargs]\n"}
+,{"stream_name":"stdout","time":110.746077006,"data":"    For further information visit https://errors.pydantic.dev/2.14/v/value_error\n"}
+,{"stream_name":"stdout","time":110.746079399,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":110.746081733,"data":"  File \"/tmp/diag_worker.py\", line 87, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":110.746084251,"data":"    llm = LLM(\n"}
+,{"stream_name":"stdout","time":110.746086538,"data":"        model=model_id, dty\n"}
+,{"stream_name":"stderr","time":115.362150008,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":115.362178386,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":115.491696136,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":115.491719545,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":116.211642886,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":116.283524736,"data":"[NbConvertApp] Writing 57545 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":118.740609654,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":119.221779702,"data":"[NbConvertApp] Writing 368436 bytes to __results__.html\n"}
+]

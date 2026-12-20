@@ -1,0 +1,50 @@
+[{"stream_name":"stderr","time":6.991714907,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.9917509970000005,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.991755223,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.9917583610000005,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.538361896,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.5384053,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.538411042,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.538415161,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.814677135,"data":"============================================================================================\n"}
+,{"stream_name":"stdout","time":13.814707227,"data":"RADIXDELTA DELTABLEND V5 | PyTorch=2.11.0+cu130 | GPUs=2\n"}
+,{"stream_name":"stdout","time":13.81471068,"data":"  GPU0: Tesla T4 (14.56 GB, SM75)\n"}
+,{"stream_name":"stdout","time":13.8147132,"data":"  GPU1: Tesla T4 (14.56 GB, SM75)\n"}
+,{"stream_name":"stdout","time":13.814715675,"data":"============================================================================================\n"}
+,{"stream_name":"stdout","time":14.728904859,"data":"[Monoid Segment Tree Self-Check PASSED] FP32=3.43e-04 | FP8-Clamped=0.0256\n"}
+,{"stream_name":"stdout","time":33.848527366,"data":"\n"}
+,{"stream_name":"stdout","time":33.848551306,"data":"LOADING Qwen/Qwen3.5-4B on 2x Tesla T4...\n"}
+,{"stream_name":"stderr","time":34.320069234,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":34.320100689,"data":"\n"}
+,{"stream_name":"stderr","time":34.32010601,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":96.84667782,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":96.846720796,"data":"\n"}
+,{"stream_name":"stderr","time":96.846726788,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":99.587019291,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":99.587065209,"data":"\n"}
+,{"stream_name":"stderr","time":99.587070132,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":100.509268407,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":100.509312594,"data":"\n"}
+,{"stream_name":"stderr","time":100.509317407,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":100.512270537,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":100.512309617,"data":"\n"}
+,{"stream_name":"stderr","time":100.512314851,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":126.903236595,"data":"[Live Qwen3.5-4B S=100% Engine Exactness] Oracle='8443' | S100='8443' | KL=8.88e-06 | MaxDiff=0.0347 | PASS=True\n"}
+,{"stream_name":"stderr","time":158.444787368,"data":"/tmp/ipykernel_23/2208096507.py:92: UserWarning: torch.linalg.svd: During SVD computation with the selected cusolver driver, batches 21 failed to converge. A more accurate method will be used to compute the SVD as a fallback. Check doc at https://pytorch.org/docs/stable/generated/torch.linalg.svd.html (Triggered internally at /pytorch/aten/src/ATen/native/cuda/linalg/BatchLinearAlgebraLib.cpp:692.)\n"}
+,{"stream_name":"stderr","time":158.444818018,"data":"  spec_norms = torch.linalg.matrix_norm(Phi_T[0], ord=2)\n"}
+,{"stream_name":"stderr","time":158.444823414,"data":"\n"}
+,{"stream_name":"stderr","time":158.44482778,"data":"/tmp/ipykernel_23/2208096507.py:92: UserWarning: torch.linalg.svd: During SVD computation with the selected cusolver driver, batches 21 failed to converge. A more accurate method will be used to compute the SVD as a fallback. Check doc at https://pytorch.org/docs/stable/generated/torch.linalg.svd.html (Triggered internally at /pytorch/aten/src/ATen/native/cuda/linalg/BatchLinearAlgebraLib.cpp:692.)\n"}
+,{"stream_name":"stderr","time":158.444833503,"data":"  spec_norms = torch.linalg.matrix_norm(Phi_T[0], ord=2)\n"}
+,{"stream_name":"stdout","time":1777.343805055,"data":"[Exp E1 Mid-Chunk DeltaBlend DONE] Oracle=58.33% | Monoid-0%=8.33% (KL=1.198) | CB-NoMonoid-Reset-20%=0.0% (KL=1.342) | CB-NoMonoid-Freeze-20%=25.0% (KL=1.478) | DeltaBlend-20%=16.67% (Top1=58.33%, KL=1.469) | DeltaBlend-OraclePages-15%=41.67% (Top1=91.67%, KL=0.050)\n"}
+,{"stream_name":"stdout","time":1986.445176343,"data":"[Exp E2 Natural Enterprise RAG DONE] Oracle=91.67% | Monoid-0%=66.67% (KL=0.499) | CB-NoMonoid-Reset-20%=75.0% (KL=0.412) | CB-NoMonoid-Freeze-20%=75.0% (KL=0.558) | DeltaBlend-20%=75.0% (Top1=91.67%, KL=0.299) | DeltaBlend-30%=83.33% (KL=0.213)\n"}
+,{"stream_name":"stdout","time":1987.03060569,"data":"\n"}
+,{"stream_name":"stdout","time":1987.030633732,"data":"ALL DELTABLEND V5 EXPERIMENTS COMPLETED IN 32.55 MIN! Saved -\u003e /kaggle/working/radixdelta_deltablend_v5_results.json\n"}
+,{"stream_name":"stderr","time":1993.11139661,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1993.111423738,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1993.249708459,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1993.249731689,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1993.973587382,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1994.066515855,"data":"[NbConvertApp] Writing 225422 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1996.512335875,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1997.334260615,"data":"[NbConvertApp] Writing 745952 bytes to __results__.html\n"}
+]

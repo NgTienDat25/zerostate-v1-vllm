@@ -1,0 +1,271 @@
+[{"stream_name":"stderr","time":7.728036336,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.728105656,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.728112171,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.728116086,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.345751348,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.345798082,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.345805211,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.345809116,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.962504476,"data":"2xT4 VERIFIED: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":42.157066855,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":42.157107535,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.157114742,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.157120168,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.15712495,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.361422552,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":42.361450902,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.361456024,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.361460024,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.36146548,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.361472329,"data":"\n"}
+,{"stream_name":"stderr","time":42.361474718,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":42.361477397,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.361479938,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.361482369,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.361494389,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":44.279599375,"data":"[R2D] Starting Live Upstream vLLM V1 (0.35.x) Gate G2-2 Proof on 2xT4...\n"}
+,{"stream_name":"stdout","time":44.481701004,"data":"[R2D] Starting Live Upstream vLLM V1 (0.35.x) Gate G2-2 Proof on 2xT4...\n"}
+,{"stream_name":"stdout","time":45.457400101,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":45.659621395,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":79.035489405,"data":"[Step 0] Installing 31 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":79.241137731,"data":"[Step 0] Installing 31 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stderr","time":92.638848447,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":92.84134008,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":92.841365612,"data":"\n"}
+,{"stream_name":"stderr","time":92.841371055,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stdout","time":113.64282278,"data":"[Step 0] Env Info: {\n"}
+,{"stream_name":"stdout","time":113.642858713,"data":"  \"tmp_pkg_dir\": \"/tmp/vllm_v1_pkg\",\n"}
+,{"stream_name":"stdout","time":113.642865327,"data":"  \"torch_before\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":113.642869865,"data":"  \"transformers_before\": \"5.27.1\",\n"}
+,{"stream_name":"stdout","time":113.642874347,"data":"  \"auto_healed_deps\": [],\n"}
+,{"stream_name":"stdout","time":113.642878563,"data":"  \"vllm_version\": \"0.35.0\",\n"}
+,{"stream_name":"stdout","time":113.642882848,"data":"  \"imported_modules\": {\n"}
+,{"stream_name":"stdout","time":113.642887098,"data":"    \"vllm\": true,\n"}
+,{"stream_name":"stdout","time":113.642899076,"data":"    \"vllm.v1.kv_cache_interface\": true,\n"}
+,{"stream_name":"stdout","time":113.64290379,"data":"    \"vllm.v1.core.block_pool\": true,\n"}
+,{"stream_name":"stdout","time":113.642907833,"data":"    \"vllm.v1.core.kv_cache_utils\": true,\n"}
+,{"stream_name":"stdout","time":113.64291264,"data":"    \"vllm.v1.core.kv_cache_coordinator\": true,\n"}
+,{"stream_name":"stdout","time":113.642918171,"data":"    \"vllm.v1.core.kv_cache_manager\": true,\n"}
+,{"stream_name":"stdout","time":113.642922443,"data":"    \"vllm.entrypoints.llm\": true,\n"}
+,{"stream_name":"stdout","time":113.642926945,"data":"    \"compressed_tensors\": true\n"}
+,{"stream_name":"stdout","time":113.642931484,"data":"  },\n"}
+,{"stream_name":"stdout","time":113.642936127,"data":"  \"all_core_imported\": true,\n"}
+,{"stream_name":"stdout","time":113.642940397,"data":"  \"error\": null,\n"}
+,{"stream_name":"stdout","time":113.642945152,"data":"  \"torch_after\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":113.642949518,"data":"  \"transformers_after\": \"5.27.1\",\n"}
+,{"stream_name":"stdout","time":113.64295388,"data":"  \"kv_cache_interface_exports\": [\n"}
+,{"stream_name":"stdout","time":113.642958093,"data":"    \"AttentionSpec\",\n"}
+,{"stream_name":"stdout","time":113.642962199,"data":"    \"Fraction\",\n"}
+,{"stream_name":"stdout","time":113.642966405,"data":"    \"HiSparseHotPageSpec\",\n"}
+,{"stream_name":"stdout","time":113.642981813,"data":"    \"HiSparsePageSpec\",\n"}
+,{"stream_name":"stdout","time":113.642985198,"data":"    \"HiddenStateCacheSpec\",\n"}
+,{"stream_name":"stdout","time":113.642988617,"data":"    \"IntEnum\",\n"}
+,{"stream_name":"stdout","time":113.642997011,"data":"    \"KVCacheConfig\",\n"}
+,{"stream_name":"stdout","time":113.642999535,"data":"    \"KVCacheGroup\",\n"}
+,{"stream_name":"stdout","time":113.643001759,"data":"    \"KVCacheGroupRole\",\n"}
+,{"stream_name":"stdout","time":113.643004624,"data":"    \"KVCacheLayerConfig\",\n"}
+,{"stream_name":"stdout","time":113.643006959,"data":"    \"KVCacheLayout\",\n"}
+,{"stream_name":"stdout","time":113.643009254,"data":"    \"KVCacheSpec\",\n"}
+,{"stream_name":"stdout","time":113.643011487,"data":"    \"KVCacheSpecKind\",\n"}
+,{"stream_name":"stdout","time":113.643013805,"data":"    \"KVCacheStage\",\n"}
+,{"stream_name":"stdout","time":113.643016032,"data":"    \"KVCacheTensor\",\n"}
+,{"stream_name":"stdout","time":113.643018235,"data":"    \"KVQuantMode\",\n"}
+,{"stream_name":"stdout","time":113.643020513,"data":"    \"MLAAttentionSpec\",\n"}
+,{"stream_name":"stdout","time":113.643022783,"data":"    \"MambaAttentionBackendEnum\",\n"}
+,{"stream_name":"stdout","time":113.643025075,"data":"    \"MambaSpec\",\n"}
+,{"stream_name":"stdout","time":113.643027381,"data":"    \"ManagerConfig\",\n"}
+,{"stream_name":"stdout","time":113.6430296,"data":"    \"Mapping\",\n"}
+,{"stream_name":"stdout","time":113.643031835,"data":"    \"PrefixLookupGroup\",\n"}
+,{"stream_name":"stdout","time":113.64303408,"data":"    \"Sequence\",\n"}
+,{"stream_name":"stdout","time":113.643036324,"data":"    \"SparseCacheRole\",\n"}
+,{"stream_name":"stdout","time":113.643038572,"data":"    \"StrEnum\",\n"}
+,{"stream_name":"stdout","time":113.643040772,"data":"    \"cached_property\"\n"}
+,{"stream_name":"stdout","time":113.643043025,"data":"  ],\n"}
+,{"stream_name":"stdout","time":113.643045224,"data":"  \"kv_cache_utils_hybrid_fns\": [\n"}
+,{"stream_name":"stdout","time":113.643047562,"data":"    \"generate_scheduler_kv_cache_config\",\n"}
+,{"stream_name":"stdout","time":113.643049844,"data":"    \"get_max_concurrency_for_kv_cache_config\",\n"}
+,{"stream_name":"stdout","time":113.643052147,"data":"    \"is_mamba_group\",\n"}
+,{"stream_name":"stdout","time":113.643054382,"data":"    \"is_mamba_prefix_caching_group\",\n"}
+,{"stream_name":"stdout","time":113.643056645,"data":"    \"resolve_cache_hit_alignment_tokens\"\n"}
+,{"stream_name":"stdout","time":113.643058954,"data":"  ],\n"}
+,{"stream_name":"stdout","time":113.643061171,"data":"  \"block_pool_touch_sig\": \"(self, blocks: collections.abc.Sequence[vllm.v1.core.kv_cache_utils.KVCacheBlock]) -\u003e None\",\n"}
+,{"stream_name":"stdout","time":113.64306407,"data":"  \"qwen_gdn_linear_attn_imported\": true\n"}
+,{"stream_name":"stdout","time":113.643066381,"data":"}\n"}
+,{"stream_name":"stdout","time":113.847040999,"data":"[Step 0] Env Info: {\n"}
+,{"stream_name":"stdout","time":113.847067524,"data":"  \"tmp_pkg_dir\": \"/tmp/vllm_v1_pkg\",\n"}
+,{"stream_name":"stdout","time":113.847074203,"data":"  \"torch_before\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":113.847078245,"data":"  \"transformers_before\": \"5.27.1\",\n"}
+,{"stream_name":"stdout","time":113.847082535,"data":"  \"auto_healed_deps\": [],\n"}
+,{"stream_name":"stdout","time":113.847086562,"data":"  \"vllm_version\": \"0.35.0\",\n"}
+,{"stream_name":"stdout","time":113.847091433,"data":"  \"imported_modules\": {\n"}
+,{"stream_name":"stdout","time":113.847095721,"data":"    \"vllm\": true,\n"}
+,{"stream_name":"stdout","time":113.847108426,"data":"    \"vllm.v1.kv_cache_interface\": true,\n"}
+,{"stream_name":"stdout","time":113.847112205,"data":"    \"vllm.v1.core.block_pool\": true,\n"}
+,{"stream_name":"stdout","time":113.847115854,"data":"    \"vllm.v1.core.kv_cache_utils\": true,\n"}
+,{"stream_name":"stdout","time":113.847119753,"data":"    \"vllm.v1.core.kv_cache_coordinator\": true,\n"}
+,{"stream_name":"stdout","time":113.847123408,"data":"    \"vllm.v1.core.kv_cache_manager\": true,\n"}
+,{"stream_name":"stdout","time":113.847127012,"data":"    \"vllm.entrypoints.llm\": true,\n"}
+,{"stream_name":"stdout","time":113.847136138,"data":"    \"compressed_tensors\": true\n"}
+,{"stream_name":"stdout","time":113.847139417,"data":"  },\n"}
+,{"stream_name":"stdout","time":113.847141828,"data":"  \"all_core_imported\": true,\n"}
+,{"stream_name":"stdout","time":113.847144252,"data":"  \"error\": null,\n"}
+,{"stream_name":"stdout","time":113.847146715,"data":"  \"torch_after\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":113.847149176,"data":"  \"transformers_after\": \"5.27.1\",\n"}
+,{"stream_name":"stdout","time":113.847151725,"data":"  \"kv_cache_interface_exports\": [\n"}
+,{"stream_name":"stdout","time":113.847154168,"data":"    \"AttentionSpec\",\n"}
+,{"stream_name":"stdout","time":113.847156649,"data":"    \"Fraction\",\n"}
+,{"stream_name":"stdout","time":113.847159066,"data":"    \"HiSparseHotPageSpec\",\n"}
+,{"stream_name":"stdout","time":113.847161561,"data":"    \"HiSparsePageSpec\",\n"}
+,{"stream_name":"stdout","time":113.847163928,"data":"    \"HiddenStateCacheSpec\",\n"}
+,{"stream_name":"stdout","time":113.847166317,"data":"    \"IntEnum\",\n"}
+,{"stream_name":"stdout","time":113.847171973,"data":"    \"KVCacheConfig\",\n"}
+,{"stream_name":"stdout","time":113.8471744,"data":"    \"KVCacheGroup\",\n"}
+,{"stream_name":"stdout","time":113.847176738,"data":"    \"KVCacheGroupRole\",\n"}
+,{"stream_name":"stdout","time":113.847179079,"data":"    \"KVCacheLayerConfig\",\n"}
+,{"stream_name":"stdout","time":113.847181499,"data":"    \"KVCacheLayout\",\n"}
+,{"stream_name":"stdout","time":113.84718382,"data":"    \"KVCacheSpec\",\n"}
+,{"stream_name":"stdout","time":113.847186247,"data":"    \"KVCacheSpecKind\",\n"}
+,{"stream_name":"stdout","time":113.847188592,"data":"    \"KVCacheStage\",\n"}
+,{"stream_name":"stdout","time":113.847190919,"data":"    \"KVCacheTensor\",\n"}
+,{"stream_name":"stdout","time":113.847193262,"data":"    \"KVQuantMode\",\n"}
+,{"stream_name":"stdout","time":113.847195668,"data":"    \"MLAAttentionSpec\",\n"}
+,{"stream_name":"stdout","time":113.847198031,"data":"    \"MambaAttentionBackendEnum\",\n"}
+,{"stream_name":"stdout","time":113.847200412,"data":"    \"MambaSpec\",\n"}
+,{"stream_name":"stdout","time":113.847202756,"data":"    \"ManagerConfig\",\n"}
+,{"stream_name":"stdout","time":113.847205185,"data":"    \"Mapping\",\n"}
+,{"stream_name":"stdout","time":113.847207514,"data":"    \"PrefixLookupGroup\",\n"}
+,{"stream_name":"stdout","time":113.847209874,"data":"    \"Sequence\",\n"}
+,{"stream_name":"stdout","time":113.847212202,"data":"    \"SparseCacheRole\",\n"}
+,{"stream_name":"stdout","time":113.84721472,"data":"    \"StrEnum\",\n"}
+,{"stream_name":"stdout","time":113.847217059,"data":"    \"cached_property\"\n"}
+,{"stream_name":"stdout","time":113.847219421,"data":"  ],\n"}
+,{"stream_name":"stdout","time":113.847221704,"data":"  \"kv_cache_utils_hybrid_fns\": [\n"}
+,{"stream_name":"stdout","time":113.847224149,"data":"    \"generate_scheduler_kv_cache_config\",\n"}
+,{"stream_name":"stdout","time":113.847229936,"data":"    \"get_max_concurrency_for_kv_cache_config\",\n"}
+,{"stream_name":"stdout","time":113.84723348,"data":"    \"is_mamba_group\",\n"}
+,{"stream_name":"stdout","time":113.847237199,"data":"    \"is_mamba_prefix_caching_group\",\n"}
+,{"stream_name":"stdout","time":113.847239673,"data":"    \"resolve_cache_hit_alignment_tokens\"\n"}
+,{"stream_name":"stdout","time":113.847242044,"data":"  ],\n"}
+,{"stream_name":"stdout","time":113.847244385,"data":"  \"block_pool_touch_sig\": \"(self, blocks: collections.abc.Sequence[vllm.v1.core.kv_cache_utils.KVCacheBlock]) -\u003e None\",\n"}
+,{"stream_name":"stdout","time":113.847247437,"data":"  \"qwen_gdn_linear_attn_imported\": true\n"}
+,{"stream_name":"stdout","time":113.847249928,"data":"}\n"}
+,{"stream_name":"stderr","time":113.900622618,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":114.102712745,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":114.102739225,"data":"\n"}
+,{"stream_name":"stderr","time":114.102759283,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":126.042640988,"data":"[Proof 1] Upstream Spec \u0026 BlockPool Summary: {'granite_fp32_mamba': {'gain_vs_align': 9.25, 'mamba_spec_ok': True, 'attn_spec_ok': True, 'trace_engine': 'real_upstream_vllm_v1_block_pool'}, 'granite_fp16_mamba': {'gain_vs_align': 9.63, 'mamba_spec_ok': True, 'attn_spec_ok': True, 'trace_engine': 'real_upstream_vllm_v1_block_pool'}, 'qwen35_fp32_gdn': {'gain_vs_align': 3.7, 'mamba_spec_ok': True, 'attn_spec_ok': True, 'trace_engine': 'real_upstream_vllm_v1_block_pool'}, 'ref_51250_784tok': {'gain_vs_align': 3.58, 'mamba_spec_ok': True, 'attn_spec_ok': True, 'trace_engine': 'real_upstream_vllm_v1_block_pool'}}\n"}
+,{"stream_name":"stdout","time":126.24557246,"data":"[Proof 1] Upstream Spec \u0026 BlockPool Summary: {'granite_fp32_mamba': {'gain_vs_align': 9.25, 'mamba_spec_ok': True, 'attn_spec_ok': True, 'trace_engine': 'real_upstream_vllm_v1_block_pool'}, 'granite_fp16_mamba': {'gain_vs_align': 9.63, 'mamba_spec_ok': True, 'attn_spec_ok': True, 'trace_engine': 'real_upstream_vllm_v1_block_pool'}, 'qwen35_fp32_gdn': {'gain_vs_align': 3.7, 'mamba_spec_ok': True, 'attn_spec_ok': True, 'trace_engine': 'real_upstream_vllm_v1_block_pool'}, 'ref_51250_784tok': {'gain_vs_align': 3.58, 'mamba_spec_ok': True, 'attn_spec_ok': True, 'trace_engine': 'real_upstream_vllm_v1_block_pool'}}\n"}
+,{"stream_name":"stdout","time":196.557126072,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stdout","time":196.763493133,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stderr","time":197.130672569,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":197.130997073,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":197.223238448,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (AUTO) -\u003e boot_failed (70.5s)\n"}
+,{"stream_name":"stderr","time":197.333546508,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":197.333579303,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stderr","time":197.333585363,"data":"\n"}
+,{"stream_name":"stderr","time":197.333603928,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":197.333608407,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":197.426582185,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (AUTO) -\u003e boot_failed (70.5s)\n"}
+,{"stream_name":"stdout","time":220.347970686,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stdout","time":220.550573544,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stderr","time":220.788570606,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":220.788897057,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":220.863657023,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (TRITON_ATTN) -\u003e boot_failed (23.1s)\n"}
+,{"stream_name":"stderr","time":220.990949244,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":220.990984604,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stderr","time":220.990990113,"data":"\n"}
+,{"stream_name":"stderr","time":220.990994461,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":220.990999653,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":221.066711733,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (TRITON_ATTN) -\u003e boot_failed (23.1s)\n"}
+,{"stream_name":"stdout","time":243.505229744,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stdout","time":243.710001421,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stderr","time":243.925827257,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":243.926081319,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":244.021025551,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (FLEX_ATTENTION) -\u003e boot_failed (22.6s)\n"}
+,{"stream_name":"stderr","time":244.128512771,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":244.128543655,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stderr","time":244.128549049,"data":"\n"}
+,{"stream_name":"stderr","time":244.12855353,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":244.128558298,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":244.224099727,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (FLEX_ATTENTION) -\u003e boot_failed (22.6s)\n"}
+,{"stream_name":"stdout","time":279.587623965,"data":"[Proof 2 Auto-Heal] Installing missing `pydantic_extra_types` -\u003e pydantic-extra-types into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stdout","time":279.792326886,"data":"[Proof 2 Auto-Heal] Installing missing `pydantic_extra_types` -\u003e pydantic-extra-types into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stdout","time":304.509594348,"data":"[Proof 2 Auto-Heal] Installing missing `pycountry` -\u003e pycountry into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stdout","time":304.712367746,"data":"[Proof 2 Auto-Heal] Installing missing `pycountry` -\u003e pycountry into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stdout","time":400.418275922,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stdout","time":400.624964512,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stderr","time":400.916451571,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":400.916737381,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":400.984145191,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (AUTO) -\u003e boot_failed (94.2s)\n"}
+,{"stream_name":"stderr","time":401.119640005,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":401.119669228,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stderr","time":401.1196742,"data":"\n"}
+,{"stream_name":"stderr","time":401.119678361,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":401.119683015,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":401.188349043,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (AUTO) -\u003e boot_failed (94.2s)\n"}
+,{"stream_name":"stdout","time":433.122296843,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stdout","time":433.328916884,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stderr","time":433.556146579,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":433.556419331,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":433.638061187,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (TRITON_ATTN) -\u003e boot_failed (32.1s)\n"}
+,{"stream_name":"stderr","time":433.759498333,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":433.759532043,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stderr","time":433.759538383,"data":"\n"}
+,{"stream_name":"stderr","time":433.759542853,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":433.759547605,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":433.840458296,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (TRITON_ATTN) -\u003e boot_failed (32.1s)\n"}
+,{"stream_name":"stdout","time":465.616059778,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stdout","time":465.821081411,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stderr","time":466.055115246,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":466.05536794,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":466.131957033,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (FLEX_ATTENTION) -\u003e boot_failed (32.0s)\n"}
+,{"stream_name":"stderr","time":466.25863506,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":466.258691189,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stderr","time":466.258706148,"data":"\n"}
+,{"stream_name":"stderr","time":466.258708966,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":466.258711576,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":466.334319958,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (FLEX_ATTENTION) -\u003e boot_failed (32.0s)\n"}
+,{"stream_name":"stdout","time":505.696928396,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stdout","time":505.90405592,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stderr","time":506.127702275,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":506.127960961,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":506.212589272,"data":"[Proof 2 GPU1] ibm-granite/granite-4.0-h-1b (AUTO) -\u003e boot_failed (39.6s)\n"}
+,{"stream_name":"stderr","time":506.330984541,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":506.331014293,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stderr","time":506.331019662,"data":"\n"}
+,{"stream_name":"stderr","time":506.331026131,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":506.33103414,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":506.415711331,"data":"[Proof 2 GPU1] ibm-granite/granite-4.0-h-1b (AUTO) -\u003e boot_failed (39.6s)\n"}
+,{"stream_name":"stdout","time":525.501983265,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stdout","time":525.7050704,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stderr","time":525.960597271,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":525.960866579,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":526.067955597,"data":"[Proof 2 GPU1] ibm-granite/granite-4.0-h-1b (TRITON_ATTN) -\u003e boot_failed (19.3s)\n"}
+,{"stream_name":"stderr","time":526.163581218,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":526.163616469,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stderr","time":526.163620418,"data":"\n"}
+,{"stream_name":"stderr","time":526.163623424,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":526.163626537,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":526.271300546,"data":"[Proof 2 GPU1] ibm-granite/granite-4.0-h-1b (TRITON_ATTN) -\u003e boot_failed (19.3s)\n"}
+,{"stream_name":"stdout","time":545.690900073,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stdout","time":545.896279205,"data":"[Proof 2 Auto-Heal] Installing missing `flashinfer` -\u003e flashinfer into /tmp/vllm_v1_pkg\n"}
+,{"stream_name":"stderr","time":546.12774738,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":546.12798817,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":546.206705513,"data":"[Proof 2 GPU1] ibm-granite/granite-4.0-h-1b (FLEX_ATTENTION) -\u003e boot_failed (19.6s)\n"}
+,{"stream_name":"stdout","time":546.20772483,"data":"[R2D] COMPLETE in 501.9s -\u003e /kaggle/working/r2d_vllm_v1_live_boot_results.json\n"}
+,{"stream_name":"stderr","time":546.330251491,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":546.330288123,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stderr","time":546.330293433,"data":"\n"}
+,{"stream_name":"stderr","time":546.330297345,"data":"ERROR: Could not find a version that satisfies the requirement flashinfer (from versions: none)\n"}
+,{"stream_name":"stderr","time":546.330301215,"data":"ERROR: No matching distribution found for flashinfer\n"}
+,{"stream_name":"stdout","time":546.409920847,"data":"[Proof 2 GPU1] ibm-granite/granite-4.0-h-1b (FLEX_ATTENTION) -\u003e boot_failed (19.6s)\n"}
+,{"stream_name":"stdout","time":546.409957278,"data":"[R2D] COMPLETE in 501.9s -\u003e /kaggle/working/r2d_vllm_v1_live_boot_results.json\n"}
+,{"stream_name":"stderr","time":551.762363127,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":551.762394881,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":551.918525416,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":551.918549728,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":552.726780853,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":552.813953746,"data":"[NbConvertApp] Writing 81863 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":555.546742505,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":556.098229438,"data":"[NbConvertApp] Writing 419435 bytes to __results__.html\n"}
+]

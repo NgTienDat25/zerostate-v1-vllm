@@ -1,0 +1,50 @@
+[{"stream_name":"stderr","time":7.8199825149999995,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.820025915,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.820032491,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.820037051,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.411942212,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.411985266,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.411990913,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.411994739,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.620700554999999,"data":"============================================================================================\n"}
+,{"stream_name":"stdout","time":15.620733865,"data":"RADIXDELTA COSMIC V3 | PyTorch=2.11.0+cu130 | GPUs=2\n"}
+,{"stream_name":"stdout","time":15.620740371,"data":"  GPU0: Tesla T4 (14.56 GB, SM75)\n"}
+,{"stream_name":"stdout","time":15.620748156,"data":"  GPU1: Tesla T4 (14.56 GB, SM75)\n"}
+,{"stream_name":"stdout","time":15.62075103,"data":"============================================================================================\n"}
+,{"stream_name":"stdout","time":17.540265465,"data":"[Cosmic GPU Self-Check PASSED] FP32=3.09e-07 | P_sys-Diff=2.90e-07 | FP16=2.07e-04 | FP8-Clamp=0.0252\n"}
+,{"stream_name":"stdout","time":41.976126884,"data":"\n"}
+,{"stream_name":"stdout","time":41.976151474,"data":"LOADING Qwen/Qwen3.5-4B on 2x Tesla T4...\n"}
+,{"stream_name":"stderr","time":42.180557139,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":42.18058296,"data":"\n"}
+,{"stream_name":"stderr","time":42.180588192,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":105.198220294,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":105.198254016,"data":"\n"}
+,{"stream_name":"stderr","time":105.198261576,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":105.199158131,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":105.199178736,"data":"\n"}
+,{"stream_name":"stderr","time":105.199184791,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":107.173423034,"data":"/tmp/ipykernel_22/711262483.py:173: UserWarning: torch.linalg.svd: During SVD computation with the selected cusolver driver, batches 13, 30 failed to converge. A more accurate method will be used to compute the SVD as a fallback. Check doc at https://pytorch.org/docs/stable/generated/torch.linalg.svd.html (Triggered internally at /pytorch/aten/src/ATen/native/cuda/linalg/BatchLinearAlgebraLib.cpp:692.)\n"}
+,{"stream_name":"stderr","time":107.173466496,"data":"  spec_norms = torch.linalg.matrix_norm(Phi_T[0], ord=2)         # [H_v]\n"}
+,{"stream_name":"stderr","time":107.173482818,"data":"\n"}
+,{"stream_name":"stderr","time":107.17348721,"data":"/tmp/ipykernel_22/711262483.py:173: UserWarning: torch.linalg.svd: During SVD computation with the selected cusolver driver, batches 13, 30 failed to converge. A more accurate method will be used to compute the SVD as a fallback. Check doc at https://pytorch.org/docs/stable/generated/torch.linalg.svd.html (Triggered internally at /pytorch/aten/src/ATen/native/cuda/linalg/BatchLinearAlgebraLib.cpp:692.)\n"}
+,{"stream_name":"stderr","time":107.17349402,"data":"  spec_norms = torch.linalg.matrix_norm(Phi_T[0], ord=2)         # [H_v]\n"}
+,{"stream_name":"stdout","time":126.353195803,"data":"[Exp B DONE] Beta p50=0.19498 (0 NaN!) | HSM L=512: 54.3% pruned (+0.0pp over pure alpha, 8.86x smaller FP8!) | L3 Drift Raw=0.1627 -\u003e P_sys=0.1154 (1.41x lower!) | AUROC(L31 top-15%): GDN-L0=0.461, SumGamma=0.4213, PeakAttn=0.4337, HSMB=0.4297\n"}
+,{"stream_name":"stderr","time":166.509734142,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":166.509765228,"data":"\n"}
+,{"stream_name":"stderr","time":166.5097703,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":166.510727412,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":166.510741783,"data":"\n"}
+,{"stream_name":"stderr","time":166.51074651,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":422.31080884,"data":"[Exp C DONE] Compiled 400-tok Chunk: PageAdj=128.461MB -\u003e HSM-FP16=36.191MB / HSM-FP8=18.661MB (6.88x smaller!) | Acc(Overall): Oracle=50.0% | P_sys-Monoid-FP16=8.33% (4.37x faster, KL=1.4837) | P_sys-Monoid-FP8=8.33% | Raw-Monoid=0.0% (KL=2.3379) | Direct=8.33% (KL=1.4385)\n"}
+,{"stream_name":"stdout","time":509.081615515,"data":"[Exp D DONE] Compiled Image (380.7 vis toks): PageAdj=118.711MB -\u003e HSM-FP8=18.584MB (6.39x smaller!) | 2-Img ChartQA Acc: Oracle=83.33% | Monoid-FP16=66.67% (90.66x faster, KL=0.1787) | Monoid-FP8=66.67%\n"}
+,{"stream_name":"stdout","time":509.838643398,"data":"\n"}
+,{"stream_name":"stdout","time":509.838672292,"data":"ALL COSMIC V3 EXPERIMENTS COMPLETED IN 7.80 MIN! Saved -\u003e /kaggle/working/radixdelta_cosmic_v3_results.json\n"}
+,{"stream_name":"stderr","time":515.811304923,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":515.811335816,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":515.988042997,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":515.988084896,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":516.796108635,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":516.917736993,"data":"[NbConvertApp] Writing 419847 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":519.538265319,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":520.508970593,"data":"[NbConvertApp] Writing 972563 bytes to __results__.html\n"}
+]

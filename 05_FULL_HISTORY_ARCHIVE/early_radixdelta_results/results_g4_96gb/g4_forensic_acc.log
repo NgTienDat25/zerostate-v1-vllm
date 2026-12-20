@@ -1,0 +1,43 @@
+WARNING:fla.utils.env:Detected NVIDIA Blackwell (sm120) with Triton 3.8.0. Triton 3.9.0 or newer is recommended for Hopper and Blackwell. Please consider upgrading Triton.
+[Loaded bench_v2 module from /content/radixdelta/bench_g4_blackwell_v2_astar.py]
+
+============================================================================================
+FORENSIC ACCURACY & ABLATION AUDIT ON G4 BLACKWELL: Qwen/Qwen3.5-4B
+============================================================================================
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:140: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+[Loaded Qwen/Qwen3.5-4B in 13.3s]
+  [MidChunk n=12] Oracle: indep=100.0% | sum=66.67% | all=83.33%
+    s100_sanity                          | indep=100.00% | sum= 66.67% | all= 83.33% | Top1=100.00% | KL=0.00308 | spans=1.0
+    cacheblend_nomonoid_freeze_25pct     | indep=100.00% | sum= 50.00% | all= 75.00% | Top1=100.00% | KL=0.03202 | spans=3.0
+    deltablend_raw_coalesced_25pct_fp8   | indep=100.00% | sum= 50.00% | all= 75.00% | Top1=100.00% | KL=0.09238 | spans=2.29
+    deltablend_lse_topk_20pct_fp8        | indep= 66.67% | sum= 50.00% | all= 58.33% | Top1= 83.33% | KL=0.32309 | spans=2.08
+    deltablend_lse_topk_25pct_fp8        | indep=100.00% | sum= 50.00% | all= 75.00% | Top1=100.00% | KL=0.05870 | spans=3.0
+    deltablend_lse_topk_25pct_bf16       | indep=100.00% | sum= 50.00% | all= 75.00% | Top1=100.00% | KL=0.06402 | spans=3.0
+  [32K B=8 Wall-Clock Spot-Check] lse_topk_20pct_fp8 = 3713.82 ms (spans=3,4)
+  [32K Permuted n=4] Oracle=100.0%
+    cacheblend_nomonoid_freeze_25pct     | acc=100.00% | Top1=100.00% | KL=0.00002 | L0=1.92e-03 | Deep=0.4062 | spans=3.38
+    deltablend_lse_topk_20pct_fp8        | acc=100.00% | Top1=100.00% | KL=0.00005 | L0=1.92e-03 | Deep=0.2530 | spans=3.5
+    deltablend_lse_topk_25pct_fp8        | acc=100.00% | Top1=100.00% | KL=0.00004 | L0=1.92e-03 | Deep=0.2479 | spans=3.38
+    deltablend_lse_topk_25pct_bf16       | acc=100.00% | Top1=100.00% | KL=0.00006 | L0=1.92e-03 | Deep=0.2343 | spans=3.38
+
+============================================================================================
+FORENSIC ACCURACY & ABLATION AUDIT ON G4 BLACKWELL: Qwen/Qwen3.5-9B
+============================================================================================
+[Loaded Qwen/Qwen3.5-9B in 3.1s]
+  [MidChunk n=12] Oracle: indep=100.0% | sum=100.0% | all=100.0%
+    s100_sanity                          | indep=100.00% | sum=100.00% | all=100.00% | Top1=100.00% | KL=0.00021 | spans=1.0
+    cacheblend_nomonoid_freeze_25pct     | indep=100.00% | sum=100.00% | all=100.00% | Top1=100.00% | KL=0.00677 | spans=3.0
+    deltablend_raw_coalesced_25pct_fp8   | indep= 50.00% | sum= 16.67% | all= 33.33% | Top1= 75.00% | KL=0.90555 | spans=2.42
+    deltablend_lse_topk_20pct_fp8        | indep= 83.33% | sum= 66.67% | all= 75.00% | Top1= 91.67% | KL=0.57204 | spans=2.17
+    deltablend_lse_topk_25pct_fp8        | indep=100.00% | sum=100.00% | all=100.00% | Top1=100.00% | KL=0.03438 | spans=3.0
+    deltablend_lse_topk_25pct_bf16       | indep=100.00% | sum=100.00% | all=100.00% | Top1=100.00% | KL=0.03090 | spans=3.0
+  [32K B=8 Wall-Clock Spot-Check] lse_topk_20pct_fp8 = 4743.5 ms (spans=4,4)
+  [32K Permuted n=4] Oracle=100.0%
+    cacheblend_nomonoid_freeze_25pct     | acc=100.00% | Top1=100.00% | KL=0.00012 | L0=1.64e-03 | Deep=0.4174 | spans=2.75
+    deltablend_lse_topk_20pct_fp8        | acc=100.00% | Top1=100.00% | KL=0.00013 | L0=1.64e-03 | Deep=0.2756 | spans=3.38
+    deltablend_lse_topk_25pct_fp8        | acc=100.00% | Top1=100.00% | KL=0.00017 | L0=1.64e-03 | Deep=0.2704 | spans=2.75
+    deltablend_lse_topk_25pct_bf16       | acc=100.00% | Top1=100.00% | KL=0.00015 | L0=1.64e-03 | Deep=0.2571 | spans=2.75
+
+[FORENSIC ACCURACY AUDIT COMPLETE in 179.9s] -> /content/radixdelta/g4_forensic_accuracy_results.json

@@ -1,0 +1,94 @@
+[{"stream_name":"stderr","time":7.334733106,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.334774011,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.334779599,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.334783468,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.9312828920000005,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.931310737,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.931315147,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.931322523,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.884504192,"data":"2xT4 VERIFIED: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":29.014072588,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":29.216932794,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":46.988599276,"data":"[Step 0] Installing 33 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":47.191005936,"data":"[Step 0] Installing 33 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stderr","time":59.141522502,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":59.345053363,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":59.345079591,"data":"\n"}
+,{"stream_name":"stderr","time":59.345085399,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stdout","time":83.986981946,"data":"[DIAG] vllm env: {'vllm_version': '0.35.0', 'all_core_imported': True, 'error': None}\n"}
+,{"stream_name":"stdout","time":83.987544067,"data":"[DIAG] patch: {'patched_files': ['/tmp/vllm_v1_pkg/vllm/v1/core/zerostate_v1_block16.py', '/tmp/vllm_v1_pkg/vllm/__init__.py'], 'patch_module_loc': 242, 'init_hook_loc': 5, 'total_loc': 247, 'loc_limit': 250, 'within_loc_budget': True, 'env_toggle': 'VLLM_ZERO_STATE=1'}\n"}
+,{"stream_name":"stdout","time":84.190137164,"data":"[DIAG] vllm env: {'vllm_version': '0.35.0', 'all_core_imported': True, 'error': None}\n"}
+,{"stream_name":"stdout","time":84.190177802,"data":"[DIAG] patch: {'patched_files': ['/tmp/vllm_v1_pkg/vllm/v1/core/zerostate_v1_block16.py', '/tmp/vllm_v1_pkg/vllm/__init__.py'], 'patch_module_loc': 242, 'init_hook_loc': 5, 'total_loc': 247, 'loc_limit': 250, 'within_loc_budget': True, 'env_toggle': 'VLLM_ZERO_STATE=1'}\n"}
+,{"stream_name":"stdout","time":954.7767187,"data":"=== 1b_W0_raw: rc=-6 elapsed=771.4s err=AcceleratorError: CUDA error: device-side assert triggered\n"}
+,{"stream_name":"stdout","time":954.7767729,"data":"Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\n"}
+,{"stream_name":"stdout","time":954.776779587,"data":"Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
+,{"stream_name":"stdout","time":954.776784526,"data":"\n"}
+,{"stream_name":"stdout","time":954.776788532,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":954.776805014,"data":"  File \"/tmp/diag_worker.py\", line 207, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":954.776810125,"data":"    outs = llm.generate(prompts, sp)\n"}
+,{"stream_name":"stdout","time":954.776813666,"data":"  File \"/tmp/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 497, in generate\n"}
+,{"stream_name":"stdout","time":954.776817562,"data":"    return self._run_completion(\n"}
+,{"stream_name":"stdout","time":954.776820968,"data":"           ~~~~~\n"}
+,{"stream_name":"stdout","time":954.776843922,"data":"=== micro_W0_raw: rc=0 elapsed=788.0s err=None\n"}
+,{"stream_name":"stdout","time":954.776847763,"data":"=== 1b_W0_fix: rc=-6 elapsed=31.7s err=AcceleratorError: CUDA error: device-side assert triggered\n"}
+,{"stream_name":"stdout","time":954.77685131,"data":"Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\n"}
+,{"stream_name":"stdout","time":954.776854716,"data":"Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
+,{"stream_name":"stdout","time":954.77685823,"data":"\n"}
+,{"stream_name":"stdout","time":954.776861516,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":954.776867422,"data":"  File \"/tmp/diag_worker.py\", line 207, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":954.776871106,"data":"    outs = llm.generate(prompts, sp)\n"}
+,{"stream_name":"stdout","time":954.776874396,"data":"  File \"/tmp/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 497, in generate\n"}
+,{"stream_name":"stdout","time":954.776878099,"data":"    return self._run_completion(\n"}
+,{"stream_name":"stdout","time":954.776881938,"data":"           ~~~~~\n"}
+,{"stream_name":"stdout","time":954.776885416,"data":"=== micro_W0_fix: rc=0 elapsed=54.0s err=None\n"}
+,{"stream_name":"stdout","time":954.776888629,"data":"=== 1b_W64_fix: rc=-6 elapsed=28.7s err=AcceleratorError: CUDA error: device-side assert triggered\n"}
+,{"stream_name":"stdout","time":954.776892073,"data":"Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\n"}
+,{"stream_name":"stdout","time":954.776895643,"data":"Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
+,{"stream_name":"stdout","time":954.776898856,"data":"\n"}
+,{"stream_name":"stdout","time":954.776902419,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":954.776905838,"data":"  File \"/tmp/diag_worker.py\", line 207, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":954.777175815,"data":"    outs = llm.generate(prompts, sp)\n"}
+,{"stream_name":"stdout","time":954.777188859,"data":"  File \"/tmp/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 497, in generate\n"}
+,{"stream_name":"stdout","time":954.777196847,"data":"    return self._run_completion(\n"}
+,{"stream_name":"stdout","time":954.77719924,"data":"           ~~~~~\n"}
+,{"stream_name":"stdout","time":954.982854945,"data":"=== 1b_W0_raw: rc=-6 elapsed=771.4s err=AcceleratorError: CUDA error: device-side assert triggered\n"}
+,{"stream_name":"stdout","time":954.982884216,"data":"Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\n"}
+,{"stream_name":"stdout","time":954.982889454,"data":"Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
+,{"stream_name":"stdout","time":954.982893229,"data":"\n"}
+,{"stream_name":"stdout","time":954.982896822,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":954.982900609,"data":"  File \"/tmp/diag_worker.py\", line 207, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":954.982920589,"data":"    outs = llm.generate(prompts, sp)\n"}
+,{"stream_name":"stdout","time":954.982923677,"data":"  File \"/tmp/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 497, in generate\n"}
+,{"stream_name":"stdout","time":954.982926062,"data":"    return self._run_completion(\n"}
+,{"stream_name":"stdout","time":954.982932402,"data":"           ~~~~~\n"}
+,{"stream_name":"stdout","time":954.982934719,"data":"=== micro_W0_raw: rc=0 elapsed=788.0s err=None\n"}
+,{"stream_name":"stdout","time":954.982937036,"data":"=== 1b_W0_fix: rc=-6 elapsed=31.7s err=AcceleratorError: CUDA error: device-side assert triggered\n"}
+,{"stream_name":"stdout","time":954.982939317,"data":"Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\n"}
+,{"stream_name":"stdout","time":954.982941796,"data":"Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
+,{"stream_name":"stdout","time":954.982944044,"data":"\n"}
+,{"stream_name":"stdout","time":954.982946202,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":954.982948514,"data":"  File \"/tmp/diag_worker.py\", line 207, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":954.982950928,"data":"    outs = llm.generate(prompts, sp)\n"}
+,{"stream_name":"stdout","time":954.982953252,"data":"  File \"/tmp/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 497, in generate\n"}
+,{"stream_name":"stdout","time":954.98295553,"data":"    return self._run_completion(\n"}
+,{"stream_name":"stdout","time":954.982957721,"data":"           ~~~~~\n"}
+,{"stream_name":"stdout","time":954.982959871,"data":"=== micro_W0_fix: rc=0 elapsed=54.0s err=None\n"}
+,{"stream_name":"stdout","time":954.982962124,"data":"=== 1b_W64_fix: rc=-6 elapsed=28.7s err=AcceleratorError: CUDA error: device-side assert triggered\n"}
+,{"stream_name":"stdout","time":954.982964426,"data":"Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\n"}
+,{"stream_name":"stdout","time":954.98296677,"data":"Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
+,{"stream_name":"stdout","time":954.982969002,"data":"\n"}
+,{"stream_name":"stdout","time":954.982971039,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":954.982973192,"data":"  File \"/tmp/diag_worker.py\", line 207, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":954.982975484,"data":"    outs = llm.generate(prompts, sp)\n"}
+,{"stream_name":"stdout","time":954.982977676,"data":"  File \"/tmp/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 497, in generate\n"}
+,{"stream_name":"stdout","time":954.982979986,"data":"    return self._run_completion(\n"}
+,{"stream_name":"stdout","time":954.982982179,"data":"           ~~~~~\n"}
+,{"stream_name":"stderr","time":959.905597496,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":959.905632991,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":960.047616947,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":960.047642171,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":960.787787447,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":960.889614469,"data":"[NbConvertApp] Writing 60856 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":963.44846411,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":963.95724285,"data":"[NbConvertApp] Writing 373825 bytes to __results__.html\n"}
+]

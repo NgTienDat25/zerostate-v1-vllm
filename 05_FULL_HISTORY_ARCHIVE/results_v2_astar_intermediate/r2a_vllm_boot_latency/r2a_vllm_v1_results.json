@@ -1,0 +1,2429 @@
+{
+  "sec1_g22_vllm_v1": {
+    "vllm_env": {
+      "installed": true,
+      "vllm_version": "0.35.0",
+      "core_imported": false,
+      "error": "vllm.v1.core import error: ModuleNotFoundError: No module named 'pybase64'"
+    },
+    "tier1_t4_boot_probes": [
+      {
+        "model_id": "ibm-granite/granite-4.0-h-micro",
+        "backend": "TRITON_ATTN",
+        "returncode": 1,
+        "elapsed_sec": 4.5,
+        "status": "boot_failed",
+        "parsed_boot": null,
+        "block_size_log_lines": [],
+        "stderr_tail": "package__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 13, in <module>\n    from vllm.config import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/__init__.py\", line 27, in <module>\n    from vllm.config.model import (\n    ...<4 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/model.py\", line 16, in <module>\n    from vllm.config.multimodal import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/multimodal.py\", line 10, in <module>\n    import pybase64\nModuleNotFoundError: No module named 'pybase64'"
+      },
+      {
+        "model_id": "ibm-granite/granite-4.0-h-micro",
+        "backend": "XFORMERS",
+        "returncode": 1,
+        "elapsed_sec": 2.6,
+        "status": "boot_failed",
+        "parsed_boot": null,
+        "block_size_log_lines": [],
+        "stderr_tail": "package__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 13, in <module>\n    from vllm.config import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/__init__.py\", line 27, in <module>\n    from vllm.config.model import (\n    ...<4 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/model.py\", line 16, in <module>\n    from vllm.config.multimodal import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/multimodal.py\", line 10, in <module>\n    import pybase64\nModuleNotFoundError: No module named 'pybase64'"
+      },
+      {
+        "model_id": "Qwen/Qwen3.5-4B",
+        "backend": "TRITON_ATTN",
+        "returncode": 1,
+        "elapsed_sec": 2.7,
+        "status": "boot_failed",
+        "parsed_boot": null,
+        "block_size_log_lines": [],
+        "stderr_tail": "package__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 13, in <module>\n    from vllm.config import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/__init__.py\", line 27, in <module>\n    from vllm.config.model import (\n    ...<4 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/model.py\", line 16, in <module>\n    from vllm.config.multimodal import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/multimodal.py\", line 10, in <module>\n    import pybase64\nModuleNotFoundError: No module named 'pybase64'"
+      },
+      {
+        "model_id": "Qwen/Qwen3.5-4B",
+        "backend": "XFORMERS",
+        "returncode": 1,
+        "elapsed_sec": 2.6,
+        "status": "boot_failed",
+        "parsed_boot": null,
+        "block_size_log_lines": [],
+        "stderr_tail": "package__)\n  File \"/usr/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 13, in <module>\n    from vllm.config import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/__init__.py\", line 27, in <module>\n    from vllm.config.model import (\n    ...<4 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/model.py\", line 16, in <module>\n    from vllm.config.multimodal import (\n    ...<6 lines>...\n    )\n  File \"/kaggle/working/vllm_v1_pkg/vllm/config/multimodal.py\", line 10, in <module>\n    import pybase64\nModuleNotFoundError: No module named 'pybase64'"
+      }
+    ],
+    "blockpool_3workload_traces": {
+      "granite_fp32_mamba": {
+        "model_id": "ibm-granite/granite-4.0-h-micro",
+        "kv_pool_budget_mib": 7737.0,
+        "modes": {
+          "align": {
+            "layout": {
+              "mode": "align",
+              "trace_engine": "exact_python_lru_simulator",
+              "upstream_blockpool_imported": false,
+              "upstream_mamba_spec_verified": false,
+              "upstream_attn_spec_verified": false,
+              "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+              "block_size": 1040,
+              "groups_per_logical_block": 10,
+              "num_gpu_blocks": 952,
+              "max_logical_blocks": 95,
+              "effective_kv_tokens": 98800,
+              "scratchpad_mib": 0.0,
+              "centroid_reserved_mib": 0.0,
+              "mamba_page_mib_all_layers": 72.9
+            },
+            "workloads": {
+              "short_prefix_agent_51250": {
+                "hit_rate_pct": 0.0,
+                "fragmentation_waste_pct": 53.98,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "shifted_multiturn_45238": {
+                "hit_rate_pct": 38.06,
+                "fragmentation_waste_pct": 27.2,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "reordered_rag_longbench": {
+                "hit_rate_pct": 1.02,
+                "fragmentation_waste_pct": 19.67,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              }
+            }
+          },
+          "all": {
+            "layout": {
+              "mode": "all",
+              "trace_engine": "exact_python_lru_simulator",
+              "upstream_blockpool_imported": false,
+              "upstream_mamba_spec_verified": false,
+              "upstream_attn_spec_verified": false,
+              "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+              "block_size": 16,
+              "groups_per_logical_block": 10,
+              "num_gpu_blocks": 955,
+              "max_logical_blocks": 95,
+              "effective_kv_tokens": 1520,
+              "scratchpad_mib": 0.0,
+              "centroid_reserved_mib": 0.0,
+              "mamba_page_mib_all_layers": 72.9
+            },
+            "workloads": {
+              "short_prefix_agent_51250": {
+                "hit_rate_pct": 5.64,
+                "fragmentation_waste_pct": 1.54,
+                "preemptions": 497,
+                "max_concurrent_seqs": 4,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "shifted_multiturn_45238": {
+                "hit_rate_pct": 1.01,
+                "fragmentation_waste_pct": 0.82,
+                "preemptions": 500,
+                "max_concurrent_seqs": 3,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "reordered_rag_longbench": {
+                "hit_rate_pct": 9.47,
+                "fragmentation_waste_pct": 0.4,
+                "preemptions": 500,
+                "max_concurrent_seqs": 1,
+                "trace_engine": "exact_python_lru_simulator"
+              }
+            }
+          },
+          "zero_state": {
+            "layout": {
+              "mode": "zero_state",
+              "trace_engine": "exact_python_lru_simulator",
+              "upstream_blockpool_imported": false,
+              "upstream_mamba_spec_verified": false,
+              "upstream_attn_spec_verified": false,
+              "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+              "block_size": 16,
+              "groups_per_logical_block": 1,
+              "num_gpu_blocks": 57115,
+              "max_logical_blocks": 57115,
+              "effective_kv_tokens": 913840,
+              "scratchpad_mib": 583.17,
+              "centroid_reserved_mib": 14.38,
+              "mamba_page_mib_all_layers": 72.9
+            },
+            "workloads": {
+              "short_prefix_agent_51250": {
+                "hit_rate_pct": 64.49,
+                "fragmentation_waste_pct": 2.93,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "shifted_multiturn_45238": {
+                "hit_rate_pct": 79.85,
+                "fragmentation_waste_pct": 2.98,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "reordered_rag_longbench": {
+                "hit_rate_pct": 92.56,
+                "fragmentation_waste_pct": 0.91,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              }
+            }
+          }
+        },
+        "capacity_gain_zerostate_vs_align_x": 9.25,
+        "capacity_gain_zerostate_vs_all_x": 601.21
+      },
+      "granite_fp16_mamba": {
+        "model_id": "ibm-granite/granite-4.0-h-micro",
+        "kv_pool_budget_mib": 7737.0,
+        "modes": {
+          "align": {
+            "layout": {
+              "mode": "align",
+              "trace_engine": "exact_python_lru_simulator",
+              "upstream_blockpool_imported": false,
+              "upstream_mamba_spec_verified": false,
+              "upstream_attn_spec_verified": false,
+              "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+              "block_size": 528,
+              "groups_per_logical_block": 10,
+              "num_gpu_blocks": 1875,
+              "max_logical_blocks": 187,
+              "effective_kv_tokens": 98736,
+              "scratchpad_mib": 0.0,
+              "centroid_reserved_mib": 0.0,
+              "mamba_page_mib_all_layers": 36.9
+            },
+            "workloads": {
+              "short_prefix_agent_51250": {
+                "hit_rate_pct": 0.0,
+                "fragmentation_waste_pct": 31.85,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "shifted_multiturn_45238": {
+                "hit_rate_pct": 39.84,
+                "fragmentation_waste_pct": 16.83,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "reordered_rag_longbench": {
+                "hit_rate_pct": 6.25,
+                "fragmentation_waste_pct": 11.31,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              }
+            }
+          },
+          "all": {
+            "layout": {
+              "mode": "all",
+              "trace_engine": "exact_python_lru_simulator",
+              "upstream_blockpool_imported": false,
+              "upstream_mamba_spec_verified": false,
+              "upstream_attn_spec_verified": false,
+              "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+              "block_size": 16,
+              "groups_per_logical_block": 10,
+              "num_gpu_blocks": 1887,
+              "max_logical_blocks": 188,
+              "effective_kv_tokens": 3008,
+              "scratchpad_mib": 0.0,
+              "centroid_reserved_mib": 0.0,
+              "mamba_page_mib_all_layers": 36.9
+            },
+            "workloads": {
+              "short_prefix_agent_51250": {
+                "hit_rate_pct": 16.45,
+                "fragmentation_waste_pct": 1.54,
+                "preemptions": 401,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "shifted_multiturn_45238": {
+                "hit_rate_pct": 6.39,
+                "fragmentation_waste_pct": 0.58,
+                "preemptions": 499,
+                "max_concurrent_seqs": 7,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "reordered_rag_longbench": {
+                "hit_rate_pct": 7.05,
+                "fragmentation_waste_pct": 0.35,
+                "preemptions": 499,
+                "max_concurrent_seqs": 2,
+                "trace_engine": "exact_python_lru_simulator"
+              }
+            }
+          },
+          "zero_state": {
+            "layout": {
+              "mode": "zero_state",
+              "trace_engine": "exact_python_lru_simulator",
+              "upstream_blockpool_imported": false,
+              "upstream_mamba_spec_verified": false,
+              "upstream_attn_spec_verified": false,
+              "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+              "block_size": 16,
+              "groups_per_logical_block": 1,
+              "num_gpu_blocks": 59414,
+              "max_logical_blocks": 59414,
+              "effective_kv_tokens": 950624,
+              "scratchpad_mib": 295.17,
+              "centroid_reserved_mib": 14.96,
+              "mamba_page_mib_all_layers": 36.9
+            },
+            "workloads": {
+              "short_prefix_agent_51250": {
+                "hit_rate_pct": 64.49,
+                "fragmentation_waste_pct": 2.93,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "shifted_multiturn_45238": {
+                "hit_rate_pct": 79.85,
+                "fragmentation_waste_pct": 2.98,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "reordered_rag_longbench": {
+                "hit_rate_pct": 92.56,
+                "fragmentation_waste_pct": 0.91,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              }
+            }
+          }
+        },
+        "capacity_gain_zerostate_vs_align_x": 9.63,
+        "capacity_gain_zerostate_vs_all_x": 316.03
+      },
+      "qwen35_fp32_gdn": {
+        "model_id": "Qwen/Qwen3.5-4B",
+        "kv_pool_budget_mib": 5166.0,
+        "modes": {
+          "align": {
+            "layout": {
+              "mode": "align",
+              "trace_engine": "exact_python_lru_simulator",
+              "upstream_blockpool_imported": false,
+              "upstream_mamba_spec_verified": false,
+              "upstream_attn_spec_verified": false,
+              "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+              "block_size": 528,
+              "groups_per_logical_block": 4,
+              "num_gpu_blocks": 313,
+              "max_logical_blocks": 78,
+              "effective_kv_tokens": 41184,
+              "scratchpad_mib": 0.0,
+              "centroid_reserved_mib": 0.0,
+              "mamba_page_mib_all_layers": 49.12
+            },
+            "workloads": {
+              "short_prefix_agent_51250": {
+                "hit_rate_pct": 0.0,
+                "fragmentation_waste_pct": 31.85,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "shifted_multiturn_45238": {
+                "hit_rate_pct": 4.53,
+                "fragmentation_waste_pct": 16.83,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "reordered_rag_longbench": {
+                "hit_rate_pct": 4.24,
+                "fragmentation_waste_pct": 11.31,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              }
+            }
+          },
+          "all": {
+            "layout": {
+              "mode": "all",
+              "trace_engine": "exact_python_lru_simulator",
+              "upstream_blockpool_imported": false,
+              "upstream_mamba_spec_verified": false,
+              "upstream_attn_spec_verified": false,
+              "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+              "block_size": 16,
+              "groups_per_logical_block": 4,
+              "num_gpu_blocks": 315,
+              "max_logical_blocks": 78,
+              "effective_kv_tokens": 1248,
+              "scratchpad_mib": 0.0,
+              "centroid_reserved_mib": 0.0,
+              "mamba_page_mib_all_layers": 49.12
+            },
+            "workloads": {
+              "short_prefix_agent_51250": {
+                "hit_rate_pct": 2.28,
+                "fragmentation_waste_pct": 1.54,
+                "preemptions": 498,
+                "max_concurrent_seqs": 3,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "shifted_multiturn_45238": {
+                "hit_rate_pct": 0.77,
+                "fragmentation_waste_pct": 0.98,
+                "preemptions": 500,
+                "max_concurrent_seqs": 3,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "reordered_rag_longbench": {
+                "hit_rate_pct": 9.84,
+                "fragmentation_waste_pct": 0.32,
+                "preemptions": 500,
+                "max_concurrent_seqs": 1,
+                "trace_engine": "exact_python_lru_simulator"
+              }
+            }
+          },
+          "zero_state": {
+            "layout": {
+              "mode": "zero_state",
+              "trace_engine": "exact_python_lru_simulator",
+              "upstream_blockpool_imported": false,
+              "upstream_mamba_spec_verified": false,
+              "upstream_attn_spec_verified": false,
+              "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+              "block_size": 16,
+              "groups_per_logical_block": 1,
+              "num_gpu_blocks": 9517,
+              "max_logical_blocks": 9517,
+              "effective_kv_tokens": 152272,
+              "scratchpad_mib": 393.0,
+              "centroid_reserved_mib": 14.09,
+              "mamba_page_mib_all_layers": 49.12
+            },
+            "workloads": {
+              "short_prefix_agent_51250": {
+                "hit_rate_pct": 64.49,
+                "fragmentation_waste_pct": 2.93,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "shifted_multiturn_45238": {
+                "hit_rate_pct": 79.85,
+                "fragmentation_waste_pct": 2.98,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "reordered_rag_longbench": {
+                "hit_rate_pct": 92.56,
+                "fragmentation_waste_pct": 0.91,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              }
+            }
+          }
+        },
+        "capacity_gain_zerostate_vs_align_x": 3.7,
+        "capacity_gain_zerostate_vs_all_x": 122.01
+      },
+      "ref_51250_784tok": {
+        "model_id": "Qwen/Qwen3.5-MoE-Ref51250",
+        "kv_pool_budget_mib": 5166.0,
+        "modes": {
+          "align": {
+            "layout": {
+              "mode": "align",
+              "trace_engine": "exact_python_lru_simulator",
+              "upstream_blockpool_imported": false,
+              "upstream_mamba_spec_verified": false,
+              "upstream_attn_spec_verified": false,
+              "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+              "block_size": 784,
+              "groups_per_logical_block": 4,
+              "num_gpu_blocks": 210,
+              "max_logical_blocks": 52,
+              "effective_kv_tokens": 40768,
+              "scratchpad_mib": 0.0,
+              "centroid_reserved_mib": 0.0,
+              "mamba_page_mib_all_layers": 73.12
+            },
+            "workloads": {
+              "short_prefix_agent_51250": {
+                "hit_rate_pct": 0.0,
+                "fragmentation_waste_pct": 38.95,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "shifted_multiturn_45238": {
+                "hit_rate_pct": 1.77,
+                "fragmentation_waste_pct": 22.44,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "reordered_rag_longbench": {
+                "hit_rate_pct": 1.0,
+                "fragmentation_waste_pct": 16.02,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              }
+            }
+          },
+          "all": {
+            "layout": {
+              "mode": "all",
+              "trace_engine": "exact_python_lru_simulator",
+              "upstream_blockpool_imported": false,
+              "upstream_mamba_spec_verified": false,
+              "upstream_attn_spec_verified": false,
+              "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+              "block_size": 16,
+              "groups_per_logical_block": 4,
+              "num_gpu_blocks": 211,
+              "max_logical_blocks": 52,
+              "effective_kv_tokens": 832,
+              "scratchpad_mib": 0.0,
+              "centroid_reserved_mib": 0.0,
+              "mamba_page_mib_all_layers": 73.12
+            },
+            "workloads": {
+              "short_prefix_agent_51250": {
+                "hit_rate_pct": 0.0,
+                "fragmentation_waste_pct": 1.54,
+                "preemptions": 499,
+                "max_concurrent_seqs": 2,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "shifted_multiturn_45238": {
+                "hit_rate_pct": 0.0,
+                "fragmentation_waste_pct": 1.26,
+                "preemptions": 500,
+                "max_concurrent_seqs": 1,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "reordered_rag_longbench": {
+                "hit_rate_pct": 0.0,
+                "fragmentation_waste_pct": 0.0,
+                "preemptions": 500,
+                "max_concurrent_seqs": 0,
+                "trace_engine": "exact_python_lru_simulator"
+              }
+            }
+          },
+          "zero_state": {
+            "layout": {
+              "mode": "zero_state",
+              "trace_engine": "exact_python_lru_simulator",
+              "upstream_blockpool_imported": false,
+              "upstream_mamba_spec_verified": false,
+              "upstream_attn_spec_verified": false,
+              "upstream_verify_error": "ModuleNotFoundError: No module named 'pybase64'",
+              "block_size": 16,
+              "groups_per_logical_block": 1,
+              "num_gpu_blocks": 9134,
+              "max_logical_blocks": 9134,
+              "effective_kv_tokens": 146144,
+              "scratchpad_mib": 585.0,
+              "centroid_reserved_mib": 13.52,
+              "mamba_page_mib_all_layers": 73.12
+            },
+            "workloads": {
+              "short_prefix_agent_51250": {
+                "hit_rate_pct": 64.49,
+                "fragmentation_waste_pct": 2.93,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "shifted_multiturn_45238": {
+                "hit_rate_pct": 79.85,
+                "fragmentation_waste_pct": 2.98,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              },
+              "reordered_rag_longbench": {
+                "hit_rate_pct": 92.56,
+                "fragmentation_waste_pct": 0.91,
+                "preemptions": 0,
+                "max_concurrent_seqs": 8,
+                "trace_engine": "exact_python_lru_simulator"
+              }
+            }
+          }
+        },
+        "capacity_gain_zerostate_vs_align_x": 3.58,
+        "capacity_gain_zerostate_vs_all_x": 175.65
+      }
+    }
+  },
+  "granite": {
+    "family": "granite",
+    "model_id": "ibm-granite/granite-4.0-h-micro",
+    "device_name": "Tesla T4",
+    "model_vram_gb": 5.944,
+    "n_layers": 40,
+    "attn_layers": [
+      5,
+      15,
+      25,
+      35
+    ],
+    "probe_layers": [
+      15,
+      25
+    ],
+    "tile_tokens": 64,
+    "sec2_g21_hf_equiv": {
+      "seq_len": 256,
+      "kl_adapter_vs_hf": 3.09e-05,
+      "kl_paged_vs_hf": 3.09e-05,
+      "max_abs_diff_adapter_vs_hf": 0.20312,
+      "max_abs_diff_paged_vs_hf": 0.20312,
+      "max_abs_diff_paged_vs_adapter": 0.0,
+      "chunked_1536_kl": 8.9e-06,
+      "chunked_1536_max_abs_diff": 0.03125,
+      "hf_gen_len": 50,
+      "my_gen_len": 50,
+      "greedy_50tok_mismatches": 0,
+      "new_conv_zero_view_leak": true,
+      "pass": true
+    },
+    "neutral_anchor_L_A": 1,
+    "neutral_anchor_ids": [
+      198
+    ],
+    "sec4_pcie_calibration": [
+      {
+        "size_mb": 1,
+        "h2d_ms": 0.103,
+        "h2d_gb_s": 10.22,
+        "d2h_ms": 0.091,
+        "d2h_gb_s": 11.51
+      },
+      {
+        "size_mb": 16,
+        "h2d_ms": 1.427,
+        "h2d_gb_s": 11.75,
+        "d2h_ms": 1.353,
+        "d2h_gb_s": 12.4
+      },
+      {
+        "size_mb": 64,
+        "h2d_ms": 5.462,
+        "h2d_gb_s": 12.29,
+        "d2h_ms": 5.142,
+        "d2h_gb_s": 13.05
+      },
+      {
+        "size_mb": 256,
+        "h2d_ms": 21.951,
+        "h2d_gb_s": 12.23,
+        "d2h_ms": 20.645,
+        "d2h_gb_s": 13.0
+      },
+      {
+        "size_mb": 512,
+        "h2d_ms": 43.58,
+        "h2d_gb_s": 12.32,
+        "d2h_ms": 41.035,
+        "d2h_gb_s": 13.08
+      }
+    ],
+    "sec3_g24_e2e_ledger": [
+      {
+        "L_target": 4096,
+        "L_actual": 4118,
+        "K_chunks": 4,
+        "L_chunk": 1020,
+        "L_query": 23,
+        "full_mode": "single_pass",
+        "full_e2e_ms": 2558.19,
+        "full_vram_gb": 6.695,
+        "copy_e2e_ms": 2005.61,
+        "copy_vram_gb": 6.677,
+        "compile_ms": 2576.63,
+        "compile_x_full": 1.007,
+        "zerostate_cache_audit": {
+          "kv_deep_bytes": 25067520,
+          "kv_deep_phys_bytes": 25067520,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 33423360,
+          "centroid_bytes": 67584,
+          "centroid_phys_bytes": 67584,
+          "centroid_pct_of_full_kv": 0.2022,
+          "centroid_pct_of_deep_kv": 0.2696,
+          "rec_state_bytes": 0,
+          "rec_state_phys_bytes": 0,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 25135104,
+          "total_physical_bytes": 25135104,
+          "zero_view_leak": true
+        },
+        "pagedroute_probe_ms": 65.34,
+        "v40_fullprobe_ms": 98.12,
+        "v40_fullprobe_r15_ms": 1116.47,
+        "v40_fullprobe_r15_vram_gb": 6.403,
+        "zs_v1_r12_natural_dyn_ms": 1029.56,
+        "zs_v1_r12_natural_dyn_x_full": 2.48,
+        "zs_v1_r12_natural_dyn_vram_gb": 6.412,
+        "zs_v1_r12_natural_dyn_breakdown": {
+          "T_probe_ms": 68.98,
+          "T_stage1_ms": 396.44,
+          "T_stage2_ms": 469.76,
+          "T_query_ms": 102.89,
+          "T_sum_ms": 1038.07,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9938
+        },
+        "zs_v1_r12_cwe100_ms": 1035.55,
+        "zs_v1_r12_cwe100_x_full": 2.47,
+        "zs_v1_r12_cwe100_vram_gb": 6.412,
+        "zs_v1_r12_cwe100_breakdown": {
+          "T_probe_ms": 65.57,
+          "T_stage1_ms": 386.01,
+          "T_stage2_ms": 472.53,
+          "T_query_ms": 97.2,
+          "T_sum_ms": 1021.32,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9938
+        },
+        "zs_v1_r12_synthetic_50pct_hot_stress_ms": 942.01,
+        "zs_v1_r12_synthetic_50pct_hot_stress_x_full": 2.72,
+        "zs_v1_r12_synthetic_50pct_hot_stress_vram_gb": 6.412,
+        "zs_v1_r12_synthetic_50pct_hot_stress_breakdown": {
+          "T_probe_ms": 66.53,
+          "T_stage1_ms": 240.42,
+          "T_stage2_ms": 544.97,
+          "T_query_ms": 96.5,
+          "T_sum_ms": 948.42,
+          "hot_chunks": 2,
+          "total_chunks": 4,
+          "norm_entropy": 0.9938
+        },
+        "zs_v1_r15_natural_dyn_ms": 1106.19,
+        "zs_v1_r15_natural_dyn_x_full": 2.31,
+        "zs_v1_r15_natural_dyn_vram_gb": 6.413,
+        "zs_v1_r15_natural_dyn_breakdown": {
+          "T_probe_ms": 67.99,
+          "T_stage1_ms": 395.46,
+          "T_stage2_ms": 545.45,
+          "T_query_ms": 103.38,
+          "T_sum_ms": 1112.29,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9938
+        },
+        "zs_v1_r15_cwe100_ms": 1123.81,
+        "zs_v1_r15_cwe100_x_full": 2.28,
+        "zs_v1_r15_cwe100_vram_gb": 6.413,
+        "zs_v1_r15_cwe100_breakdown": {
+          "T_probe_ms": 68.42,
+          "T_stage1_ms": 406.51,
+          "T_stage2_ms": 544.0,
+          "T_query_ms": 98.14,
+          "T_sum_ms": 1117.07,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9938
+        },
+        "zs_v1_r15_synthetic_50pct_hot_stress_ms": 1025.8,
+        "zs_v1_r15_synthetic_50pct_hot_stress_x_full": 2.49,
+        "zs_v1_r15_synthetic_50pct_hot_stress_vram_gb": 6.412,
+        "zs_v1_r15_synthetic_50pct_hot_stress_breakdown": {
+          "T_probe_ms": 66.55,
+          "T_stage1_ms": 250.84,
+          "T_stage2_ms": 609.97,
+          "T_query_ms": 94.12,
+          "T_sum_ms": 1021.47,
+          "hot_chunks": 2,
+          "total_chunks": 4,
+          "norm_entropy": 0.9938
+        },
+        "zs_v1_r12_c0hit_natural_dyn_ms": 844.74,
+        "zs_v1_r12_c0hit_natural_dyn_x_full": 3.03,
+        "zs_v1_r12_c0hit_natural_dyn_vram_gb": 6.499,
+        "zs_v1_r15_c0hit_natural_dyn_ms": 914.87,
+        "zs_v1_r15_c0hit_natural_dyn_x_full": 2.8,
+        "zs_v1_r15_c0hit_natural_dyn_vram_gb": 6.499,
+        "cb_audit": {
+          "kv_deep_bytes": 25067520,
+          "kv_deep_phys_bytes": 25067520,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 33423360,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 0,
+          "rec_state_phys_bytes": 0,
+          "href_aux_bytes": 16711680,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 41779200,
+          "total_physical_bytes": 41779200,
+          "zero_view_leak": true
+        },
+        "vanilla_cb_r15_ms": 1007.23,
+        "vanilla_cb_r15_vram_gb": 6.427,
+        "linearkv_cb_audit": {
+          "kv_deep_bytes": 25067520,
+          "kv_deep_phys_bytes": 25067520,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 33423360,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 133261312,
+          "rec_state_phys_bytes": 133261312,
+          "href_aux_bytes": 16711680,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 175040512,
+          "total_physical_bytes": 175040512,
+          "zero_view_leak": true
+        },
+        "linearkv_cb_r15_ms": 992.72,
+        "linearkv_cb_r15_vram_gb": 6.551,
+        "linearkv_prophet_audit": {
+          "kv_deep_bytes": 25067520,
+          "kv_deep_phys_bytes": 25067520,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 33423360,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 133261312,
+          "rec_state_phys_bytes": 133261312,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 158328832,
+          "total_physical_bytes": 158328832,
+          "zero_view_leak": true
+        },
+        "linearkv_prophet_r15_ms": 1114.11,
+        "linearkv_prophet_r15_vram_gb": 6.528,
+        "hypic_audit": {
+          "kv_deep_bytes": 25067520,
+          "kv_deep_phys_bytes": 25067520,
+          "kv_first_bytes": 8355840,
+          "kv_full_equiv_bytes": 33423360,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 154773504,
+          "rec_state_phys_bytes": 154773504,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 188196864,
+          "total_physical_bytes": 188196864,
+          "zero_view_leak": true
+        },
+        "hypic_w8_ms": 486.74,
+        "hypic_w8_vram_gb": 6.552
+      },
+      {
+        "L_target": 8192,
+        "L_actual": 8214,
+        "K_chunks": 4,
+        "L_chunk": 2044,
+        "L_query": 23,
+        "full_mode": "single_pass",
+        "full_e2e_ms": 5893.63,
+        "full_vram_gb": 7.255,
+        "copy_e2e_ms": 4547.39,
+        "copy_vram_gb": 7.148,
+        "compile_ms": 5621.95,
+        "compile_x_full": 0.954,
+        "zerostate_cache_audit": {
+          "kv_deep_bytes": 50233344,
+          "kv_deep_phys_bytes": 50233344,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 66977792,
+          "centroid_bytes": 135168,
+          "centroid_phys_bytes": 135168,
+          "centroid_pct_of_full_kv": 0.2018,
+          "centroid_pct_of_deep_kv": 0.2691,
+          "rec_state_bytes": 0,
+          "rec_state_phys_bytes": 0,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 50368512,
+          "total_physical_bytes": 50368512,
+          "zero_view_leak": true
+        },
+        "pagedroute_probe_ms": 66.67,
+        "v40_fullprobe_ms": 95.14,
+        "v40_fullprobe_r15_ms": 1983.57,
+        "v40_fullprobe_r15_vram_gb": 6.571,
+        "zs_v1_r12_natural_dyn_ms": 1761.08,
+        "zs_v1_r12_natural_dyn_x_full": 3.35,
+        "zs_v1_r12_natural_dyn_vram_gb": 6.584,
+        "zs_v1_r12_natural_dyn_breakdown": {
+          "T_probe_ms": 71.27,
+          "T_stage1_ms": 832.23,
+          "T_stage2_ms": 768.11,
+          "T_query_ms": 95.09,
+          "T_sum_ms": 1766.7,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9688
+        },
+        "zs_v1_r12_cwe100_ms": 1773.12,
+        "zs_v1_r12_cwe100_x_full": 3.32,
+        "zs_v1_r12_cwe100_vram_gb": 6.584,
+        "zs_v1_r12_cwe100_breakdown": {
+          "T_probe_ms": 67.63,
+          "T_stage1_ms": 831.96,
+          "T_stage2_ms": 770.46,
+          "T_query_ms": 92.41,
+          "T_sum_ms": 1762.46,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9688
+        },
+        "zs_v1_r12_synthetic_50pct_hot_stress_ms": 1509.71,
+        "zs_v1_r12_synthetic_50pct_hot_stress_x_full": 3.9,
+        "zs_v1_r12_synthetic_50pct_hot_stress_vram_gb": 6.584,
+        "zs_v1_r12_synthetic_50pct_hot_stress_breakdown": {
+          "T_probe_ms": 66.37,
+          "T_stage1_ms": 488.95,
+          "T_stage2_ms": 853.69,
+          "T_query_ms": 97.04,
+          "T_sum_ms": 1506.05,
+          "hot_chunks": 2,
+          "total_chunks": 4,
+          "norm_entropy": 0.9688
+        },
+        "zs_v1_r15_natural_dyn_ms": 1919.33,
+        "zs_v1_r15_natural_dyn_x_full": 3.07,
+        "zs_v1_r15_natural_dyn_vram_gb": 6.585,
+        "zs_v1_r15_natural_dyn_breakdown": {
+          "T_probe_ms": 73.55,
+          "T_stage1_ms": 830.48,
+          "T_stage2_ms": 929.88,
+          "T_query_ms": 98.55,
+          "T_sum_ms": 1932.46,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9688
+        },
+        "zs_v1_r15_cwe100_ms": 1913.63,
+        "zs_v1_r15_cwe100_x_full": 3.08,
+        "zs_v1_r15_cwe100_vram_gb": 6.585,
+        "zs_v1_r15_cwe100_breakdown": {
+          "T_probe_ms": 73.66,
+          "T_stage1_ms": 835.57,
+          "T_stage2_ms": 932.56,
+          "T_query_ms": 102.04,
+          "T_sum_ms": 1943.82,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9688
+        },
+        "zs_v1_r15_synthetic_50pct_hot_stress_ms": 1668.21,
+        "zs_v1_r15_synthetic_50pct_hot_stress_x_full": 3.53,
+        "zs_v1_r15_synthetic_50pct_hot_stress_vram_gb": 6.585,
+        "zs_v1_r15_synthetic_50pct_hot_stress_breakdown": {
+          "T_probe_ms": 65.6,
+          "T_stage1_ms": 485.32,
+          "T_stage2_ms": 1054.19,
+          "T_query_ms": 102.39,
+          "T_sum_ms": 1707.51,
+          "hot_chunks": 2,
+          "total_chunks": 4,
+          "norm_entropy": 0.9688
+        },
+        "zs_v1_r12_c0hit_natural_dyn_ms": 1384.47,
+        "zs_v1_r12_c0hit_natural_dyn_x_full": 4.26,
+        "zs_v1_r12_c0hit_natural_dyn_vram_gb": 6.685,
+        "zs_v1_r15_c0hit_natural_dyn_ms": 1480.4,
+        "zs_v1_r15_c0hit_natural_dyn_x_full": 3.98,
+        "zs_v1_r15_c0hit_natural_dyn_vram_gb": 6.686,
+        "cb_audit": {
+          "kv_deep_bytes": 50233344,
+          "kv_deep_phys_bytes": 50233344,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 66977792,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 0,
+          "rec_state_phys_bytes": 0,
+          "href_aux_bytes": 33488896,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 83722240,
+          "total_physical_bytes": 83722240,
+          "zero_view_leak": true
+        },
+        "vanilla_cb_r15_ms": 1845.5,
+        "vanilla_cb_r15_vram_gb": 6.618,
+        "linearkv_cb_audit": {
+          "kv_deep_bytes": 50233344,
+          "kv_deep_phys_bytes": 50233344,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 66977792,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 133261312,
+          "rec_state_phys_bytes": 133261312,
+          "href_aux_bytes": 33488896,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 216983552,
+          "total_physical_bytes": 216983552,
+          "zero_view_leak": true
+        },
+        "linearkv_cb_r15_ms": 1846.23,
+        "linearkv_cb_r15_vram_gb": 6.742,
+        "linearkv_prophet_audit": {
+          "kv_deep_bytes": 50233344,
+          "kv_deep_phys_bytes": 50233344,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 66977792,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 133261312,
+          "rec_state_phys_bytes": 133261312,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 183494656,
+          "total_physical_bytes": 183494656,
+          "zero_view_leak": true
+        },
+        "linearkv_prophet_r15_ms": 1993.59,
+        "linearkv_prophet_r15_vram_gb": 6.658,
+        "hypic_audit": {
+          "kv_deep_bytes": 50233344,
+          "kv_deep_phys_bytes": 50233344,
+          "kv_first_bytes": 16744448,
+          "kv_full_equiv_bytes": 66977792,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 154773504,
+          "rec_state_phys_bytes": 154773504,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 221751296,
+          "total_physical_bytes": 221751296,
+          "zero_view_leak": true
+        },
+        "hypic_w8_ms": 509.72,
+        "hypic_w8_vram_gb": 6.688
+      },
+      {
+        "L_target": 12288,
+        "L_actual": 12308,
+        "K_chunks": 6,
+        "L_chunk": 2045,
+        "L_query": 23,
+        "full_mode": "chunked_1024_exact_t4_15gb",
+        "full_e2e_ms": 8891.09,
+        "full_vram_gb": 6.506,
+        "copy_e2e_ms": 7442.72,
+        "copy_vram_gb": 6.593,
+        "compile_ms": 8458.78,
+        "compile_x_full": 0.951,
+        "zerostate_cache_audit": {
+          "kv_deep_bytes": 75386880,
+          "kv_deep_phys_bytes": 75386880,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 100515840,
+          "centroid_bytes": 202752,
+          "centroid_phys_bytes": 202752,
+          "centroid_pct_of_full_kv": 0.2017,
+          "centroid_pct_of_deep_kv": 0.2689,
+          "rec_state_bytes": 0,
+          "rec_state_phys_bytes": 0,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 75589632,
+          "total_physical_bytes": 75589632,
+          "zero_view_leak": true
+        },
+        "pagedroute_probe_ms": 63.87,
+        "v40_fullprobe_ms": 112.19,
+        "v40_fullprobe_r15_ms": 2986.53,
+        "v40_fullprobe_r15_vram_gb": 6.662,
+        "zs_v1_r12_natural_dyn_ms": 2587.31,
+        "zs_v1_r12_natural_dyn_x_full": 3.44,
+        "zs_v1_r12_natural_dyn_vram_gb": 6.647,
+        "zs_v1_r12_natural_dyn_breakdown": {
+          "T_probe_ms": 75.39,
+          "T_stage1_ms": 1282.78,
+          "T_stage2_ms": 1141.89,
+          "T_query_ms": 97.41,
+          "T_sum_ms": 2597.46,
+          "hot_chunks": 6,
+          "total_chunks": 6,
+          "norm_entropy": 0.9882
+        },
+        "zs_v1_r12_cwe100_ms": 2593.11,
+        "zs_v1_r12_cwe100_x_full": 3.43,
+        "zs_v1_r12_cwe100_vram_gb": 6.647,
+        "zs_v1_r12_cwe100_breakdown": {
+          "T_probe_ms": 69.22,
+          "T_stage1_ms": 1283.15,
+          "T_stage2_ms": 1144.87,
+          "T_query_ms": 96.83,
+          "T_sum_ms": 2594.07,
+          "hot_chunks": 6,
+          "total_chunks": 6,
+          "norm_entropy": 0.9882
+        },
+        "zs_v1_r12_synthetic_50pct_hot_stress_ms": 2183.03,
+        "zs_v1_r12_synthetic_50pct_hot_stress_x_full": 4.07,
+        "zs_v1_r12_synthetic_50pct_hot_stress_vram_gb": 6.663,
+        "zs_v1_r12_synthetic_50pct_hot_stress_breakdown": {
+          "T_probe_ms": 70.6,
+          "T_stage1_ms": 731.61,
+          "T_stage2_ms": 1282.87,
+          "T_query_ms": 103.75,
+          "T_sum_ms": 2188.83,
+          "hot_chunks": 3,
+          "total_chunks": 6,
+          "norm_entropy": 0.9882
+        },
+        "zs_v1_r15_natural_dyn_ms": 2830.13,
+        "zs_v1_r15_natural_dyn_x_full": 3.14,
+        "zs_v1_r15_natural_dyn_vram_gb": 6.649,
+        "zs_v1_r15_natural_dyn_breakdown": {
+          "T_probe_ms": 68.39,
+          "T_stage1_ms": 1270.5,
+          "T_stage2_ms": 1386.4,
+          "T_query_ms": 94.86,
+          "T_sum_ms": 2820.16,
+          "hot_chunks": 6,
+          "total_chunks": 6,
+          "norm_entropy": 0.9882
+        },
+        "zs_v1_r15_cwe100_ms": 2840.08,
+        "zs_v1_r15_cwe100_x_full": 3.13,
+        "zs_v1_r15_cwe100_vram_gb": 6.649,
+        "zs_v1_r15_cwe100_breakdown": {
+          "T_probe_ms": 100.96,
+          "T_stage1_ms": 1264.73,
+          "T_stage2_ms": 1396.15,
+          "T_query_ms": 117.73,
+          "T_sum_ms": 2879.57,
+          "hot_chunks": 6,
+          "total_chunks": 6,
+          "norm_entropy": 0.9882
+        },
+        "zs_v1_r15_synthetic_50pct_hot_stress_ms": 2408.73,
+        "zs_v1_r15_synthetic_50pct_hot_stress_x_full": 3.69,
+        "zs_v1_r15_synthetic_50pct_hot_stress_vram_gb": 6.664,
+        "zs_v1_r15_synthetic_50pct_hot_stress_breakdown": {
+          "T_probe_ms": 72.25,
+          "T_stage1_ms": 725.07,
+          "T_stage2_ms": 1504.92,
+          "T_query_ms": 102.74,
+          "T_sum_ms": 2404.98,
+          "hot_chunks": 3,
+          "total_chunks": 6,
+          "norm_entropy": 0.9882
+        },
+        "zs_v1_r12_c0hit_natural_dyn_ms": 2232.82,
+        "zs_v1_r12_c0hit_natural_dyn_x_full": 3.98,
+        "zs_v1_r12_c0hit_natural_dyn_vram_gb": 6.749,
+        "zs_v1_r15_c0hit_natural_dyn_ms": 2471.73,
+        "zs_v1_r15_c0hit_natural_dyn_x_full": 3.6,
+        "zs_v1_r15_c0hit_natural_dyn_vram_gb": 6.751,
+        "cb_audit": {
+          "kv_deep_bytes": 75386880,
+          "kv_deep_phys_bytes": 75386880,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 100515840,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 0,
+          "rec_state_phys_bytes": 0,
+          "href_aux_bytes": 50257920,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 125644800,
+          "total_physical_bytes": 125644800,
+          "zero_view_leak": true
+        },
+        "vanilla_cb_r15_ms": 2780.6,
+        "vanilla_cb_r15_vram_gb": 6.725,
+        "linearkv_cb_audit": {
+          "kv_deep_bytes": 75386880,
+          "kv_deep_phys_bytes": 75386880,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 100515840,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 199891968,
+          "rec_state_phys_bytes": 199891968,
+          "href_aux_bytes": 50257920,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 325536768,
+          "total_physical_bytes": 325536768,
+          "zero_view_leak": true
+        },
+        "linearkv_cb_r15_ms": 2760.67,
+        "linearkv_cb_r15_vram_gb": 6.911,
+        "linearkv_prophet_audit": {
+          "kv_deep_bytes": 75386880,
+          "kv_deep_phys_bytes": 75386880,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 100515840,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 199891968,
+          "rec_state_phys_bytes": 199891968,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 275278848,
+          "total_physical_bytes": 275278848,
+          "zero_view_leak": true
+        },
+        "linearkv_prophet_r15_ms": 2953.72,
+        "linearkv_prophet_r15_vram_gb": 6.806,
+        "hypic_audit": {
+          "kv_deep_bytes": 75386880,
+          "kv_deep_phys_bytes": 75386880,
+          "kv_first_bytes": 25128960,
+          "kv_full_equiv_bytes": 100515840,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 232160256,
+          "rec_state_phys_bytes": 232160256,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 332676096,
+          "total_physical_bytes": 332676096,
+          "zero_view_leak": true
+        },
+        "hypic_w8_ms": 714.3,
+        "hypic_w8_vram_gb": 6.893
+      }
+    ],
+    "sec4_pcie_offload": [
+      {
+        "L_target": 4096,
+        "L_ctx": 4080,
+        "K_chunks": 4,
+        "connectors": {
+          "lmcache_stateful_fp32": {
+            "payload_mb": 323.461,
+            "h2d_sync_ms": 27.525,
+            "d2h_sync_ms": 25.935,
+            "h2d_gb_s": 12.32,
+            "docs_per_16gib_cpu": 50
+          },
+          "lmcache_stateful_fp16": {
+            "payload_mb": 179.461,
+            "h2d_sync_ms": 15.418,
+            "d2h_sync_ms": 14.512,
+            "h2d_gb_s": 12.21,
+            "docs_per_16gib_cpu": 91
+          },
+          "cacheblend_kv_plus_href": {
+            "payload_mb": 47.812,
+            "h2d_sync_ms": 4.081,
+            "d2h_sync_ms": 3.843,
+            "h2d_gb_s": 12.28,
+            "docs_per_16gib_cpu": 342
+          },
+          "tail_replay_kv_all_prefix": {
+            "payload_mb": 31.875,
+            "h2d_sync_ms": 2.798,
+            "d2h_sync_ms": 2.629,
+            "h2d_gb_s": 11.95,
+            "docs_per_16gib_cpu": 514
+          },
+          "tail_replay_kv_plus_linear_href": {
+            "payload_mb": 47.812,
+            "h2d_sync_ms": 4.08,
+            "d2h_sync_ms": 3.847,
+            "h2d_gb_s": 12.29,
+            "docs_per_16gib_cpu": 342
+          },
+          "zerostate_v1_kv_deep_only": {
+            "payload_mb": 23.906,
+            "h2d_sync_ms": 2.115,
+            "d2h_sync_ms": 1.99,
+            "h2d_gb_s": 11.85,
+            "docs_per_16gib_cpu": 685
+          },
+          "lmcache_stateful_layerwise_stage1_lower_bound": {
+            "note": "Lower-bound exposed stall over Stage-1 layers only (excludes Stage-2 recurrent layer transfers)",
+            "layer0_fp32_blocking_h2d_ms": 0.751,
+            "layer0_fp16_blocking_h2d_ms": 0.358,
+            "concurrent_e2e_fp32_ms": 204.18,
+            "exposed_stall_fp32_ms": 0.0
+          }
+        },
+        "zerostate_async_overlap": {
+          "stage1_hot50_compute_alone_ms": 205.41,
+          "kv_deep_h2d_alone_ms": 2.08,
+          "concurrent_e2e_ms": 202.65,
+          "exposed_pcie_stall_ms": 0.0,
+          "overlap_pct": 100.0
+        }
+      },
+      {
+        "L_target": 8192,
+        "L_ctx": 8176,
+        "K_chunks": 4,
+        "connectors": {
+          "lmcache_stateful_fp32": {
+            "payload_mb": 355.461,
+            "h2d_sync_ms": 30.244,
+            "d2h_sync_ms": 28.48,
+            "h2d_gb_s": 12.32,
+            "docs_per_16gib_cpu": 46
+          },
+          "lmcache_stateful_fp16": {
+            "payload_mb": 211.461,
+            "h2d_sync_ms": 18.131,
+            "d2h_sync_ms": 17.052,
+            "h2d_gb_s": 12.23,
+            "docs_per_16gib_cpu": 77
+          },
+          "cacheblend_kv_plus_href": {
+            "payload_mb": 95.812,
+            "h2d_sync_ms": 8.358,
+            "d2h_sync_ms": 7.855,
+            "h2d_gb_s": 12.02,
+            "docs_per_16gib_cpu": 171
+          },
+          "tail_replay_kv_all_prefix": {
+            "payload_mb": 63.875,
+            "h2d_sync_ms": 5.447,
+            "d2h_sync_ms": 5.133,
+            "h2d_gb_s": 12.3,
+            "docs_per_16gib_cpu": 256
+          },
+          "tail_replay_kv_plus_linear_href": {
+            "payload_mb": 95.812,
+            "h2d_sync_ms": 8.351,
+            "d2h_sync_ms": 7.861,
+            "h2d_gb_s": 12.03,
+            "docs_per_16gib_cpu": 171
+          },
+          "zerostate_v1_kv_deep_only": {
+            "payload_mb": 47.906,
+            "h2d_sync_ms": 4.087,
+            "d2h_sync_ms": 3.849,
+            "h2d_gb_s": 12.29,
+            "docs_per_16gib_cpu": 342
+          },
+          "lmcache_stateful_layerwise_stage1_lower_bound": {
+            "note": "Lower-bound exposed stall over Stage-1 layers only (excludes Stage-2 recurrent layer transfers)",
+            "layer0_fp32_blocking_h2d_ms": 0.698,
+            "layer0_fp16_blocking_h2d_ms": 0.36,
+            "concurrent_e2e_fp32_ms": 410.88,
+            "exposed_stall_fp32_ms": 0.0
+          }
+        },
+        "zerostate_async_overlap": {
+          "stage1_hot50_compute_alone_ms": 412.36,
+          "kv_deep_h2d_alone_ms": 4.14,
+          "concurrent_e2e_ms": 408.94,
+          "exposed_pcie_stall_ms": 0.0,
+          "overlap_pct": 100.0
+        }
+      },
+      {
+        "L_target": 12288,
+        "L_ctx": 12270,
+        "K_chunks": 6,
+        "connectors": {
+          "lmcache_stateful_fp32": {
+            "payload_mb": 533.238,
+            "h2d_sync_ms": 52.335,
+            "d2h_sync_ms": 49.92,
+            "h2d_gb_s": 10.68,
+            "docs_per_16gib_cpu": 30
+          },
+          "lmcache_stateful_fp16": {
+            "payload_mb": 317.238,
+            "h2d_sync_ms": 27.015,
+            "d2h_sync_ms": 25.421,
+            "h2d_gb_s": 12.31,
+            "docs_per_16gib_cpu": 51
+          },
+          "cacheblend_kv_plus_href": {
+            "payload_mb": 143.789,
+            "h2d_sync_ms": 12.387,
+            "d2h_sync_ms": 11.645,
+            "h2d_gb_s": 12.17,
+            "docs_per_16gib_cpu": 113
+          },
+          "tail_replay_kv_all_prefix": {
+            "payload_mb": 95.859,
+            "h2d_sync_ms": 8.364,
+            "d2h_sync_ms": 7.86,
+            "h2d_gb_s": 12.02,
+            "docs_per_16gib_cpu": 170
+          },
+          "tail_replay_kv_plus_linear_href": {
+            "payload_mb": 143.789,
+            "h2d_sync_ms": 12.366,
+            "d2h_sync_ms": 11.639,
+            "h2d_gb_s": 12.19,
+            "docs_per_16gib_cpu": 113
+          },
+          "zerostate_v1_kv_deep_only": {
+            "payload_mb": 71.895,
+            "h2d_sync_ms": 6.326,
+            "d2h_sync_ms": 5.94,
+            "h2d_gb_s": 11.92,
+            "docs_per_16gib_cpu": 227
+          },
+          "lmcache_stateful_layerwise_stage1_lower_bound": {
+            "note": "Lower-bound exposed stall over Stage-1 layers only (excludes Stage-2 recurrent layer transfers)",
+            "layer0_fp32_blocking_h2d_ms": 1.065,
+            "layer0_fp16_blocking_h2d_ms": 0.535,
+            "concurrent_e2e_fp32_ms": 625.82,
+            "exposed_stall_fp32_ms": 3.32
+          }
+        },
+        "zerostate_async_overlap": {
+          "stage1_hot50_compute_alone_ms": 622.5,
+          "kv_deep_h2d_alone_ms": 6.47,
+          "concurrent_e2e_ms": 621.6,
+          "exposed_pcie_stall_ms": 0.0,
+          "overlap_pct": 100.0
+        }
+      }
+    ],
+    "sec3b_query_sweep_8k": [
+      {
+        "L_query": 32,
+        "v40_full_probe_ms": 94.17,
+        "pagedroute_probe_ms": 60.81,
+        "probe_speedup_x": 1.55,
+        "probe_pct_of_zs_e2e": 3.23,
+        "zs_v1_r15_natural_dyn_ms": 1883.33
+      },
+      {
+        "L_query": 128,
+        "v40_full_probe_ms": 128.17,
+        "pagedroute_probe_ms": 66.12,
+        "probe_speedup_x": 1.94,
+        "probe_pct_of_zs_e2e": 3.45,
+        "zs_v1_r15_natural_dyn_ms": 1918.72
+      },
+      {
+        "L_query": 512,
+        "v40_full_probe_ms": 446.63,
+        "pagedroute_probe_ms": 63.28,
+        "probe_speedup_x": 7.06,
+        "probe_pct_of_zs_e2e": 2.9,
+        "zs_v1_r15_natural_dyn_ms": 2181.59
+      }
+    ],
+    "sec3c_continuous_batching": [
+      {
+        "B": 1,
+        "distinct_query_lens": [
+          19
+        ],
+        "probe_included_in_timing": true,
+        "total_batch_toks": 1058,
+        "kl_vs_b1_seq": 0.0,
+        "max_logit_diff": 0.0,
+        "top1_match": 1.0,
+        "pass": true,
+        "full_b_ms": 727.38,
+        "zs_seq_ms": 492.87,
+        "zs_bat_ms": 501.08,
+        "zs_bat_vram_gb": 6.388,
+        "zs_throughput_tok_s": 2111.4,
+        "speedup_vs_full_b_x": 1.45,
+        "batching_gain_vs_seq_x": 0.98
+      },
+      {
+        "B": 2,
+        "distinct_query_lens": [
+          19,
+          20
+        ],
+        "probe_included_in_timing": true,
+        "total_batch_toks": 2117,
+        "kl_vs_b1_seq": 4.15e-05,
+        "max_logit_diff": 0.05469,
+        "top1_match": 1.0,
+        "pass": true,
+        "full_b_ms": 1535.59,
+        "zs_seq_ms": 981.93,
+        "zs_bat_ms": 709.0,
+        "zs_bat_vram_gb": 6.614,
+        "zs_throughput_tok_s": 2985.9,
+        "speedup_vs_full_b_x": 2.17,
+        "batching_gain_vs_seq_x": 1.38
+      },
+      {
+        "B": 4,
+        "distinct_query_lens": [
+          19,
+          20,
+          22,
+          24
+        ],
+        "probe_included_in_timing": true,
+        "total_batch_toks": 4241,
+        "kl_vs_b1_seq": 5.3e-05,
+        "max_logit_diff": 0.05469,
+        "top1_match": 1.0,
+        "pass": true,
+        "full_b_ms": 3020.0,
+        "zs_seq_ms": 1935.38,
+        "zs_bat_ms": 1182.07,
+        "zs_bat_vram_gb": 7.066,
+        "zs_throughput_tok_s": 3587.8,
+        "speedup_vs_full_b_x": 2.55,
+        "batching_gain_vs_seq_x": 1.64
+      }
+    ],
+    "elapsed_sec": 1418.4
+  },
+  "qwen35": {
+    "family": "qwen35",
+    "model_id": "Qwen/Qwen3.5-4B",
+    "device_name": "Tesla T4",
+    "model_vram_gb": 8.455,
+    "n_layers": 32,
+    "attn_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "probe_layers": [
+      11,
+      15
+    ],
+    "tile_tokens": 16,
+    "sec2_g21_hf_equiv": {
+      "seq_len": 256,
+      "kl_adapter_vs_hf": 1.11e-05,
+      "kl_paged_vs_hf": 1.11e-05,
+      "max_abs_diff_adapter_vs_hf": 0.12109,
+      "max_abs_diff_paged_vs_hf": 0.12109,
+      "max_abs_diff_paged_vs_adapter": 0.0,
+      "chunked_1536_kl": 5.4e-06,
+      "chunked_1536_max_abs_diff": 0.02173,
+      "hf_gen_len": 50,
+      "my_gen_len": 50,
+      "greedy_50tok_mismatches": 0,
+      "new_conv_zero_view_leak": true,
+      "pass": true
+    },
+    "neutral_anchor_L_A": 1,
+    "neutral_anchor_ids": [
+      198
+    ],
+    "sec3_g24_e2e_ledger": [
+      {
+        "L_target": 4096,
+        "L_actual": 4117,
+        "K_chunks": 4,
+        "L_chunk": 1019,
+        "L_query": 24,
+        "full_mode": "single_pass",
+        "full_e2e_ms": 3122.67,
+        "full_vram_gb": 9.37,
+        "copy_e2e_ms": 2565.67,
+        "copy_vram_gb": 9.367,
+        "compile_ms": 3059.8,
+        "compile_x_full": 0.98,
+        "zerostate_cache_audit": {
+          "kv_deep_bytes": 116867072,
+          "kv_deep_phys_bytes": 116867072,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 133562368,
+          "centroid_bytes": 397312,
+          "centroid_phys_bytes": 397312,
+          "centroid_pct_of_full_kv": 0.2975,
+          "centroid_pct_of_deep_kv": 0.34,
+          "rec_state_bytes": 0,
+          "rec_state_phys_bytes": 0,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 117264384,
+          "total_physical_bytes": 117264384,
+          "zero_view_leak": true
+        },
+        "pagedroute_probe_ms": 47.24,
+        "v40_fullprobe_ms": 104.93,
+        "v40_fullprobe_r15_ms": 1170.53,
+        "v40_fullprobe_r15_vram_gb": 9.155,
+        "zs_v1_r12_natural_dyn_ms": 1059.57,
+        "zs_v1_r12_natural_dyn_x_full": 2.95,
+        "zs_v1_r12_natural_dyn_vram_gb": 9.144,
+        "zs_v1_r12_natural_dyn_breakdown": {
+          "T_probe_ms": 56.91,
+          "T_stage1_ms": 399.13,
+          "T_stage2_ms": 532.17,
+          "T_query_ms": 108.81,
+          "T_sum_ms": 1097.02,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9781
+        },
+        "zs_v1_r12_cwe100_ms": 1071.65,
+        "zs_v1_r12_cwe100_x_full": 2.91,
+        "zs_v1_r12_cwe100_vram_gb": 9.145,
+        "zs_v1_r12_cwe100_breakdown": {
+          "T_probe_ms": 53.42,
+          "T_stage1_ms": 392.09,
+          "T_stage2_ms": 530.74,
+          "T_query_ms": 106.79,
+          "T_sum_ms": 1083.03,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9781
+        },
+        "zs_v1_r12_synthetic_50pct_hot_stress_ms": 957.38,
+        "zs_v1_r12_synthetic_50pct_hot_stress_x_full": 3.26,
+        "zs_v1_r12_synthetic_50pct_hot_stress_vram_gb": 9.144,
+        "zs_v1_r12_synthetic_50pct_hot_stress_breakdown": {
+          "T_probe_ms": 53.75,
+          "T_stage1_ms": 232.15,
+          "T_stage2_ms": 580.38,
+          "T_query_ms": 95.7,
+          "T_sum_ms": 961.97,
+          "hot_chunks": 2,
+          "total_chunks": 4,
+          "norm_entropy": 0.9781
+        },
+        "zs_v1_r15_natural_dyn_ms": 1124.97,
+        "zs_v1_r15_natural_dyn_x_full": 2.78,
+        "zs_v1_r15_natural_dyn_vram_gb": 9.145,
+        "zs_v1_r15_natural_dyn_breakdown": {
+          "T_probe_ms": 51.9,
+          "T_stage1_ms": 403.75,
+          "T_stage2_ms": 580.79,
+          "T_query_ms": 99.83,
+          "T_sum_ms": 1136.28,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9781
+        },
+        "zs_v1_r15_cwe100_ms": 1123.85,
+        "zs_v1_r15_cwe100_x_full": 2.78,
+        "zs_v1_r15_cwe100_vram_gb": 9.145,
+        "zs_v1_r15_cwe100_breakdown": {
+          "T_probe_ms": 52.76,
+          "T_stage1_ms": 405.94,
+          "T_stage2_ms": 593.9,
+          "T_query_ms": 102.13,
+          "T_sum_ms": 1154.72,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9781
+        },
+        "zs_v1_r15_synthetic_50pct_hot_stress_ms": 1056.73,
+        "zs_v1_r15_synthetic_50pct_hot_stress_x_full": 2.96,
+        "zs_v1_r15_synthetic_50pct_hot_stress_vram_gb": 9.144,
+        "zs_v1_r15_synthetic_50pct_hot_stress_breakdown": {
+          "T_probe_ms": 51.59,
+          "T_stage1_ms": 228.85,
+          "T_stage2_ms": 675.93,
+          "T_query_ms": 102.49,
+          "T_sum_ms": 1058.86,
+          "hot_chunks": 2,
+          "total_chunks": 4,
+          "norm_entropy": 0.9781
+        },
+        "zs_v1_r12_c0hit_natural_dyn_ms": 841.37,
+        "zs_v1_r12_c0hit_natural_dyn_x_full": 3.71,
+        "zs_v1_r12_c0hit_natural_dyn_vram_gb": 9.255,
+        "zs_v1_r15_c0hit_natural_dyn_ms": 906.98,
+        "zs_v1_r15_c0hit_natural_dyn_x_full": 3.44,
+        "zs_v1_r15_c0hit_natural_dyn_vram_gb": 9.255,
+        "cb_audit": {
+          "kv_deep_bytes": 116867072,
+          "kv_deep_phys_bytes": 116867072,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 133562368,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 0,
+          "rec_state_phys_bytes": 0,
+          "href_aux_bytes": 20869120,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 137736192,
+          "total_physical_bytes": 137736192,
+          "zero_view_leak": true
+        },
+        "vanilla_cb_r15_ms": 1059.55,
+        "vanilla_cb_r15_vram_gb": 9.132,
+        "linearkv_cb_audit": {
+          "kv_deep_bytes": 116867072,
+          "kv_deep_phys_bytes": 116867072,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 133562368,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 92209152,
+          "rec_state_phys_bytes": 92209152,
+          "href_aux_bytes": 20869120,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 229945344,
+          "total_physical_bytes": 229945344,
+          "zero_view_leak": true
+        },
+        "linearkv_cb_r15_ms": 1052.8,
+        "linearkv_cb_r15_vram_gb": 9.218,
+        "linearkv_prophet_audit": {
+          "kv_deep_bytes": 116867072,
+          "kv_deep_phys_bytes": 116867072,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 133562368,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 92209152,
+          "rec_state_phys_bytes": 92209152,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 209076224,
+          "total_physical_bytes": 209076224,
+          "zero_view_leak": true
+        },
+        "linearkv_prophet_r15_ms": 1161.95,
+        "linearkv_prophet_r15_vram_gb": 9.242,
+        "hypic_audit": {
+          "kv_deep_bytes": 116867072,
+          "kv_deep_phys_bytes": 116867072,
+          "kv_first_bytes": 16695296,
+          "kv_full_equiv_bytes": 133562368,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 206051328,
+          "rec_state_phys_bytes": 206051328,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 339613696,
+          "total_physical_bytes": 339613696,
+          "zero_view_leak": true
+        },
+        "hypic_w8_ms": 486.44,
+        "hypic_w8_vram_gb": 9.353
+      },
+      {
+        "L_target": 8192,
+        "L_actual": 8213,
+        "K_chunks": 4,
+        "L_chunk": 2043,
+        "L_query": 24,
+        "full_mode": "single_pass",
+        "full_e2e_ms": 6676.87,
+        "full_vram_gb": 10.151,
+        "copy_e2e_ms": 5369.28,
+        "copy_vram_gb": 10.052,
+        "compile_ms": 6006.77,
+        "compile_x_full": 0.9,
+        "zerostate_cache_audit": {
+          "kv_deep_bytes": 234307584,
+          "kv_deep_phys_bytes": 234307584,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 267780096,
+          "centroid_bytes": 794624,
+          "centroid_phys_bytes": 794624,
+          "centroid_pct_of_full_kv": 0.2967,
+          "centroid_pct_of_deep_kv": 0.3391,
+          "rec_state_bytes": 0,
+          "rec_state_phys_bytes": 0,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 235102208,
+          "total_physical_bytes": 235102208,
+          "zero_view_leak": true
+        },
+        "pagedroute_probe_ms": 45.9,
+        "v40_fullprobe_ms": 110.74,
+        "v40_fullprobe_r15_ms": 2161.58,
+        "v40_fullprobe_r15_vram_gb": 9.698,
+        "zs_v1_r12_natural_dyn_ms": 1886.25,
+        "zs_v1_r12_natural_dyn_x_full": 3.54,
+        "zs_v1_r12_natural_dyn_vram_gb": 9.581,
+        "zs_v1_r12_natural_dyn_breakdown": {
+          "T_probe_ms": 47.84,
+          "T_stage1_ms": 815.63,
+          "T_stage2_ms": 918.5,
+          "T_query_ms": 97.07,
+          "T_sum_ms": 1879.04,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9795
+        },
+        "zs_v1_r12_cwe100_ms": 1886.78,
+        "zs_v1_r12_cwe100_x_full": 3.54,
+        "zs_v1_r12_cwe100_vram_gb": 9.582,
+        "zs_v1_r12_cwe100_breakdown": {
+          "T_probe_ms": 47.58,
+          "T_stage1_ms": 817.53,
+          "T_stage2_ms": 918.74,
+          "T_query_ms": 98.48,
+          "T_sum_ms": 1882.34,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9795
+        },
+        "zs_v1_r12_synthetic_50pct_hot_stress_ms": 1577.24,
+        "zs_v1_r12_synthetic_50pct_hot_stress_x_full": 4.23,
+        "zs_v1_r12_synthetic_50pct_hot_stress_vram_gb": 9.581,
+        "zs_v1_r12_synthetic_50pct_hot_stress_breakdown": {
+          "T_probe_ms": 52.53,
+          "T_stage1_ms": 458.24,
+          "T_stage2_ms": 995.53,
+          "T_query_ms": 97.09,
+          "T_sum_ms": 1603.38,
+          "hot_chunks": 2,
+          "total_chunks": 4,
+          "norm_entropy": 0.9795
+        },
+        "zs_v1_r15_natural_dyn_ms": 2067.62,
+        "zs_v1_r15_natural_dyn_x_full": 3.23,
+        "zs_v1_r15_natural_dyn_vram_gb": 9.583,
+        "zs_v1_r15_natural_dyn_breakdown": {
+          "T_probe_ms": 47.1,
+          "T_stage1_ms": 817.26,
+          "T_stage2_ms": 1111.28,
+          "T_query_ms": 96.05,
+          "T_sum_ms": 2071.69,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9795
+        },
+        "zs_v1_r15_cwe100_ms": 2063.43,
+        "zs_v1_r15_cwe100_x_full": 3.24,
+        "zs_v1_r15_cwe100_vram_gb": 9.583,
+        "zs_v1_r15_cwe100_breakdown": {
+          "T_probe_ms": 47.08,
+          "T_stage1_ms": 822.8,
+          "T_stage2_ms": 1106.38,
+          "T_query_ms": 96.88,
+          "T_sum_ms": 2073.15,
+          "hot_chunks": 4,
+          "total_chunks": 4,
+          "norm_entropy": 0.9795
+        },
+        "zs_v1_r15_synthetic_50pct_hot_stress_ms": 1786.08,
+        "zs_v1_r15_synthetic_50pct_hot_stress_x_full": 3.74,
+        "zs_v1_r15_synthetic_50pct_hot_stress_vram_gb": 9.582,
+        "zs_v1_r15_synthetic_50pct_hot_stress_breakdown": {
+          "T_probe_ms": 49.0,
+          "T_stage1_ms": 451.88,
+          "T_stage2_ms": 1194.42,
+          "T_query_ms": 103.27,
+          "T_sum_ms": 1798.56,
+          "hot_chunks": 2,
+          "total_chunks": 4,
+          "norm_entropy": 0.9795
+        },
+        "zs_v1_r12_c0hit_natural_dyn_ms": 1512.58,
+        "zs_v1_r12_c0hit_natural_dyn_x_full": 4.41,
+        "zs_v1_r12_c0hit_natural_dyn_vram_gb": 9.754,
+        "zs_v1_r15_c0hit_natural_dyn_ms": 1659.25,
+        "zs_v1_r15_c0hit_natural_dyn_x_full": 4.02,
+        "zs_v1_r15_c0hit_natural_dyn_vram_gb": 9.754,
+        "cb_audit": {
+          "kv_deep_bytes": 234307584,
+          "kv_deep_phys_bytes": 234307584,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 267780096,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 0,
+          "rec_state_phys_bytes": 0,
+          "href_aux_bytes": 41840640,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 276148224,
+          "total_physical_bytes": 276148224,
+          "zero_view_leak": true
+        },
+        "vanilla_cb_r15_ms": 2008.08,
+        "vanilla_cb_r15_vram_gb": 9.65,
+        "linearkv_cb_audit": {
+          "kv_deep_bytes": 234307584,
+          "kv_deep_phys_bytes": 234307584,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 267780096,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 92209152,
+          "rec_state_phys_bytes": 92209152,
+          "href_aux_bytes": 41840640,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 368357376,
+          "total_physical_bytes": 368357376,
+          "zero_view_leak": true
+        },
+        "linearkv_cb_r15_ms": 2007.73,
+        "linearkv_cb_r15_vram_gb": 9.736,
+        "linearkv_prophet_audit": {
+          "kv_deep_bytes": 234307584,
+          "kv_deep_phys_bytes": 234307584,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 267780096,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 92209152,
+          "rec_state_phys_bytes": 92209152,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 326516736,
+          "total_physical_bytes": 326516736,
+          "zero_view_leak": true
+        },
+        "linearkv_prophet_r15_ms": 2157.34,
+        "linearkv_prophet_r15_vram_gb": 9.735,
+        "hypic_audit": {
+          "kv_deep_bytes": 234307584,
+          "kv_deep_phys_bytes": 234307584,
+          "kv_first_bytes": 33472512,
+          "kv_full_equiv_bytes": 267780096,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 206051328,
+          "rec_state_phys_bytes": 206051328,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 473831424,
+          "total_physical_bytes": 473831424,
+          "zero_view_leak": true
+        },
+        "hypic_w8_ms": 491.66,
+        "hypic_w8_vram_gb": 9.831
+      },
+      {
+        "L_target": 12288,
+        "L_actual": 12311,
+        "K_chunks": 6,
+        "L_chunk": 2045,
+        "L_query": 24,
+        "full_mode": "chunked_1024_exact_t4_15gb",
+        "full_e2e_ms": 10107.25,
+        "full_vram_gb": 9.363,
+        "copy_e2e_ms": 8595.79,
+        "copy_vram_gb": 9.475,
+        "compile_ms": 8866.83,
+        "compile_x_full": 0.877,
+        "zerostate_cache_audit": {
+          "kv_deep_bytes": 351805440,
+          "kv_deep_phys_bytes": 351805440,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 402063360,
+          "centroid_bytes": 1191936,
+          "centroid_phys_bytes": 1191936,
+          "centroid_pct_of_full_kv": 0.2965,
+          "centroid_pct_of_deep_kv": 0.3388,
+          "rec_state_bytes": 0,
+          "rec_state_phys_bytes": 0,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 352997376,
+          "total_physical_bytes": 352997376,
+          "zero_view_leak": true
+        },
+        "pagedroute_probe_ms": 44.2,
+        "v40_fullprobe_ms": 135.26,
+        "v40_fullprobe_r15_ms": 3348.82,
+        "v40_fullprobe_r15_vram_gb": 10.217,
+        "zs_v1_r12_natural_dyn_ms": 2896.29,
+        "zs_v1_r12_natural_dyn_x_full": 3.49,
+        "zs_v1_r12_natural_dyn_vram_gb": 9.885,
+        "zs_v1_r12_natural_dyn_breakdown": {
+          "T_probe_ms": 53.59,
+          "T_stage1_ms": 1288.06,
+          "T_stage2_ms": 1469.05,
+          "T_query_ms": 107.88,
+          "T_sum_ms": 2918.57,
+          "hot_chunks": 6,
+          "total_chunks": 6,
+          "norm_entropy": 0.9807
+        },
+        "zs_v1_r12_cwe100_ms": 2905.7,
+        "zs_v1_r12_cwe100_x_full": 3.48,
+        "zs_v1_r12_cwe100_vram_gb": 9.886,
+        "zs_v1_r12_cwe100_breakdown": {
+          "T_probe_ms": 49.74,
+          "T_stage1_ms": 1286.43,
+          "T_stage2_ms": 1467.12,
+          "T_query_ms": 108.8,
+          "T_sum_ms": 2912.1,
+          "hot_chunks": 6,
+          "total_chunks": 6,
+          "norm_entropy": 0.9807
+        },
+        "zs_v1_r12_synthetic_50pct_hot_stress_ms": 2374.43,
+        "zs_v1_r12_synthetic_50pct_hot_stress_x_full": 4.26,
+        "zs_v1_r12_synthetic_50pct_hot_stress_vram_gb": 9.846,
+        "zs_v1_r12_synthetic_50pct_hot_stress_breakdown": {
+          "T_probe_ms": 54.06,
+          "T_stage1_ms": 710.15,
+          "T_stage2_ms": 1523.01,
+          "T_query_ms": 107.41,
+          "T_sum_ms": 2394.62,
+          "hot_chunks": 3,
+          "total_chunks": 6,
+          "norm_entropy": 0.9807
+        },
+        "zs_v1_r15_natural_dyn_ms": 3200.17,
+        "zs_v1_r15_natural_dyn_x_full": 3.16,
+        "zs_v1_r15_natural_dyn_vram_gb": 9.888,
+        "zs_v1_r15_natural_dyn_breakdown": {
+          "T_probe_ms": 65.2,
+          "T_stage1_ms": 1295.59,
+          "T_stage2_ms": 1762.01,
+          "T_query_ms": 108.18,
+          "T_sum_ms": 3230.98,
+          "hot_chunks": 6,
+          "total_chunks": 6,
+          "norm_entropy": 0.9807
+        },
+        "zs_v1_r15_cwe100_ms": 3179.69,
+        "zs_v1_r15_cwe100_x_full": 3.18,
+        "zs_v1_r15_cwe100_vram_gb": 9.888,
+        "zs_v1_r15_cwe100_breakdown": {
+          "T_probe_ms": 49.08,
+          "T_stage1_ms": 1276.68,
+          "T_stage2_ms": 1744.24,
+          "T_query_ms": 108.0,
+          "T_sum_ms": 3178.0,
+          "hot_chunks": 6,
+          "total_chunks": 6,
+          "norm_entropy": 0.9807
+        },
+        "zs_v1_r15_synthetic_50pct_hot_stress_ms": 2644.08,
+        "zs_v1_r15_synthetic_50pct_hot_stress_x_full": 3.82,
+        "zs_v1_r15_synthetic_50pct_hot_stress_vram_gb": 9.847,
+        "zs_v1_r15_synthetic_50pct_hot_stress_breakdown": {
+          "T_probe_ms": 54.73,
+          "T_stage1_ms": 708.65,
+          "T_stage2_ms": 1853.96,
+          "T_query_ms": 115.04,
+          "T_sum_ms": 2732.37,
+          "hot_chunks": 3,
+          "total_chunks": 6,
+          "norm_entropy": 0.9807
+        },
+        "zs_v1_r12_c0hit_natural_dyn_ms": 2498.11,
+        "zs_v1_r12_c0hit_natural_dyn_x_full": 4.05,
+        "zs_v1_r12_c0hit_natural_dyn_vram_gb": 10.058,
+        "zs_v1_r15_c0hit_natural_dyn_ms": 2737.61,
+        "zs_v1_r15_c0hit_natural_dyn_x_full": 3.69,
+        "zs_v1_r15_c0hit_natural_dyn_vram_gb": 10.059,
+        "cb_audit": {
+          "kv_deep_bytes": 351805440,
+          "kv_deep_phys_bytes": 351805440,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 402063360,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 0,
+          "rec_state_phys_bytes": 0,
+          "href_aux_bytes": 62822400,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 414627840,
+          "total_physical_bytes": 414627840,
+          "zero_view_leak": true
+        },
+        "vanilla_cb_r15_ms": 3146.71,
+        "vanilla_cb_r15_vram_gb": 10.135,
+        "linearkv_cb_audit": {
+          "kv_deep_bytes": 351805440,
+          "kv_deep_phys_bytes": 351805440,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 402063360,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 138313728,
+          "rec_state_phys_bytes": 138313728,
+          "href_aux_bytes": 62822400,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 552941568,
+          "total_physical_bytes": 552941568,
+          "zero_view_leak": true
+        },
+        "linearkv_cb_r15_ms": 3125.93,
+        "linearkv_cb_r15_vram_gb": 10.264,
+        "linearkv_prophet_audit": {
+          "kv_deep_bytes": 351805440,
+          "kv_deep_phys_bytes": 351805440,
+          "kv_first_bytes": 0,
+          "kv_full_equiv_bytes": 402063360,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 138313728,
+          "rec_state_phys_bytes": 138313728,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 490119168,
+          "total_physical_bytes": 490119168,
+          "zero_view_leak": true
+        },
+        "linearkv_prophet_r15_ms": 3354.26,
+        "linearkv_prophet_r15_vram_gb": 10.27,
+        "hypic_audit": {
+          "kv_deep_bytes": 351805440,
+          "kv_deep_phys_bytes": 351805440,
+          "kv_first_bytes": 50257920,
+          "kv_full_equiv_bytes": 402063360,
+          "centroid_bytes": 0,
+          "centroid_phys_bytes": 0,
+          "centroid_pct_of_full_kv": 0.0,
+          "centroid_pct_of_deep_kv": 0.0,
+          "rec_state_bytes": 309076992,
+          "rec_state_phys_bytes": 309076992,
+          "href_aux_bytes": 0,
+          "unknown_bytes": 0,
+          "total_logical_bytes": 711140352,
+          "total_physical_bytes": 711140352,
+          "zero_view_leak": true
+        },
+        "hypic_w8_ms": 681.64,
+        "hypic_w8_vram_gb": 10.38
+      }
+    ],
+    "sec4_pcie_offload": [
+      {
+        "L_target": 4096,
+        "L_ctx": 4076,
+        "K_chunks": 4,
+        "connectors": {
+          "lmcache_stateful_fp32": {
+            "payload_mb": 323.875,
+            "h2d_sync_ms": 28.526,
+            "d2h_sync_ms": 26.718,
+            "h2d_gb_s": 11.91,
+            "docs_per_16gib_cpu": 50
+          },
+          "lmcache_stateful_fp16": {
+            "payload_mb": 227.875,
+            "h2d_sync_ms": 19.96,
+            "d2h_sync_ms": 18.614,
+            "h2d_gb_s": 11.97,
+            "docs_per_16gib_cpu": 71
+          },
+          "cacheblend_kv_plus_href": {
+            "payload_mb": 147.277,
+            "h2d_sync_ms": 12.724,
+            "d2h_sync_ms": 11.907,
+            "h2d_gb_s": 12.14,
+            "docs_per_16gib_cpu": 111
+          },
+          "tail_replay_kv_all_prefix": {
+            "payload_mb": 127.375,
+            "h2d_sync_ms": 11.164,
+            "d2h_sync_ms": 10.396,
+            "h2d_gb_s": 11.96,
+            "docs_per_16gib_cpu": 128
+          },
+          "tail_replay_kv_plus_linear_href": {
+            "payload_mb": 147.277,
+            "h2d_sync_ms": 12.733,
+            "d2h_sync_ms": 11.913,
+            "h2d_gb_s": 12.13,
+            "docs_per_16gib_cpu": 111
+          },
+          "zerostate_v1_kv_deep_only": {
+            "payload_mb": 111.453,
+            "h2d_sync_ms": 9.74,
+            "d2h_sync_ms": 9.084,
+            "h2d_gb_s": 12.0,
+            "docs_per_16gib_cpu": 147
+          },
+          "lmcache_stateful_layerwise_stage1_lower_bound": {
+            "note": "Lower-bound exposed stall over Stage-1 layers only (excludes Stage-2 recurrent layer transfers)",
+            "layer0_fp32_blocking_h2d_ms": 0.726,
+            "layer0_fp16_blocking_h2d_ms": 0.373,
+            "concurrent_e2e_fp32_ms": 186.71,
+            "exposed_stall_fp32_ms": 0.83
+          }
+        },
+        "zerostate_async_overlap": {
+          "stage1_hot50_compute_alone_ms": 185.88,
+          "kv_deep_h2d_alone_ms": 9.88,
+          "concurrent_e2e_ms": 185.95,
+          "exposed_pcie_stall_ms": 0.06,
+          "overlap_pct": 99.34
+        }
+      },
+      {
+        "L_target": 8192,
+        "L_ctx": 8172,
+        "K_chunks": 4,
+        "connectors": {
+          "lmcache_stateful_fp32": {
+            "payload_mb": 451.875,
+            "h2d_sync_ms": 40.174,
+            "d2h_sync_ms": 37.503,
+            "h2d_gb_s": 11.79,
+            "docs_per_16gib_cpu": 36
+          },
+          "lmcache_stateful_fp16": {
+            "payload_mb": 355.875,
+            "h2d_sync_ms": 31.468,
+            "d2h_sync_ms": 29.414,
+            "h2d_gb_s": 11.86,
+            "docs_per_16gib_cpu": 46
+          },
+          "cacheblend_kv_plus_href": {
+            "payload_mb": 295.277,
+            "h2d_sync_ms": 25.925,
+            "d2h_sync_ms": 24.297,
+            "h2d_gb_s": 11.94,
+            "docs_per_16gib_cpu": 55
+          },
+          "tail_replay_kv_all_prefix": {
+            "payload_mb": 255.375,
+            "h2d_sync_ms": 22.301,
+            "d2h_sync_ms": 20.824,
+            "h2d_gb_s": 12.01,
+            "docs_per_16gib_cpu": 64
+          },
+          "tail_replay_kv_plus_linear_href": {
+            "payload_mb": 295.277,
+            "h2d_sync_ms": 25.917,
+            "d2h_sync_ms": 24.294,
+            "h2d_gb_s": 11.95,
+            "docs_per_16gib_cpu": 55
+          },
+          "zerostate_v1_kv_deep_only": {
+            "payload_mb": 223.453,
+            "h2d_sync_ms": 19.576,
+            "d2h_sync_ms": 18.26,
+            "h2d_gb_s": 11.97,
+            "docs_per_16gib_cpu": 73
+          },
+          "lmcache_stateful_layerwise_stage1_lower_bound": {
+            "note": "Lower-bound exposed stall over Stage-1 layers only (excludes Stage-2 recurrent layer transfers)",
+            "layer0_fp32_blocking_h2d_ms": 0.705,
+            "layer0_fp16_blocking_h2d_ms": 0.37,
+            "concurrent_e2e_fp32_ms": 383.94,
+            "exposed_stall_fp32_ms": 1.88
+          }
+        },
+        "zerostate_async_overlap": {
+          "stage1_hot50_compute_alone_ms": 382.06,
+          "kv_deep_h2d_alone_ms": 19.11,
+          "concurrent_e2e_ms": 373.21,
+          "exposed_pcie_stall_ms": 0.0,
+          "overlap_pct": 100.0
+        }
+      },
+      {
+        "L_target": 12288,
+        "L_ctx": 12270,
+        "K_chunks": 6,
+        "connectors": {
+          "lmcache_stateful_fp32": {
+            "payload_mb": 678.188,
+            "h2d_sync_ms": 57.687,
+            "d2h_sync_ms": 54.238,
+            "h2d_gb_s": 12.33,
+            "docs_per_16gib_cpu": 24
+          },
+          "lmcache_stateful_fp16": {
+            "payload_mb": 534.188,
+            "h2d_sync_ms": 45.46,
+            "d2h_sync_ms": 42.802,
+            "h2d_gb_s": 12.32,
+            "docs_per_16gib_cpu": 30
+          },
+          "cacheblend_kv_plus_href": {
+            "payload_mb": 443.35,
+            "h2d_sync_ms": 39.464,
+            "d2h_sync_ms": 36.827,
+            "h2d_gb_s": 11.78,
+            "docs_per_16gib_cpu": 36
+          },
+          "tail_replay_kv_all_prefix": {
+            "payload_mb": 383.438,
+            "h2d_sync_ms": 33.844,
+            "d2h_sync_ms": 31.639,
+            "h2d_gb_s": 11.88,
+            "docs_per_16gib_cpu": 42
+          },
+          "tail_replay_kv_plus_linear_href": {
+            "payload_mb": 443.35,
+            "h2d_sync_ms": 39.406,
+            "d2h_sync_ms": 36.827,
+            "h2d_gb_s": 11.8,
+            "docs_per_16gib_cpu": 36
+          },
+          "zerostate_v1_kv_deep_only": {
+            "payload_mb": 335.508,
+            "h2d_sync_ms": 29.66,
+            "d2h_sync_ms": 27.747,
+            "h2d_gb_s": 11.86,
+            "docs_per_16gib_cpu": 48
+          },
+          "lmcache_stateful_layerwise_stage1_lower_bound": {
+            "note": "Lower-bound exposed stall over Stage-1 layers only (excludes Stage-2 recurrent layer transfers)",
+            "layer0_fp32_blocking_h2d_ms": 1.117,
+            "layer0_fp16_blocking_h2d_ms": 0.548,
+            "concurrent_e2e_fp32_ms": 580.94,
+            "exposed_stall_fp32_ms": 2.5
+          }
+        },
+        "zerostate_async_overlap": {
+          "stage1_hot50_compute_alone_ms": 578.43,
+          "kv_deep_h2d_alone_ms": 29.25,
+          "concurrent_e2e_ms": 572.06,
+          "exposed_pcie_stall_ms": 0.0,
+          "overlap_pct": 100.0
+        }
+      }
+    ],
+    "sec3b_query_sweep_8k": [
+      {
+        "L_query": 32,
+        "v40_full_probe_ms": 112.47,
+        "pagedroute_probe_ms": 43.94,
+        "probe_speedup_x": 2.56,
+        "probe_pct_of_zs_e2e": 2.14,
+        "zs_v1_r15_natural_dyn_ms": 2050.16
+      },
+      {
+        "L_query": 128,
+        "v40_full_probe_ms": 178.88,
+        "pagedroute_probe_ms": 43.95,
+        "probe_speedup_x": 4.07,
+        "probe_pct_of_zs_e2e": 2.11,
+        "zs_v1_r15_natural_dyn_ms": 2087.75
+      },
+      {
+        "L_query": 512,
+        "v40_full_probe_ms": 547.64,
+        "pagedroute_probe_ms": 47.54,
+        "probe_speedup_x": 11.52,
+        "probe_pct_of_zs_e2e": 1.95,
+        "zs_v1_r15_natural_dyn_ms": 2435.49
+      }
+    ],
+    "sec3c_continuous_batching": [
+      {
+        "B": 1,
+        "distinct_query_lens": [
+          20
+        ],
+        "probe_included_in_timing": true,
+        "total_batch_toks": 1061,
+        "kl_vs_b1_seq": 0.0,
+        "max_logit_diff": 0.0,
+        "top1_match": 1.0,
+        "pass": true,
+        "full_b_ms": 828.84,
+        "zs_seq_ms": 439.07,
+        "zs_bat_ms": 436.64,
+        "zs_bat_vram_gb": 8.969,
+        "zs_throughput_tok_s": 2429.9,
+        "speedup_vs_full_b_x": 1.9,
+        "batching_gain_vs_seq_x": 1.01
+      },
+      {
+        "B": 2,
+        "distinct_query_lens": [
+          20,
+          21
+        ],
+        "probe_included_in_timing": true,
+        "total_batch_toks": 2123,
+        "kl_vs_b1_seq": 6.4e-06,
+        "max_logit_diff": 0.01953,
+        "top1_match": 1.0,
+        "pass": true,
+        "full_b_ms": 1608.57,
+        "zs_seq_ms": 853.82,
+        "zs_bat_ms": 671.52,
+        "zs_bat_vram_gb": 9.193,
+        "zs_throughput_tok_s": 3161.5,
+        "speedup_vs_full_b_x": 2.4,
+        "batching_gain_vs_seq_x": 1.27
+      },
+      {
+        "B": 4,
+        "distinct_query_lens": [
+          20,
+          21,
+          23,
+          25
+        ],
+        "probe_included_in_timing": true,
+        "total_batch_toks": 4253,
+        "kl_vs_b1_seq": 1.74e-05,
+        "max_logit_diff": 0.01758,
+        "top1_match": 1.0,
+        "pass": true,
+        "full_b_ms": 3282.6,
+        "zs_seq_ms": 1726.19,
+        "zs_bat_ms": 1195.85,
+        "zs_bat_vram_gb": 9.639,
+        "zs_throughput_tok_s": 3556.5,
+        "speedup_vs_full_b_x": 2.74,
+        "batching_gain_vs_seq_x": 1.44
+      }
+    ],
+    "elapsed_sec": 1246.4
+  }
+}

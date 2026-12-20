@@ -1,0 +1,112 @@
+[{"stream_name":"stderr","time":7.013830422,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.013878608,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.013885226,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.013889667,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.6435613369999995,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.643604416,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.643608474,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.643611256,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.959052167,"data":"============================================================================================\n"}
+,{"stream_name":"stdout","time":13.9590892,"data":"RADIXDELTA GATE-1 REAL-WEIGHT VERIFICATION | PyTorch=2.11.0+cu130 | CUDA=True | GPUs=2\n"}
+,{"stream_name":"stdout","time":13.959094346,"data":"  GPU0: Tesla T4 (14.56 GB, SM75)\n"}
+,{"stream_name":"stdout","time":13.959098315,"data":"  GPU1: Tesla T4 (14.56 GB, SM75)\n"}
+,{"stream_name":"stdout","time":13.959102185,"data":"============================================================================================\n"}
+,{"stream_name":"stdout","time":15.161468781,"data":"[GPU Self-Check PASSED] RootA=2.07e-07 | RootB=2.07e-07 | 8-Branch Cascade=2.59e-07 | BF16-T_b=9.44x vs FP32-T_b=0.0272\n"}
+,{"stream_name":"stdout","time":37.757668942,"data":"[Exp4 RadixPromote-Tree (Qwen3.5 48MiB/state)] Coalition GiB: Eager=385.5 | 1-Node=276.068 | RadixPromote=179.022 (LB=176.162) | Beam W=16 GiB: Eager=384.0 -\u003e RadixPromote=88.591 (4.33x HBM saved!)\n"}
+,{"stream_name":"stdout","time":37.759931874,"data":"\n"}
+,{"stream_name":"stdout","time":37.75995011,"data":"============================================================================================\n"}
+,{"stream_name":"stdout","time":37.759955165,"data":"LOADING REAL PRETRAINED HYBRID MODEL: Qwen/Qwen3.5-4B\n"}
+,{"stream_name":"stdout","time":37.759959529,"data":"============================================================================================\n"}
+,{"stream_name":"stderr","time":38.035522238,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":38.03554986,"data":"\n"}
+,{"stream_name":"stderr","time":38.035555444,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":94.685873535,"data":"[VRAM | Loaded Qwen/Qwen3.5-4B] GPU0: 5.35GB/5.36GB | GPU1: 3.11GB/3.13GB\n"}
+,{"stream_name":"stderr","time":97.441023911,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":97.441057078,"data":"\n"}
+,{"stream_name":"stderr","time":97.441062025,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":97.442296544,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":97.442318553,"data":"\n"}
+,{"stream_name":"stderr","time":97.442323321,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":99.772887824,"data":"/tmp/ipykernel_23/3203895329.py:37: UserWarning: torch.searchsorted(): input value tensor is non-contiguous, this will lower the performance due to extra data copy when converting non-contiguous tensor to contiguous, please use contiguous input value tensor if possible. This message will only appear once per program. (Triggered internally at /pytorch/aten/src/ATen/native/BucketizationUtils.h:32.)\n"}
+,{"stream_name":"stderr","time":99.772952888,"data":"  idx_hi = torch.searchsorted(grid, scaled).clamp(0, 126)\n"}
+,{"stream_name":"stderr","time":99.772957754,"data":"\n"}
+,{"stream_name":"stderr","time":99.772961794,"data":"/tmp/ipykernel_23/3203895329.py:37: UserWarning: torch.searchsorted(): input value tensor is non-contiguous, this will lower the performance due to extra data copy when converting non-contiguous tensor to contiguous, please use contiguous input value tensor if possible. This message will only appear once per program. (Triggered internally at /pytorch/aten/src/ATen/native/BucketizationUtils.h:32.)\n"}
+,{"stream_name":"stderr","time":99.772968043,"data":"  idx_hi = torch.searchsorted(grid, scaled).clamp(0, 126)\n"}
+,{"stream_name":"stdout","time":99.812877504,"data":"[Qwen/Qwen3.5-4B | Exp1 Telemetry] 768 V-heads: median_horizon=234.7 toks | slow(\u003e256)=377/768 | native_state_err(FP16=0.00013, FP8=0.0177) | RealSink(beta=1.99): BF16-T_b=0.45x vs FP32-T_b=0.1046!\n"}
+,{"stream_name":"stderr","time":100.009088281,"data":"/usr/local/lib/python3.13/dist-packages/numpy/lib/_function_base_impl.py:107: RuntimeWarning: overflow encountered in cast\n"}
+,{"stream_name":"stderr","time":100.009121159,"data":"  get_virtual_index=lambda n, quantiles: (n - 1) * quantiles,\n"}
+,{"stream_name":"stderr","time":100.009126285,"data":"/usr/local/lib/python3.13/dist-packages/numpy/lib/_function_base_impl.py:4717: RuntimeWarning: overflow encountered in cast\n"}
+,{"stream_name":"stderr","time":100.009130372,"data":"  indexes_above_bounds = virtual_indexes \u003e= valid_values_count - 1\n"}
+,{"stream_name":"stderr","time":100.009134474,"data":"/usr/local/lib/python3.13/dist-packages/numpy/lib/_function_base_impl.py:4622: RuntimeWarning: invalid value encountered in multiply\n"}
+,{"stream_name":"stderr","time":100.009138382,"data":"  lerp_interpolation = asanyarray(add(a, diff_b_a * t, out=out))\n"}
+,{"stream_name":"stderr","time":100.009142081,"data":"/usr/local/lib/python3.13/dist-packages/numpy/lib/_function_base_impl.py:4623: RuntimeWarning: invalid value encountered in scalar multiply\n"}
+,{"stream_name":"stderr","time":100.009146114,"data":"  subtract(b, diff_b_a * (1 - t), out=lerp_interpolation, where=t \u003e= 0.5,\n"}
+,{"stream_name":"stderr","time":100.009149984,"data":"\n"}
+,{"stream_name":"stderr","time":100.009153344,"data":"/usr/local/lib/python3.13/dist-packages/numpy/lib/_function_base_impl.py:107: RuntimeWarning: overflow encountered in cast\n"}
+,{"stream_name":"stderr","time":100.009157006,"data":"  get_virtual_index=lambda n, quantiles: (n - 1) * quantiles,\n"}
+,{"stream_name":"stderr","time":100.00916054,"data":"/usr/local/lib/python3.13/dist-packages/numpy/lib/_function_base_impl.py:4717: RuntimeWarning: overflow encountered in cast\n"}
+,{"stream_name":"stderr","time":100.009177609,"data":"  indexes_above_bounds = virtual_indexes \u003e= valid_values_count - 1\n"}
+,{"stream_name":"stderr","time":100.009181494,"data":"/usr/local/lib/python3.13/dist-packages/numpy/lib/_function_base_impl.py:4622: RuntimeWarning: invalid value encountered in multiply\n"}
+,{"stream_name":"stderr","time":100.009184803,"data":"  lerp_interpolation = asanyarray(add(a, diff_b_a * t, out=out))\n"}
+,{"stream_name":"stderr","time":100.009188038,"data":"/usr/local/lib/python3.13/dist-packages/numpy/lib/_function_base_impl.py:4623: RuntimeWarning: invalid value encountered in scalar multiply\n"}
+,{"stream_name":"stderr","time":100.009191414,"data":"  subtract(b, diff_b_a * (1 - t), out=lerp_interpolation, where=t \u003e= 0.5,\n"}
+,{"stream_name":"stderr","time":102.158962692,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":102.15899889,"data":"\n"}
+,{"stream_name":"stderr","time":102.159002322,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":102.165252289,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":102.165273848,"data":"\n"}
+,{"stream_name":"stderr","time":102.165278183,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":1281.73209637,"data":"[Qwen/Qwen3.5-4B | Exp2 Fidelity] Tree Top-1: AdjFP16=100.0% (KL=2.44e-05, 2.14x smaller) | AdjFP8=100.0% (3.83x smaller) | GSM8K Acc: Eager=0.0% vs AdjFP8=0.0% vs SufW32=4.17%\n"}
+,{"stream_name":"stderr","time":1289.842874981,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1289.843495712,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1289.843515213,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":1289.843522767,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1289.843527496,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":1289.843532021,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":1289.843536261,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1289.843540604,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":1289.843545546,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":1289.843549636,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":1289.843565295,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":1289.843568967,"data":"Exception encountered at \"In [5]\":\n"}
+,{"stream_name":"stderr","time":1289.843572401,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":1289.843575503,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":1289.843578934,"data":"/tmp/ipykernel_23/1648950352.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":1289.84358225,"data":"     78 \n"}
+,{"stream_name":"stderr","time":1289.843585537,"data":"     79     # Exp 3: End-to-End CacheBlend Multi-Document Permuted RAG\n"}
+,{"stream_name":"stderr","time":1289.843589124,"data":"---\u003e 80     m_entry[\"exp3_cacheblend_rag\"] = run_exp3_cacheblend_permuted_rag(\n"}
+,{"stream_name":"stderr","time":1289.843592583,"data":"     81         mdl, proc, probe, mid, n_queries=spec[\"n_rag\"]\n"}
+,{"stream_name":"stderr","time":1289.843596189,"data":"     82     )\n"}
+,{"stream_name":"stderr","time":1289.843599847,"data":"\n"}
+,{"stream_name":"stderr","time":1289.843602951,"data":"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py in decorate_context(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1289.843607019,"data":"    122         # pyrefly: ignore [bad-context-manager]\n"}
+,{"stream_name":"stderr","time":1289.843610101,"data":"    123         with ctx_factory():\n"}
+,{"stream_name":"stderr","time":1289.843613418,"data":"--\u003e 124             return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1289.843616776,"data":"    125 \n"}
+,{"stream_name":"stderr","time":1289.843619973,"data":"    126     return decorate_context\n"}
+,{"stream_name":"stderr","time":1289.843623486,"data":"\n"}
+,{"stream_name":"stderr","time":1289.843626434,"data":"/tmp/ipykernel_23/2597613906.py in run_exp3_cacheblend_permuted_rag(model, processor, probe, tag, n_queries)\n"}
+,{"stream_name":"stderr","time":1289.843630353,"data":"    662                     c_adj0.layers[li].conv_states[0] = pc[\"standalone_cache\"].layers[li].conv_states[0].clone()\n"}
+,{"stream_name":"stderr","time":1289.843634329,"data":"    663                 for li in probe.full_layers:\n"}
+,{"stream_name":"stderr","time":1289.843638501,"data":"--\u003e 664                     ks = shift_full_attn_keys_rope(model, pc[\"standalone_cache\"].layers[li].keys, cur_pos)\n"}
+,{"stream_name":"stderr","time":1289.843642388,"data":"    665                     vs = pc[\"standalone_cache\"].layers[li].values.clone()\n"}
+,{"stream_name":"stderr","time":1289.843645921,"data":"    666                     c_adj0.update(ks, vs, li)\n"}
+,{"stream_name":"stderr","time":1289.843649307,"data":"\n"}
+,{"stream_name":"stderr","time":1289.843652482,"data":"/tmp/ipykernel_23/1869456970.py in shift_full_attn_keys_rope(model, keys, pos_offset)\n"}
+,{"stream_name":"stderr","time":1289.843656146,"data":"     81     rdim = cos_d.shape[-1]\n"}
+,{"stream_name":"stderr","time":1289.843659525,"data":"     82     k_rot, k_pass = keys[..., :rdim], keys[..., rdim:]\n"}
+,{"stream_name":"stderr","time":1289.843663451,"data":"---\u003e 83     k_shifted = (k_rot * cos_d) + (rotate_half_tensor(k_rot) * sin_d)\n"}
+,{"stream_name":"stderr","time":1289.843667067,"data":"     84     return torch.cat([k_shifted, k_pass], dim=-1)\n"}
+,{"stream_name":"stderr","time":1289.843670553,"data":"     85 \n"}
+,{"stream_name":"stderr","time":1289.843673595,"data":"\n"}
+,{"stream_name":"stderr","time":1289.843676952,"data":"RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cuda:1!\n"}
+,{"stream_name":"stderr","time":1289.843684434,"data":"\n"}
+,{"stream_name":"stderr","time":1292.137308683,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1292.137338305,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1292.272847368,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1292.272871578,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1293.029078957,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1293.137114752,"data":"[NbConvertApp] Writing 390122 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1295.727442282,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1296.802468934,"data":"[NbConvertApp] Writing 1071306 bytes to __results__.html\n"}
+]

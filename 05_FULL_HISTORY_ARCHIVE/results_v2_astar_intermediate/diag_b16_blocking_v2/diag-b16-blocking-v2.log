@@ -1,0 +1,96 @@
+[{"stream_name":"stderr","time":8.254580253,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.254639134,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.2546451,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.254648982,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.879132023,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.879159919,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.879164745,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.879168371,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.563045434,"data":"2xT4 VERIFIED: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":34.638951794,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":34.841144724,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":56.317653658,"data":"[Step 0] Installing 33 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":56.52234403,"data":"[Step 0] Installing 33 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stderr","time":69.128825295,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":69.331258558,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":69.331288206,"data":"\n"}
+,{"stream_name":"stderr","time":69.331294335,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stdout","time":93.619616962,"data":"[DIAG] vllm env: {'vllm_version': '0.35.0', 'all_core_imported': True, 'error': None}\n"}
+,{"stream_name":"stdout","time":93.620001078,"data":"[DIAG] patch: {'patched_files': ['/tmp/vllm_v1_pkg/vllm/v1/core/zerostate_v1_block16.py', '/tmp/vllm_v1_pkg/vllm/__init__.py'], 'patch_module_loc': 242, 'init_hook_loc': 5, 'total_loc': 247, 'loc_limit': 250, 'within_loc_budget': True, 'env_toggle': 'VLLM_ZERO_STATE=1'}\n"}
+,{"stream_name":"stdout","time":93.8248421,"data":"[DIAG] vllm env: {'vllm_version': '0.35.0', 'all_core_imported': True, 'error': None}\n"}
+,{"stream_name":"stdout","time":93.824868649,"data":"[DIAG] patch: {'patched_files': ['/tmp/vllm_v1_pkg/vllm/v1/core/zerostate_v1_block16.py', '/tmp/vllm_v1_pkg/vllm/__init__.py'], 'patch_module_loc': 242, 'init_hook_loc': 5, 'total_loc': 247, 'loc_limit': 250, 'within_loc_budget': True, 'env_toggle': 'VLLM_ZERO_STATE=1'}\n"}
+,{"stream_name":"stdout","time":870.020001696,"data":"=== 1b_W0: rc=1 elapsed=747.3s err=AssertionError: \n"}
+,{"stream_name":"stdout","time":870.020056855,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":870.020062758,"data":"  File \"/tmp/diag_worker.py\", line 88, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":870.020068234,"data":"    llm = LLM(\n"}
+,{"stream_name":"stdout","time":870.020072387,"data":"        model=model_id, dtype=\"float16\", enforce_eager=True, enable_prefix_caching=True,\n"}
+,{"stream_name":"stdout","time":870.020076829,"data":"        max_model_len=4096, max_num_seqs=16, max_num_batched_tokens=4096, gpu_memory_utilization=0.80,\n"}
+,{"stream_name":"stdout","time":870.02011548,"data":"    )\n"}
+,{"stream_name":"stdout","time":870.020120017,"data":"  File \"/tmp/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 362, in __init__\n"}
+,{"stream_name":"stdout","time":870.020123706,"data":"    self.llm_engine = LLMEngine.from_engine_args(\n"}
+,{"stream_name":"stdout","time":870.020127484,"data":"                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stdout","time":870.020131446,"data":"        eng\n"}
+,{"stream_name":"stdout","time":870.020135036,"data":"=== micro_W0: rc=1 elapsed=747.3s err=AssertionError: \n"}
+,{"stream_name":"stdout","time":870.020138902,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":870.020142197,"data":"  File \"/tmp/diag_worker.py\", line 88, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":870.020145645,"data":"    llm = LLM(\n"}
+,{"stream_name":"stdout","time":870.020148722,"data":"        model=model_id, dtype=\"float16\", enforce_eager=True, enable_prefix_caching=True,\n"}
+,{"stream_name":"stdout","time":870.020152129,"data":"        max_model_len=4096, max_num_seqs=16, max_num_batched_tokens=4096, gpu_memory_utilization=0.80,\n"}
+,{"stream_name":"stdout","time":870.020155879,"data":"    )\n"}
+,{"stream_name":"stdout","time":870.020159021,"data":"  File \"/tmp/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 362, in __init__\n"}
+,{"stream_name":"stdout","time":870.020377951,"data":"    self.llm_engine = LLMEngine.from_engine_args(\n"}
+,{"stream_name":"stdout","time":870.020393846,"data":"                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stdout","time":870.020398722,"data":"        eng\n"}
+,{"stream_name":"stdout","time":870.0204029,"data":"=== 1b_W64: rc=1 elapsed=29.1s err=AssertionError: \n"}
+,{"stream_name":"stdout","time":870.020406856,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":870.020410812,"data":"  File \"/tmp/diag_worker.py\", line 88, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":870.02041524,"data":"    llm = LLM(\n"}
+,{"stream_name":"stdout","time":870.020418572,"data":"        model=model_id, dtype=\"float16\", enforce_eager=True, enable_prefix_caching=True,\n"}
+,{"stream_name":"stdout","time":870.020422258,"data":"        max_model_len=4096, max_num_seqs=16, max_num_batched_tokens=4096, gpu_memory_utilization=0.80,\n"}
+,{"stream_name":"stdout","time":870.020425679,"data":"    )\n"}
+,{"stream_name":"stdout","time":870.020428834,"data":"  File \"/tmp/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 362, in __init__\n"}
+,{"stream_name":"stdout","time":870.020432268,"data":"    self.llm_engine = LLMEngine.from_engine_args(\n"}
+,{"stream_name":"stdout","time":870.020435736,"data":"                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stdout","time":870.020439019,"data":"        eng\n"}
+,{"stream_name":"stdout","time":870.225433449,"data":"=== 1b_W0: rc=1 elapsed=747.3s err=AssertionError: \n"}
+,{"stream_name":"stdout","time":870.225474099,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":870.225483407,"data":"  File \"/tmp/diag_worker.py\", line 88, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":870.225486883,"data":"    llm = LLM(\n"}
+,{"stream_name":"stdout","time":870.225489303,"data":"        model=model_id, dtype=\"float16\", enforce_eager=True, enable_prefix_caching=True,\n"}
+,{"stream_name":"stdout","time":870.225492004,"data":"        max_model_len=4096, max_num_seqs=16, max_num_batched_tokens=4096, gpu_memory_utilization=0.80,\n"}
+,{"stream_name":"stdout","time":870.225494576,"data":"    )\n"}
+,{"stream_name":"stdout","time":870.225503978,"data":"  File \"/tmp/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 362, in __init__\n"}
+,{"stream_name":"stdout","time":870.225506522,"data":"    self.llm_engine = LLMEngine.from_engine_args(\n"}
+,{"stream_name":"stdout","time":870.225508886,"data":"                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stdout","time":870.225511227,"data":"        eng\n"}
+,{"stream_name":"stdout","time":870.225513441,"data":"=== micro_W0: rc=1 elapsed=747.3s err=AssertionError: \n"}
+,{"stream_name":"stdout","time":870.225515766,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":870.225517999,"data":"  File \"/tmp/diag_worker.py\", line 88, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":870.225520522,"data":"    llm = LLM(\n"}
+,{"stream_name":"stdout","time":870.225522736,"data":"        model=model_id, dtype=\"float16\", enforce_eager=True, enable_prefix_caching=True,\n"}
+,{"stream_name":"stdout","time":870.225525174,"data":"        max_model_len=4096, max_num_seqs=16, max_num_batched_tokens=4096, gpu_memory_utilization=0.80,\n"}
+,{"stream_name":"stdout","time":870.225527589,"data":"    )\n"}
+,{"stream_name":"stdout","time":870.225529847,"data":"  File \"/tmp/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 362, in __init__\n"}
+,{"stream_name":"stdout","time":870.225532239,"data":"    self.llm_engine = LLMEngine.from_engine_args(\n"}
+,{"stream_name":"stdout","time":870.225534551,"data":"                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stdout","time":870.225536886,"data":"        eng\n"}
+,{"stream_name":"stdout","time":870.225539065,"data":"=== 1b_W64: rc=1 elapsed=29.1s err=AssertionError: \n"}
+,{"stream_name":"stdout","time":870.225541349,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":870.225543582,"data":"  File \"/tmp/diag_worker.py\", line 88, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":870.225546019,"data":"    llm = LLM(\n"}
+,{"stream_name":"stdout","time":870.225548646,"data":"        model=model_id, dtype=\"float16\", enforce_eager=True, enable_prefix_caching=True,\n"}
+,{"stream_name":"stdout","time":870.225551092,"data":"        max_model_len=4096, max_num_seqs=16, max_num_batched_tokens=4096, gpu_memory_utilization=0.80,\n"}
+,{"stream_name":"stdout","time":870.225553481,"data":"    )\n"}
+,{"stream_name":"stdout","time":870.225555661,"data":"  File \"/tmp/vllm_v1_pkg/vllm/entrypoints/llm.py\", line 362, in __init__\n"}
+,{"stream_name":"stdout","time":870.225558012,"data":"    self.llm_engine = LLMEngine.from_engine_args(\n"}
+,{"stream_name":"stdout","time":870.225560319,"data":"                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stdout","time":870.225562601,"data":"        eng\n"}
+,{"stream_name":"stderr","time":874.897148808,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":874.897171389,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":875.067428822,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":875.067468054,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":875.823530547,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":875.894986343,"data":"[NbConvertApp] Writing 57874 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":878.344798746,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":878.845381422,"data":"[NbConvertApp] Writing 368687 bytes to __results__.html\n"}
+]

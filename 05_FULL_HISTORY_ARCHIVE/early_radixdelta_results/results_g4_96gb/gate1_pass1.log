@@ -1,0 +1,25 @@
+[1] Installing flash-linear-attention (pure Triton) for production-grade Blackwell GDN baseline...
+[pip fla] rc=0 elapsed=2.9s
+WARNING:fla.utils.env:Detected NVIDIA Blackwell (sm120) with Triton 3.8.0. Triton 3.9.0 or newer is recommended for Hopper and Blackwell. Please consider upgrading Triton.
+[FLA OK] fla=0.6.1
+[FLA chunk_gated_delta_rule sm_120 OK] out=(1, 256, 32, 128) state=(1, 32, 128, 128) finite=True
+
+[2] Running Gate-1 Triton Microbenchmark Pass 1 on Blackwell sm_120...
+[Gate-1 Kernel Bench] GPU=NVIDIA RTX PRO 6000 Blackwell Server Edition (SM120) | NativeFP8=True | GQA=16/32, D=128
+  Ls=64, Lp=16, B=  1 | Eager=   12.2us | TreeWY=  107.1us | RD-Dir(SK)=  24.5us (err=3.32e-03) | RD-Adj(BF16)=  23.5us ( 0.52x vs Eager,  4.56x vs TreeWY, err=3.27e-03)
+  Ls=64, Lp=16, B=  4 | Eager=   18.1us | TreeWY=  159.5us | RD-Dir(SK)=  25.0us (err=3.35e-03) | RD-Adj(BF16)=  23.7us ( 0.76x vs Eager,  6.73x vs TreeWY, err=3.23e-03)
+  Ls=64, Lp=16, B=  8 | Eager=   27.1us | TreeWY=  199.2us | RD-Dir(SK)=  27.9us (err=3.31e-03) | RD-Adj(BF16)=  25.1us ( 1.08x vs Eager,  7.95x vs TreeWY, err=3.21e-03)
+  Ls=64, Lp=16, B= 16 | Eager=   51.7us | TreeWY=  267.2us | RD-Dir(SK)=  32.8us (err=3.37e-03) | RD-Adj(BF16)=  26.8us ( 1.93x vs Eager,  9.98x vs TreeWY, err=3.25e-03)
+  Ls=64, Lp=16, B= 32 | Eager=   97.4us | TreeWY=  427.3us | RD-Dir(SK)=  40.1us (err=3.34e-03) | RD-Adj(BF16)=  32.9us ( 2.96x vs Eager, 12.98x vs TreeWY, err=3.21e-03)
+  Ls=64, Lp=16, B= 64 | Eager=  189.3us | TreeWY=  788.7us | RD-Dir(SK)=  60.9us (err=3.37e-03) | RD-Adj(BF16)=  45.2us ( 4.19x vs Eager, 17.46x vs TreeWY, err=3.23e-03)
+  Ls=64, Lp=16, B=128 | Eager=  371.8us | TreeWY= 1739.2us | RD-Dir(SK)=  82.0us (err=3.35e-03) | RD-Adj(BF16)=  74.9us ( 4.96x vs Eager, 23.21x vs TreeWY, err=3.22e-03)
+  Ls=64, Lp=16, B=256 | Eager=  742.5us | TreeWY= 3460.5us | RD-Dir(SK)= 132.9us (err=3.37e-03) | RD-Adj(BF16)= 105.7us ( 7.02x vs Eager, 32.73x vs TreeWY, err=3.23e-03)
+  Ls= 0, Lp=16, B=  1 | Eager=   11.7us | TreeWY=  107.2us | RD-Dir(SK)=  21.1us (err=3.04e-03) | RD-Adj(BF16)=  17.8us ( 0.66x vs Eager,  6.03x vs TreeWY, err=2.95e-03)
+  Ls= 0, Lp=16, B=  4 | Eager=   17.8us | TreeWY=  160.0us | RD-Dir(SK)=  21.9us (err=2.96e-03) | RD-Adj(BF16)=  18.8us ( 0.95x vs Eager,  8.51x vs TreeWY, err=2.85e-03)
+  Ls= 0, Lp=16, B=  8 | Eager=   28.2us | TreeWY=  195.8us | RD-Dir(SK)=  24.6us (err=2.94e-03) | RD-Adj(BF16)=  20.0us ( 1.41x vs Eager,  9.80x vs TreeWY, err=2.86e-03)
+  Ls= 0, Lp=16, B= 16 | Eager=   52.2us | TreeWY=  269.1us | RD-Dir(SK)=  27.6us (err=2.93e-03) | RD-Adj(BF16)=  20.8us ( 2.51x vs Eager, 12.93x vs TreeWY, err=2.86e-03)
+  Ls= 0, Lp=16, B= 32 | Eager=   98.8us | TreeWY=  428.8us | RD-Dir(SK)=  36.6us (err=2.94e-03) | RD-Adj(BF16)=  28.6us ( 3.46x vs Eager, 15.01x vs TreeWY, err=2.88e-03)
+  Ls= 0, Lp=16, B= 64 | Eager=  188.8us | TreeWY=  789.0us | RD-Dir(SK)=  52.7us (err=2.96e-03) | RD-Adj(BF16)=  39.3us ( 4.81x vs Eager, 20.09x vs TreeWY, err=2.88e-03)
+  Ls= 0, Lp=16, B=128 | Eager=  371.9us | TreeWY= 1729.4us | RD-Dir(SK)=  72.3us (err=2.95e-03) | RD-Adj(BF16)=  57.1us ( 6.51x vs Eager, 30.27x vs TreeWY, err=2.88e-03)
+  Ls= 0, Lp=16, B=256 | Eager=  742.3us | TreeWY= 3476.6us | RD-Dir(SK)= 113.6us (err=2.95e-03) | RD-Adj(BF16)=  87.8us ( 8.45x vs Eager, 39.58x vs TreeWY, err=2.88e-03)
+[Gate-1 Pass 1 DONE] Saved -> /content/radixdelta/gate1_g4_pass1.json

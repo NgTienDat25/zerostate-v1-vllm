@@ -1,0 +1,768 @@
+{
+  "timestamp": "2026-12-08T03:55:50Z",
+  "qwen3_5_4b": {
+    "model_id": "Qwen/Qwen3.5-4B",
+    "midchunk_n12": {
+      "oracle": {
+        "indep_acc_pct": 100.0,
+        "sum_acc_pct": 66.67,
+        "overall_acc_pct": 83.33
+      },
+      "s100_sanity": {
+        "indep_acc_pct": 100.0,
+        "sum_acc_pct": 66.67,
+        "overall_acc_pct": 83.33,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 0.003083,
+        "mean_spans": 1.0,
+        "sample_preds_grp0": [
+          {
+            "qtype": "indep",
+            "gt": 551,
+            "oracle": "551",
+            "pred": "551",
+            "kl": 0.0
+          },
+          {
+            "qtype": "indep",
+            "gt": 840,
+            "oracle": "840",
+            "pred": "840",
+            "kl": 0.0
+          },
+          {
+            "qtype": "sum",
+            "gt": 1055,
+            "oracle": "1055",
+            "pred": "1055",
+            "kl": 0.0
+          },
+          {
+            "qtype": "sum",
+            "gt": 1391,
+            "oracle": "1391",
+            "pred": "1391",
+            "kl": 0.0019
+          }
+        ]
+      },
+      "cacheblend_nomonoid_freeze_25pct": {
+        "indep_acc_pct": 100.0,
+        "sum_acc_pct": 50.0,
+        "overall_acc_pct": 75.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 0.032016,
+        "mean_spans": 3.0,
+        "sample_preds_grp0": [
+          {
+            "qtype": "indep",
+            "gt": 551,
+            "oracle": "551",
+            "pred": "551",
+            "kl": 0.0
+          },
+          {
+            "qtype": "indep",
+            "gt": 840,
+            "oracle": "840",
+            "pred": "840",
+            "kl": 0.0
+          },
+          {
+            "qtype": "sum",
+            "gt": 1055,
+            "oracle": "1055",
+            "pred": "1055",
+            "kl": 0.0035
+          },
+          {
+            "qtype": "sum",
+            "gt": 1391,
+            "oracle": "1391",
+            "pred": "1391",
+            "kl": 0.0221
+          }
+        ]
+      },
+      "deltablend_raw_coalesced_25pct_fp8": {
+        "indep_acc_pct": 100.0,
+        "sum_acc_pct": 50.0,
+        "overall_acc_pct": 75.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 0.092376,
+        "mean_spans": 2.29,
+        "sample_preds_grp0": [
+          {
+            "qtype": "indep",
+            "gt": 551,
+            "oracle": "551",
+            "pred": "551",
+            "kl": 0.0001
+          },
+          {
+            "qtype": "indep",
+            "gt": 840,
+            "oracle": "840",
+            "pred": "840",
+            "kl": 0.0001
+          },
+          {
+            "qtype": "sum",
+            "gt": 1055,
+            "oracle": "1055",
+            "pred": "1055",
+            "kl": 0.0314
+          },
+          {
+            "qtype": "sum",
+            "gt": 1391,
+            "oracle": "1391",
+            "pred": "1391",
+            "kl": 0.0957
+          }
+        ]
+      },
+      "deltablend_lse_topk_20pct_fp8": {
+        "indep_acc_pct": 66.67,
+        "sum_acc_pct": 50.0,
+        "overall_acc_pct": 58.33,
+        "top1_match_oracle_pct": 83.33,
+        "mean_kl_vs_oracle": 0.323089,
+        "mean_spans": 2.08,
+        "sample_preds_grp0": [
+          {
+            "qtype": "indep",
+            "gt": 551,
+            "oracle": "551",
+            "pred": "551",
+            "kl": 0.0001
+          },
+          {
+            "qtype": "indep",
+            "gt": 840,
+            "oracle": "840",
+            "pred": "840",
+            "kl": 0.0001
+          },
+          {
+            "qtype": "sum",
+            "gt": 1055,
+            "oracle": "1055",
+            "pred": "1055",
+            "kl": 0.0322
+          },
+          {
+            "qtype": "sum",
+            "gt": 1391,
+            "oracle": "1391",
+            "pred": "1391",
+            "kl": 0.027
+          }
+        ]
+      },
+      "deltablend_lse_topk_25pct_fp8": {
+        "indep_acc_pct": 100.0,
+        "sum_acc_pct": 50.0,
+        "overall_acc_pct": 75.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 0.058702,
+        "mean_spans": 3.0,
+        "sample_preds_grp0": [
+          {
+            "qtype": "indep",
+            "gt": 551,
+            "oracle": "551",
+            "pred": "551",
+            "kl": 0.0001
+          },
+          {
+            "qtype": "indep",
+            "gt": 840,
+            "oracle": "840",
+            "pred": "840",
+            "kl": 0.0001
+          },
+          {
+            "qtype": "sum",
+            "gt": 1055,
+            "oracle": "1055",
+            "pred": "1055",
+            "kl": 0.0166
+          },
+          {
+            "qtype": "sum",
+            "gt": 1391,
+            "oracle": "1391",
+            "pred": "1391",
+            "kl": 0.0287
+          }
+        ]
+      },
+      "deltablend_lse_topk_25pct_bf16": {
+        "indep_acc_pct": 100.0,
+        "sum_acc_pct": 50.0,
+        "overall_acc_pct": 75.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 0.06402,
+        "mean_spans": 3.0,
+        "sample_preds_grp0": [
+          {
+            "qtype": "indep",
+            "gt": 551,
+            "oracle": "551",
+            "pred": "551",
+            "kl": 0.0001
+          },
+          {
+            "qtype": "indep",
+            "gt": 840,
+            "oracle": "840",
+            "pred": "840",
+            "kl": 0.0001
+          },
+          {
+            "qtype": "sum",
+            "gt": 1055,
+            "oracle": "1055",
+            "pred": "1055",
+            "kl": 0.0166
+          },
+          {
+            "qtype": "sum",
+            "gt": 1391,
+            "oracle": "1391",
+            "pred": "1391",
+            "kl": 0.0345
+          }
+        ]
+      }
+    },
+    "long32k_n4": {
+      "oracle_acc_pct": 100.0,
+      "spot_32k_b8_ms": 3713.82,
+      "spot_32k_b8_spans": [
+        3,
+        4
+      ],
+      "cacheblend_nomonoid_freeze_25pct": {
+        "acc_pct": 100.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 1.5e-05,
+        "mean_l0_err": 0.00192,
+        "mean_deep_gdn_err": 0.406184,
+        "mean_spans": 3.38,
+        "preds": [
+          {
+            "gt": 2954,
+            "oracle": "2954",
+            "pred": "2954",
+            "kl": 1e-05
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 1e-05
+          },
+          {
+            "gt": 7362,
+            "oracle": "7362",
+            "pred": "7362",
+            "kl": 2e-05
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 1e-05
+          }
+        ]
+      },
+      "deltablend_lse_topk_20pct_fp8": {
+        "acc_pct": 100.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 5e-05,
+        "mean_l0_err": 0.00192,
+        "mean_deep_gdn_err": 0.252981,
+        "mean_spans": 3.5,
+        "preds": [
+          {
+            "gt": 2954,
+            "oracle": "2954",
+            "pred": "2954",
+            "kl": 3e-05
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 1e-05
+          },
+          {
+            "gt": 7362,
+            "oracle": "7362",
+            "pred": "7362",
+            "kl": 0.00012
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 5e-05
+          }
+        ]
+      },
+      "deltablend_lse_topk_25pct_fp8": {
+        "acc_pct": 100.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 3.6e-05,
+        "mean_l0_err": 0.00192,
+        "mean_deep_gdn_err": 0.247857,
+        "mean_spans": 3.38,
+        "preds": [
+          {
+            "gt": 2954,
+            "oracle": "2954",
+            "pred": "2954",
+            "kl": 3e-05
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 1e-05
+          },
+          {
+            "gt": 7362,
+            "oracle": "7362",
+            "pred": "7362",
+            "kl": 7e-05
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 3e-05
+          }
+        ]
+      },
+      "deltablend_lse_topk_25pct_bf16": {
+        "acc_pct": 100.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 5.5e-05,
+        "mean_l0_err": 0.00192,
+        "mean_deep_gdn_err": 0.234331,
+        "mean_spans": 3.38,
+        "preds": [
+          {
+            "gt": 2954,
+            "oracle": "2954",
+            "pred": "2954",
+            "kl": 3e-05
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 3e-05
+          },
+          {
+            "gt": 7362,
+            "oracle": "7362",
+            "pred": "7362",
+            "kl": 0.00011
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 5e-05
+          }
+        ]
+      }
+    }
+  },
+  "qwen3_5_9b": {
+    "model_id": "Qwen/Qwen3.5-9B",
+    "midchunk_n12": {
+      "oracle": {
+        "indep_acc_pct": 100.0,
+        "sum_acc_pct": 100.0,
+        "overall_acc_pct": 100.0
+      },
+      "s100_sanity": {
+        "indep_acc_pct": 100.0,
+        "sum_acc_pct": 100.0,
+        "overall_acc_pct": 100.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 0.000215,
+        "mean_spans": 1.0,
+        "sample_preds_grp0": [
+          {
+            "qtype": "indep",
+            "gt": 551,
+            "oracle": "551",
+            "pred": "551",
+            "kl": 0.0
+          },
+          {
+            "qtype": "indep",
+            "gt": 840,
+            "oracle": "840",
+            "pred": "840",
+            "kl": 0.0
+          },
+          {
+            "qtype": "sum",
+            "gt": 1055,
+            "oracle": "1055",
+            "pred": "1055",
+            "kl": 0.0
+          },
+          {
+            "qtype": "sum",
+            "gt": 1391,
+            "oracle": "1391",
+            "pred": "1391",
+            "kl": 0.0
+          }
+        ]
+      },
+      "cacheblend_nomonoid_freeze_25pct": {
+        "indep_acc_pct": 100.0,
+        "sum_acc_pct": 100.0,
+        "overall_acc_pct": 100.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 0.006769,
+        "mean_spans": 3.0,
+        "sample_preds_grp0": [
+          {
+            "qtype": "indep",
+            "gt": 551,
+            "oracle": "551",
+            "pred": "551",
+            "kl": 0.0001
+          },
+          {
+            "qtype": "indep",
+            "gt": 840,
+            "oracle": "840",
+            "pred": "840",
+            "kl": 0.0005
+          },
+          {
+            "qtype": "sum",
+            "gt": 1055,
+            "oracle": "1055",
+            "pred": "1055",
+            "kl": 0.0004
+          },
+          {
+            "qtype": "sum",
+            "gt": 1391,
+            "oracle": "1391",
+            "pred": "1391",
+            "kl": 0.0015
+          }
+        ]
+      },
+      "deltablend_raw_coalesced_25pct_fp8": {
+        "indep_acc_pct": 50.0,
+        "sum_acc_pct": 16.67,
+        "overall_acc_pct": 33.33,
+        "top1_match_oracle_pct": 75.0,
+        "mean_kl_vs_oracle": 0.905545,
+        "mean_spans": 2.42,
+        "sample_preds_grp0": [
+          {
+            "qtype": "indep",
+            "gt": 551,
+            "oracle": "551",
+            "pred": "504",
+            "kl": 0.402
+          },
+          {
+            "qtype": "indep",
+            "gt": 840,
+            "oracle": "840",
+            "pred": "840",
+            "kl": 0.0011
+          },
+          {
+            "qtype": "sum",
+            "gt": 1055,
+            "oracle": "1055",
+            "pred": "1355",
+            "kl": 0.0074
+          },
+          {
+            "qtype": "sum",
+            "gt": 1391,
+            "oracle": "1391",
+            "pred": "1051",
+            "kl": 0.0537
+          }
+        ]
+      },
+      "deltablend_lse_topk_20pct_fp8": {
+        "indep_acc_pct": 83.33,
+        "sum_acc_pct": 66.67,
+        "overall_acc_pct": 75.0,
+        "top1_match_oracle_pct": 91.67,
+        "mean_kl_vs_oracle": 0.572036,
+        "mean_spans": 2.17,
+        "sample_preds_grp0": [
+          {
+            "qtype": "indep",
+            "gt": 551,
+            "oracle": "551",
+            "pred": "504",
+            "kl": 0.1877
+          },
+          {
+            "qtype": "indep",
+            "gt": 840,
+            "oracle": "840",
+            "pred": "840",
+            "kl": 0.0006
+          },
+          {
+            "qtype": "sum",
+            "gt": 1055,
+            "oracle": "1055",
+            "pred": "1055",
+            "kl": 0.0007
+          },
+          {
+            "qtype": "sum",
+            "gt": 1391,
+            "oracle": "1391",
+            "pred": "1391",
+            "kl": 0.0005
+          }
+        ]
+      },
+      "deltablend_lse_topk_25pct_fp8": {
+        "indep_acc_pct": 100.0,
+        "sum_acc_pct": 100.0,
+        "overall_acc_pct": 100.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 0.034376,
+        "mean_spans": 3.0,
+        "sample_preds_grp0": [
+          {
+            "qtype": "indep",
+            "gt": 551,
+            "oracle": "551",
+            "pred": "551",
+            "kl": 0.0005
+          },
+          {
+            "qtype": "indep",
+            "gt": 840,
+            "oracle": "840",
+            "pred": "840",
+            "kl": 0.0007
+          },
+          {
+            "qtype": "sum",
+            "gt": 1055,
+            "oracle": "1055",
+            "pred": "1055",
+            "kl": 0.0002
+          },
+          {
+            "qtype": "sum",
+            "gt": 1391,
+            "oracle": "1391",
+            "pred": "1391",
+            "kl": 0.0019
+          }
+        ]
+      },
+      "deltablend_lse_topk_25pct_bf16": {
+        "indep_acc_pct": 100.0,
+        "sum_acc_pct": 100.0,
+        "overall_acc_pct": 100.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 0.030903,
+        "mean_spans": 3.0,
+        "sample_preds_grp0": [
+          {
+            "qtype": "indep",
+            "gt": 551,
+            "oracle": "551",
+            "pred": "551",
+            "kl": 0.0005
+          },
+          {
+            "qtype": "indep",
+            "gt": 840,
+            "oracle": "840",
+            "pred": "840",
+            "kl": 0.0007
+          },
+          {
+            "qtype": "sum",
+            "gt": 1055,
+            "oracle": "1055",
+            "pred": "1055",
+            "kl": 0.0004
+          },
+          {
+            "qtype": "sum",
+            "gt": 1391,
+            "oracle": "1391",
+            "pred": "1391",
+            "kl": 0.0004
+          }
+        ]
+      }
+    },
+    "long32k_n4": {
+      "oracle_acc_pct": 100.0,
+      "spot_32k_b8_ms": 4743.5,
+      "spot_32k_b8_spans": [
+        4,
+        4
+      ],
+      "cacheblend_nomonoid_freeze_25pct": {
+        "acc_pct": 100.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 0.000123,
+        "mean_l0_err": 0.001641,
+        "mean_deep_gdn_err": 0.417367,
+        "mean_spans": 2.75,
+        "preds": [
+          {
+            "gt": 2954,
+            "oracle": "2954",
+            "pred": "2954",
+            "kl": 0.0001
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 0.00025
+          },
+          {
+            "gt": 7362,
+            "oracle": "7362",
+            "pred": "7362",
+            "kl": 2e-05
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 0.00013
+          }
+        ]
+      },
+      "deltablend_lse_topk_20pct_fp8": {
+        "acc_pct": 100.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 0.000132,
+        "mean_l0_err": 0.001641,
+        "mean_deep_gdn_err": 0.275586,
+        "mean_spans": 3.38,
+        "preds": [
+          {
+            "gt": 2954,
+            "oracle": "2954",
+            "pred": "2954",
+            "kl": 0.0003
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 7e-05
+          },
+          {
+            "gt": 7362,
+            "oracle": "7362",
+            "pred": "7362",
+            "kl": 5e-05
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 0.00011
+          }
+        ]
+      },
+      "deltablend_lse_topk_25pct_fp8": {
+        "acc_pct": 100.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 0.000174,
+        "mean_l0_err": 0.001641,
+        "mean_deep_gdn_err": 0.270385,
+        "mean_spans": 2.75,
+        "preds": [
+          {
+            "gt": 2954,
+            "oracle": "2954",
+            "pred": "2954",
+            "kl": 0.00047
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 7e-05
+          },
+          {
+            "gt": 7362,
+            "oracle": "7362",
+            "pred": "7362",
+            "kl": 4e-05
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 0.00012
+          }
+        ]
+      },
+      "deltablend_lse_topk_25pct_bf16": {
+        "acc_pct": 100.0,
+        "top1_match_oracle_pct": 100.0,
+        "mean_kl_vs_oracle": 0.000147,
+        "mean_l0_err": 0.001641,
+        "mean_deep_gdn_err": 0.257084,
+        "mean_spans": 2.75,
+        "preds": [
+          {
+            "gt": 2954,
+            "oracle": "2954",
+            "pred": "2954",
+            "kl": 0.00037
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 6e-05
+          },
+          {
+            "gt": 7362,
+            "oracle": "7362",
+            "pred": "7362",
+            "kl": 5e-05
+          },
+          {
+            "gt": 4819,
+            "oracle": "4819",
+            "pred": "4819",
+            "kl": 0.00011
+          }
+        ]
+      }
+    }
+  },
+  "elapsed_sec": 179.9
+}

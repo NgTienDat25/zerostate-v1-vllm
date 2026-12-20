@@ -1,0 +1,501 @@
+[{"stream_name":"stderr","time":6.864635112,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.864706366,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.86471168,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.864714176,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.41883342,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.418862977,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.418873421,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.418876719,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.929437216,"data":"2xT4 VERIFIED: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":38.264457936,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":38.264485801,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":38.264491993,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":38.264496688,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":38.264501235,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":38.470274002,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":38.470300261,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":38.470306116,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":38.470310828,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":38.470315417,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":38.470319995,"data":"\n"}
+,{"stream_name":"stderr","time":38.470324077,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":38.470329136,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":38.470333795,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":38.470339028,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":38.470357411,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":40.173741244,"data":"[R3C] Starting Lean Live vLLM 0.35.0 Stock vs Patched ZeroState-V1 \u0026 n=30 Accuracy Lock...\n"}
+,{"stream_name":"stdout","time":40.376690067,"data":"[R3C] Starting Lean Live vLLM 0.35.0 Stock vs Patched ZeroState-V1 \u0026 n=30 Accuracy Lock...\n"}
+,{"stream_name":"stdout","time":41.173078823,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":41.375370767,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":59.545939667,"data":"[Step 0] Installing 33 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":59.748835665,"data":"[Step 0] Installing 33 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stderr","time":72.416881973,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":72.623288761,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":72.623331469,"data":"\n"}
+,{"stream_name":"stderr","time":72.623356793,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stdout","time":92.154406456,"data":"[Step 0] vLLM env \u0026 patch: {\"vllm_version\": \"0.35.0\", \"patch_loc\": 221, \"ok\": true}\n"}
+,{"stream_name":"stderr","time":92.261339104,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":92.35748464,"data":"[Step 0] vLLM env \u0026 patch: {\"vllm_version\": \"0.35.0\", \"patch_loc\": 221, \"ok\": true}\n"}
+,{"stream_name":"stderr","time":92.463859595,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":92.463879644,"data":"\n"}
+,{"stream_name":"stderr","time":92.46388477,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":94.21801357,"data":"\rFetching 14 files:   0%|          | 0/14 [00:00\u003c?, ?it/s]\rFetching 14 files:  57%|█████▋    | 8/14 [00:00\u003c00:00, 75.50it/s]\rFetching 14 files:   0%|          | 0/14 [00:00\u003c?, ?it/s]\rFetching 14 files:  57%|█████▋    | 8/14 [00:00\u003c00:00, 75.50it/s]\n"}
+,{"stream_name":"stderr","time":112.498310567,"data":"\rFetching 14 files:   0%|          | 0/14 [00:00\u003c?, ?it/s]\rFetching 14 files:  57%|█████▋    | 8/14 [00:00\u003c00:00, 75.50it/s]\rFetching 14 files:  86%|████████▌ | 12/14 [00:18\u003c00:00, 75.50it/s]\rFetching 14 files:  86%|████████▌ | 12/14 [00:18\u003c00:00, 75.50it/s]\n"}
+,{"stream_name":"stderr","time":126.508089241,"data":"\rFetching 14 files:  86%|████████▌ | 12/14 [00:18\u003c00:00, 75.50it/s]\rFetching 14 files:  93%|█████████▎| 13/14 [00:32\u003c00:03,  3.06s/it]\rFetching 14 files: 100%|██████████| 14/14 [00:32\u003c00:00,  2.32s/it]\n"}
+,{"stream_name":"stdout","time":126.508252872,"data":"[Step 0] Pre-downloaded ibm-granite/granite-4.0-h-micro in 32.6s\n"}
+,{"stream_name":"stderr","time":126.703374268,"data":"\rFetching 10 files:   0%|          | 0/10 [00:00\u003c?, ?it/s]\rFetching 10 files:  80%|████████  | 8/10 [00:00\u003c00:00, 72.83it/s]\rFetching 14 files:  93%|█████████▎| 13/14 [00:32\u003c00:03,  3.06s/it]\rFetching 14 files: 100%|██████████| 14/14 [00:32\u003c00:00,  2.32s/it]\n"}
+,{"stream_name":"stderr","time":126.703400527,"data":"\rFetching 10 files:   0%|          | 0/10 [00:00\u003c?, ?it/s]\rFetching 10 files:  80%|████████  | 8/10 [00:00\u003c00:00, 72.83it/s]\n"}
+,{"stream_name":"stderr","time":126.703404386,"data":"\rFetching 14 files:  93%|█████████▎| 13/14 [00:32\u003c00:03,  3.06s/it]\rFetching 14 files: 100%|██████████| 14/14 [00:32\u003c00:00,  2.32s/it]\n"}
+,{"stream_name":"stdout","time":126.710570774,"data":"[Step 0] Pre-downloaded ibm-granite/granite-4.0-h-micro in 32.6s\n"}
+,{"stream_name":"stderr","time":142.497094777,"data":"\rFetching 10 files:   0%|          | 0/10 [00:00\u003c?, ?it/s]\rFetching 10 files:  80%|████████  | 8/10 [00:00\u003c00:00, 72.83it/s]\rFetching 10 files:  90%|█████████ | 9/10 [00:15\u003c00:00, 72.83it/s]\rFetching 10 files:  90%|█████████ | 9/10 [00:15\u003c00:00, 72.83it/s]\n"}
+,{"stream_name":"stderr","time":142.545591729,"data":"\rFetching 10 files:  90%|█████████ | 9/10 [00:15\u003c00:00, 72.83it/s]\rFetching 10 files: 100%|██████████| 10/10 [00:15\u003c00:00,  2.10s/it]\rFetching 10 files: 100%|██████████| 10/10 [00:15\u003c00:00,  1.60s/it]\n"}
+,{"stream_name":"stdout","time":142.545748894,"data":"[Step 0] Pre-downloaded ibm-granite/granite-4.0-h-1b in 16.0s\n"}
+,{"stream_name":"stderr","time":142.760903406,"data":"\rFetching 10 files: 100%|██████████| 10/10 [00:15\u003c00:00,  2.10s/it]\rFetching 10 files: 100%|██████████| 10/10 [00:15\u003c00:00,  1.60s/it]\n"}
+,{"stream_name":"stderr","time":142.76092861,"data":"\n"}
+,{"stream_name":"stderr","time":142.760932509,"data":"\rFetching 10 files: 100%|██████████| 10/10 [00:15\u003c00:00,  2.10s/it]\rFetching 10 files: 100%|██████████| 10/10 [00:15\u003c00:00,  1.60s/it]\n"}
+,{"stream_name":"stdout","time":142.761490579,"data":"[Step 0] Pre-downloaded ibm-granite/granite-4.0-h-1b in 16.0s\n"}
+,{"stream_name":"stdout","time":144.150128388,"data":"[R3C GPU0:granite-4.0-h-micro] Starting Stock vLLM 0.35.0 (max_model_len=20480, n=24, timeout=1500s)...\n"}
+,{"stream_name":"stdout","time":144.355547294,"data":"[R3C GPU0:granite-4.0-h-micro] Starting Stock vLLM 0.35.0 (max_model_len=20480, n=24, timeout=1500s)...\n"}
+,{"stream_name":"stdout","time":165.939550295,"data":"[R3C GPU1:granite-4.0-h-1b] Starting Stock vLLM 0.35.0 (max_model_len=4096, n=24, timeout=1500s)...\n"}
+,{"stream_name":"stdout","time":166.142255749,"data":"[R3C GPU1:granite-4.0-h-1b] Starting Stock vLLM 0.35.0 (max_model_len=4096, n=24, timeout=1500s)...\n"}
+,{"stream_name":"stdout","time":1061.675409784,"data":"[R3C GPU1:granite-4.0-h-1b] Stock vLLM status=ok (895.7s) | bs=448 kv_toks=233914 boot=668.32s\n"}
+,{"stream_name":"stdout","time":1061.675469733,"data":"[R3C GPU1:granite-4.0-h-1b] Starting Live Patched VLLM_ZERO_STATE=1 (max_model_len=4096, n=24, timeout=600s)...\n"}
+,{"stream_name":"stdout","time":1061.898303123,"data":"[R3C GPU1:granite-4.0-h-1b] Stock vLLM status=ok (895.7s) | bs=448 kv_toks=233914 boot=668.32s\n"}
+,{"stream_name":"stdout","time":1061.898336248,"data":"[R3C GPU1:granite-4.0-h-1b] Starting Live Patched VLLM_ZERO_STATE=1 (max_model_len=4096, n=24, timeout=600s)...\n"}
+,{"stream_name":"stdout","time":1228.411815362,"data":"[R3C GPU0:granite-4.0-h-micro] Stock vLLM status=ok (1084.3s) | bs=576 kv_toks=294196 boot=720.51s\n"}
+,{"stream_name":"stdout","time":1228.412702412,"data":"[R3C GPU0:granite-4.0-h-micro] [Live Stock vLLM n=30 Lock] Macro=70.33% (skipped=0)\n"}
+,{"stream_name":"stdout","time":1228.412741288,"data":"[R3C GPU0:granite-4.0-h-micro] Starting Live Patched VLLM_ZERO_STATE=1 (max_model_len=20480, n=24, timeout=600s)...\n"}
+,{"stream_name":"stdout","time":1228.627934951,"data":"[R3C GPU0:granite-4.0-h-micro] Stock vLLM status=ok (1084.3s) | bs=576 kv_toks=294196 boot=720.51s\n"}
+,{"stream_name":"stdout","time":1228.627994698,"data":"[R3C GPU0:granite-4.0-h-micro] [Live Stock vLLM n=30 Lock] Macro=70.33% (skipped=0)\n"}
+,{"stream_name":"stdout","time":1228.628001179,"data":"[R3C GPU0:granite-4.0-h-micro] Starting Live Patched VLLM_ZERO_STATE=1 (max_model_len=20480, n=24, timeout=600s)...\n"}
+,{"stream_name":"stdout","time":1264.788867554,"data":"[R3C GPU1:granite-4.0-h-1b] Patched vLLM status=ok (203.1s) | align=16 kv_toks=280409 boot=12.68s\n"}
+,{"stream_name":"stdout","time":1264.78891199,"data":"[R3C GPU1:granite-4.0-h-1b] [Live Capacity Summary] source=live_unpatched_stock_vllm_035 | stock_toks=233914 -\u003e zs_hook_toks=280409 (1.2x live hook!)\n"}
+,{"stream_name":"stdout","time":1264.789709272,"data":"[R3C GPU1:granite-4.0-h-1b] COMPLETE in 1098.9s -\u003e /tmp/r3c_gpu1_granite_1b.json\n"}
+,{"stream_name":"stdout","time":1264.997269618,"data":"[R3C GPU1:granite-4.0-h-1b] Patched vLLM status=ok (203.1s) | align=16 kv_toks=280409 boot=12.68s\n"}
+,{"stream_name":"stdout","time":1264.997298558,"data":"[R3C GPU1:granite-4.0-h-1b] [Live Capacity Summary] source=live_unpatched_stock_vllm_035 | stock_toks=233914 -\u003e zs_hook_toks=280409 (1.2x live hook!)\n"}
+,{"stream_name":"stdout","time":1264.997306159,"data":"[R3C GPU1:granite-4.0-h-1b] COMPLETE in 1098.9s -\u003e /tmp/r3c_gpu1_granite_1b.json\n"}
+,{"stream_name":"stdout","time":1453.791196311,"data":"[R3C GPU0:granite-4.0-h-micro] Patched vLLM status=ok (225.4s) | align=16 kv_toks=399847 boot=20.39s\n"}
+,{"stream_name":"stdout","time":1453.79124892,"data":"[R3C GPU0:granite-4.0-h-micro] [Live Capacity Summary] source=live_unpatched_stock_vllm_035 | stock_toks=294196 -\u003e zs_hook_toks=399847 (1.36x live hook!)\n"}
+,{"stream_name":"stdout","time":1453.791255636,"data":"[R3C GPU0:granite-4.0-h-micro] Running PyTorch Eager FP16 SDPA reference on exact 30 prompts...\n"}
+,{"stream_name":"stdout","time":1454.000385164,"data":"[R3C GPU0:granite-4.0-h-micro] Patched vLLM status=ok (225.4s) | align=16 kv_toks=399847 boot=20.39s\n"}
+,{"stream_name":"stdout","time":1454.000444873,"data":"[R3C GPU0:granite-4.0-h-micro] [Live Capacity Summary] source=live_unpatched_stock_vllm_035 | stock_toks=294196 -\u003e zs_hook_toks=399847 (1.36x live hook!)\n"}
+,{"stream_name":"stdout","time":1454.00045255,"data":"[R3C GPU0:granite-4.0-h-micro] Running PyTorch Eager FP16 SDPA reference on exact 30 prompts...\n"}
+,{"stream_name":"stderr","time":1455.533833556,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":1455.736652427,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":1455.736711575,"data":"\n"}
+,{"stream_name":"stderr","time":1455.736719542,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":1455.928799705,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":1456.13162516,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":1456.131666254,"data":"\n"}
+,{"stream_name":"stderr","time":1456.131672207,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":1458.780680046,"data":"\rLoading weights:   0%|          | 0/466 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 0/466 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":1459.448540609,"data":"\rLoading weights:   0%|          | 0/466 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/466 [00:00\u003c05:09,  1.50it/s]\rLoading weights:  13%|█▎        | 60/466 [00:00\u003c00:04, 97.18it/s]\rLoading weights:   0%|          | 1/466 [00:00\u003c05:09,  1.50it/s]\rLoading weights:  13%|█▎        | 60/466 [00:00\u003c00:04, 97.18it/s]\n"}
+,{"stream_name":"stderr","time":1459.75275653,"data":"\rLoading weights:   0%|          | 1/466 [00:00\u003c05:09,  1.50it/s]\rLoading weights:  13%|█▎        | 60/466 [00:00\u003c00:04, 97.18it/s]\rLoading weights:  18%|█▊        | 84/466 [00:00\u003c00:03, 112.21it/s]\rLoading weights:  22%|██▏       | 104/466 [00:01\u003c00:03, 119.66it/s]\rLoading weights:  18%|█▊        | 84/466 [00:00\u003c00:03, 112.21it/s]\rLoading weights:  22%|██▏       | 104/466 [00:01\u003c00:03, 119.66it/s]\n"}
+,{"stream_name":"stderr","time":1460.031731683,"data":"\rLoading weights:  18%|█▊        | 84/466 [00:00\u003c00:03, 112.21it/s]\rLoading weights:  22%|██▏       | 104/466 [00:01\u003c00:03, 119.66it/s]\rLoading weights:  26%|██▌       | 122/466 [00:01\u003c00:02, 123.24it/s]\rLoading weights:  30%|███       | 140/466 [00:01\u003c00:02, 118.96it/s]\rLoading weights:  26%|██▌       | 122/466 [00:01\u003c00:02, 123.24it/s]\rLoading weights:  30%|███       | 140/466 [00:01\u003c00:02, 118.96it/s]\n"}
+,{"stream_name":"stderr","time":1460.294198667,"data":"\rLoading weights:  26%|██▌       | 122/466 [00:01\u003c00:02, 123.24it/s]\rLoading weights:  30%|███       | 140/466 [00:01\u003c00:02, 118.96it/s]\rLoading weights:  33%|███▎      | 155/466 [00:01\u003c00:02, 125.49it/s]\rLoading weights:  37%|███▋      | 172/466 [00:01\u003c00:02, 134.69it/s]\rLoading weights:  33%|███▎      | 155/466 [00:01\u003c00:02, 125.49it/s]\rLoading weights:  37%|███▋      | 172/466 [00:01\u003c00:02, 134.69it/s]\n"}
+,{"stream_name":"stderr","time":1460.554628434,"data":"\rLoading weights:  33%|███▎      | 155/466 [00:01\u003c00:02, 125.49it/s]\rLoading weights:  37%|███▋      | 172/466 [00:01\u003c00:02, 134.69it/s]\rLoading weights:  40%|████      | 188/466 [00:01\u003c00:02, 122.41it/s]\rLoading weights:  45%|████▍     | 208/466 [00:01\u003c00:02, 121.44it/s]\rLoading weights:  40%|████      | 188/466 [00:01\u003c00:02, 122.41it/s]\rLoading weights:  45%|████▍     | 208/466 [00:01\u003c00:02, 121.44it/s]\n"}
+,{"stream_name":"stderr","time":1460.877084662,"data":"\rLoading weights:  40%|████      | 188/466 [00:01\u003c00:02, 122.41it/s]\rLoading weights:  45%|████▍     | 208/466 [00:01\u003c00:02, 121.44it/s]\rLoading weights:  50%|████▉     | 232/466 [00:02\u003c00:01, 131.94it/s]\rLoading weights:  53%|█████▎    | 246/466 [00:02\u003c00:01, 126.68it/s]\rLoading weights:  50%|████▉     | 232/466 [00:02\u003c00:01, 131.94it/s]\rLoading weights:  53%|█████▎    | 246/466 [00:02\u003c00:01, 126.68it/s]\n"}
+,{"stream_name":"stderr","time":1461.121534016,"data":"\rLoading weights:  50%|████▉     | 232/466 [00:02\u003c00:01, 131.94it/s]\rLoading weights:  53%|█████▎    | 246/466 [00:02\u003c00:01, 126.68it/s]\rLoading weights:  56%|█████▌    | 260/466 [00:02\u003c00:01, 125.95it/s]\rLoading weights:  56%|█████▌    | 260/466 [00:02\u003c00:01, 125.95it/s]\n"}
+,{"stream_name":"stderr","time":1461.329957424,"data":"\rLoading weights:  56%|█████▌    | 260/466 [00:02\u003c00:01, 125.95it/s]\rLoading weights:  60%|██████    | 280/466 [00:02\u003c00:01, 113.10it/s]\rLoading weights:  64%|██████▍   | 300/466 [00:02\u003c00:01, 126.96it/s]\rLoading weights:  60%|██████    | 280/466 [00:02\u003c00:01, 113.10it/s]\rLoading weights:  64%|██████▍   | 300/466 [00:02\u003c00:01, 126.96it/s]\n"}
+,{"stream_name":"stderr","time":1461.577651656,"data":"\rLoading weights:  60%|██████    | 280/466 [00:02\u003c00:01, 113.10it/s]\rLoading weights:  64%|██████▍   | 300/466 [00:02\u003c00:01, 126.96it/s]\rLoading weights:  67%|██████▋   | 314/466 [00:02\u003c00:01, 120.99it/s]\rLoading weights:  72%|███████▏  | 336/466 [00:02\u003c00:01, 128.23it/s]\rLoading weights:  67%|██████▋   | 314/466 [00:02\u003c00:01, 120.99it/s]\rLoading weights:  72%|███████▏  | 336/466 [00:02\u003c00:01, 128.23it/s]\n"}
+,{"stream_name":"stderr","time":1461.927962023,"data":"\rLoading weights:  67%|██████▋   | 314/466 [00:02\u003c00:01, 120.99it/s]\rLoading weights:  72%|███████▏  | 336/466 [00:02\u003c00:01, 128.23it/s]\rLoading weights:  77%|███████▋  | 360/466 [00:03\u003c00:00, 126.20it/s]\rLoading weights:  82%|████████▏ | 384/466 [00:03\u003c00:00, 138.55it/s]\rLoading weights:  77%|███████▋  | 360/466 [00:03\u003c00:00, 126.20it/s]\rLoading weights:  82%|████████▏ | 384/466 [00:03\u003c00:00, 138.55it/s]\n"}
+,{"stream_name":"stderr","time":1462.211860987,"data":"\rLoading weights:  77%|███████▋  | 360/466 [00:03\u003c00:00, 126.20it/s]\rLoading weights:  82%|████████▏ | 384/466 [00:03\u003c00:00, 138.55it/s]\rLoading weights:  86%|████████▌ | 399/466 [00:03\u003c00:00, 128.81it/s]\rLoading weights:  89%|████████▉ | 416/466 [00:03\u003c00:00, 111.73it/s]\rLoading weights:  86%|████████▌ | 399/466 [00:03\u003c00:00, 128.81it/s]\n"}
+,{"stream_name":"stderr","time":1462.414969389,"data":"\rLoading weights:  86%|████████▌ | 399/466 [00:03\u003c00:00, 128.81it/s]\rLoading weights:  94%|█████████▍| 440/466 [00:03\u003c00:00, 116.60it/s]\rLoading weights:  89%|████████▉ | 416/466 [00:03\u003c00:00, 111.73it/s]\rLoading weights:  94%|█████████▍| 440/466 [00:03\u003c00:00, 116.60it/s]\n"}
+,{"stream_name":"stderr","time":1462.513513599,"data":"\rLoading weights:  89%|████████▉ | 416/466 [00:03\u003c00:00, 111.73it/s]\rLoading weights:  94%|█████████▍| 440/466 [00:03\u003c00:00, 116.60it/s]\rLoading weights: 100%|█████████▉| 464/466 [00:03\u003c00:00, 137.60it/s]\rLoading weights: 100%|██████████| 466/466 [00:03\u003c00:00, 118.30it/s]\n"}
+,{"stream_name":"stderr","time":1462.715737274,"data":"\rLoading weights: 100%|█████████▉| 464/466 [00:03\u003c00:00, 137.60it/s]\rLoading weights: 100%|██████████| 466/466 [00:03\u003c00:00, 118.30it/s]\n"}
+,{"stream_name":"stderr","time":1462.715825818,"data":"\n"}
+,{"stream_name":"stderr","time":1462.715836374,"data":"\rLoading weights: 100%|█████████▉| 464/466 [00:03\u003c00:00, 137.60it/s]\rLoading weights: 100%|██████████| 466/466 [00:03\u003c00:00, 118.30it/s]\n"}
+,{"stream_name":"stderr","time":1462.939119074,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files:  48%|████▊     | 10/21 [00:00\u003c00:00, 83.24it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 119.94it/s]\n"}
+,{"stream_name":"stderr","time":1462.966615301,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files:  48%|████▊     | 10/21 [00:00\u003c00:00, 83.24it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 119.94it/s]\n"}
+,{"stream_name":"stderr","time":1462.966654091,"data":"\n"}
+,{"stream_name":"stderr","time":1462.966660205,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files:  48%|████▊     | 10/21 [00:00\u003c00:00, 83.24it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 119.94it/s]\n"}
+,{"stream_name":"stderr","time":1464.311583631,"data":"\rFetching 8 files:   0%|          | 0/8 [00:00\u003c?, ?it/s]\rFetching 8 files:   0%|          | 0/8 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":1464.436927614,"data":"\rFetching 8 files:   0%|          | 0/8 [00:00\u003c?, ?it/s]\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 24.46it/s]\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 24.38it/s]\n"}
+,{"stream_name":"stderr","time":1464.639120287,"data":"\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 24.46it/s]\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 24.38it/s]\n"}
+,{"stream_name":"stderr","time":1464.639163998,"data":"\n"}
+,{"stream_name":"stderr","time":1464.639167931,"data":"\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 24.46it/s]\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 24.38it/s]\n"}
+,{"stream_name":"stderr","time":1465.09087711,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files:  38%|███▊      | 8/21 [00:00\u003c00:00, 78.36it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 112.92it/s]\n"}
+,{"stream_name":"stderr","time":1465.107731036,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files:  38%|███▊      | 8/21 [00:00\u003c00:00, 78.36it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 112.92it/s]\n"}
+,{"stream_name":"stderr","time":1465.107805999,"data":"\n"}
+,{"stream_name":"stderr","time":1465.107815844,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files:  38%|███▊      | 8/21 [00:00\u003c00:00, 78.36it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 112.92it/s]\n"}
+,{"stream_name":"stderr","time":1465.477522279,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files:  21%|██        | 9/43 [00:00\u003c00:00, 80.75it/s]\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files:  21%|██        | 9/43 [00:00\u003c00:00, 80.75it/s]\n"}
+,{"stream_name":"stderr","time":1465.691310879,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files:  21%|██        | 9/43 [00:00\u003c00:00, 80.75it/s]\rFetching 43 files:  47%|████▋     | 20/43 [00:00\u003c00:00, 96.00it/s]\rFetching 43 files:  74%|███████▍  | 32/43 [00:00\u003c00:00, 102.24it/s]\rFetching 43 files:  47%|████▋     | 20/43 [00:00\u003c00:00, 96.00it/s]\rFetching 43 files:  74%|███████▍  | 32/43 [00:00\u003c00:00, 102.24it/s]\n"}
+,{"stream_name":"stderr","time":1471.987659142,"data":"\rFetching 43 files:  47%|████▋     | 20/43 [00:00\u003c00:00, 96.00it/s]\rFetching 43 files:  74%|███████▍  | 32/43 [00:00\u003c00:00, 102.24it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:06\u003c00:00,  4.25it/s] \rFetching 43 files: 100%|██████████| 43/43 [00:06\u003c00:00,  6.41it/s]\n"}
+,{"stream_name":"stderr","time":1472.189886826,"data":"\rFetching 43 files: 100%|██████████| 43/43 [00:06\u003c00:00,  4.25it/s] \rFetching 43 files: 100%|██████████| 43/43 [00:06\u003c00:00,  6.41it/s]\n"}
+,{"stream_name":"stderr","time":1472.189941718,"data":"\n"}
+,{"stream_name":"stderr","time":1472.189945558,"data":"\rFetching 43 files: 100%|██████████| 43/43 [00:06\u003c00:00,  4.25it/s] \rFetching 43 files: 100%|██████████| 43/43 [00:06\u003c00:00,  6.41it/s]\n"}
+,{"stream_name":"stderr","time":1477.015108571,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1218.60it/s]\n"}
+,{"stream_name":"stderr","time":1477.049847674,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1401.83it/s]\n"}
+,{"stream_name":"stderr","time":1477.183394704,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1114.14it/s]\n"}
+,{"stream_name":"stderr","time":1477.200666014,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1218.60it/s]\n"}
+,{"stream_name":"stderr","time":1477.200702172,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1401.83it/s]\n"}
+,{"stream_name":"stderr","time":1477.200708639,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1114.14it/s]\n"}
+,{"stream_name":"stderr","time":1477.200714408,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":1477.200719191,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1218.60it/s]\n"}
+,{"stream_name":"stderr","time":1477.200723794,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1401.83it/s]\n"}
+,{"stream_name":"stderr","time":1477.200728405,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1114.14it/s]\n"}
+,{"stream_name":"stderr","time":1477.223919589,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1193.19it/s]\n"}
+,{"stream_name":"stderr","time":1477.362090831,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1219.63it/s]\n"}
+,{"stream_name":"stderr","time":1477.398442246,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1337.84it/s]\n"}
+,{"stream_name":"stderr","time":1477.426161331,"data":"\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1193.19it/s]\n"}
+,{"stream_name":"stderr","time":1477.426190874,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1219.63it/s]\n"}
+,{"stream_name":"stderr","time":1477.426196916,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1337.84it/s]\n"}
+,{"stream_name":"stderr","time":1477.426201858,"data":"\n"}
+,{"stream_name":"stderr","time":1477.426207281,"data":"\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1193.19it/s]\n"}
+,{"stream_name":"stderr","time":1477.42622782,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1219.63it/s]\n"}
+,{"stream_name":"stderr","time":1477.426230968,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1337.84it/s]\n"}
+,{"stream_name":"stderr","time":1477.549535025,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1180.31it/s]\n"}
+,{"stream_name":"stderr","time":1477.585124366,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1379.27it/s]\n"}
+,{"stream_name":"stderr","time":1477.734634215,"data":"\rFetching 7 files:   0%|          | 0/7 [00:00\u003c?, ?it/s]\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1180.31it/s]\n"}
+,{"stream_name":"stderr","time":1477.734668987,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1379.27it/s]\n"}
+,{"stream_name":"stderr","time":1477.734675235,"data":"\rFetching 7 files:   0%|          | 0/7 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":1477.73467961,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 1180.31it/s]\n"}
+,{"stream_name":"stderr","time":1477.73468421,"data":"\rFetching 43 files:   0%|          | 0/43 [00:00\u003c?, ?it/s]\rFetching 43 files: 100%|██████████| 43/43 [00:00\u003c00:00, 1379.27it/s]\n"}
+,{"stream_name":"stderr","time":1478.05890772,"data":"\rFetching 7 files:   0%|          | 0/7 [00:00\u003c?, ?it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00, 20.25it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00, 20.18it/s]\n"}
+,{"stream_name":"stderr","time":1478.260572009,"data":"\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00, 20.25it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00, 20.18it/s]\n"}
+,{"stream_name":"stderr","time":1478.260599673,"data":"\n"}
+,{"stream_name":"stderr","time":1478.260604484,"data":"\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00, 20.25it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00, 20.18it/s]\n"}
+,{"stream_name":"stderr","time":1937.155393101,"data":"[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.\n"}
+,{"stream_name":"stderr","time":1937.156118036,"data":"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GraniteMoeHybridForCausalLM.forward`. Use `cache` instead.\n"}
+,{"stream_name":"stderr","time":1937.156147943,"data":"  output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1937.361938867,"data":"[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.\n"}
+,{"stream_name":"stderr","time":1937.361964267,"data":"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GraniteMoeHybridForCausalLM.forward`. Use `cache` instead.\n"}
+,{"stream_name":"stderr","time":1937.361969801,"data":"  output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1937.361986886,"data":"\n"}
+,{"stream_name":"stderr","time":1937.361991131,"data":"[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.\n"}
+,{"stream_name":"stderr","time":1937.361995047,"data":"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GraniteMoeHybridForCausalLM.forward`. Use `cache` instead.\n"}
+,{"stream_name":"stderr","time":1937.361999055,"data":"  output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stdout","time":1938.194025101,"data":"[GPU0 PyTorch Eager Parity Guard] L=256+1 PASS: kl_prefill=0.00e+00, kl_step1=3.65e-08\n"}
+,{"stream_name":"stdout","time":1938.396441231,"data":"[GPU0 PyTorch Eager Parity Guard] L=256+1 PASS: kl_prefill=0.00e+00, kl_step1=3.65e-08\n"}
+,{"stream_name":"stderr","time":1938.974887114,"data":"Process SpawnProcess-1:\n"}
+,{"stream_name":"stderr","time":1938.979653478,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1938.983073798,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313, in _bootstrap\n"}
+,{"stream_name":"stderr","time":1938.98312273,"data":"    self.run()\n"}
+,{"stream_name":"stderr","time":1938.983127757,"data":"    ~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":1938.983131713,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108, in run\n"}
+,{"stream_name":"stderr","time":1938.983144233,"data":"    self._target(*self._args, **self._kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983148258,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1938.98315209,"data":"  File \"/kaggle/working/run_exp.py\", line 2043, in run_r3c_model_worker\n"}
+,{"stream_name":"stderr","time":1938.983156091,"data":"    pt_ref_30 = run_pytorch_eager_30p_reference(\n"}
+,{"stream_name":"stderr","time":1938.983160068,"data":"        gpu_id=gpu_id, model_id=model_id, family=family, bmarks_6task=bmarks_6task, max_model_len=eff_max_model_len,\n"}
+,{"stream_name":"stderr","time":1938.983166067,"data":"    )\n"}
+,{"stream_name":"stderr","time":1938.98317475,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n"}
+,{"stream_name":"stderr","time":1938.983177851,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983180518,"data":"  File \"/kaggle/working/run_exp.py\", line 1841, in run_pytorch_eager_30p_reference\n"}
+,{"stream_name":"stderr","time":1938.983183401,"data":"    out = mdl(**kw_f)\n"}
+,{"stream_name":"stderr","time":1938.983185994,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":1938.983188971,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983191634,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1938.98319431,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":1938.983197166,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983199945,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1081, in wrapper\n"}
+,{"stream_name":"stderr","time":1938.98320271,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983205254,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n"}
+,{"stream_name":"stderr","time":1938.983208142,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983222155,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py\", line 1371, in forward\n"}
+,{"stream_name":"stderr","time":1938.983225458,"data":"    outputs = self.model(\n"}
+,{"stream_name":"stderr","time":1938.983227918,"data":"        input_ids=input_ids,\n"}
+,{"stream_name":"stderr","time":1938.983230472,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1938.983233568,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":1938.983236052,"data":"    )\n"}
+,{"stream_name":"stderr","time":1938.983238657,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":1938.98324142,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983243966,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1938.98324655,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":1938.983249502,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983253057,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1227, in wrapper\n"}
+,{"stream_name":"stderr","time":1938.983255778,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983258858,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py\", line 362, in wrapper\n"}
+,{"stream_name":"stderr","time":1938.983261725,"data":"    outputs = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.98326424,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n"}
+,{"stream_name":"stderr","time":1938.983266965,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983269487,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py\", line 1231, in forward\n"}
+,{"stream_name":"stderr","time":1938.983272289,"data":"    hidden_states = decoder_layer(\n"}
+,{"stream_name":"stderr","time":1938.983274811,"data":"        hidden_states,\n"}
+,{"stream_name":"stderr","time":1938.9832773,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1938.983279894,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":1938.983282451,"data":"    )\n"}
+,{"stream_name":"stderr","time":1938.983284913,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":1938.983287575,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983290088,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1938.983292673,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":1938.983295457,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983297969,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 124, in forward_with_checkpointing\n"}
+,{"stream_name":"stderr","time":1938.983300653,"data":"    return forward(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.98330317,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n"}
+,{"stream_name":"stderr","time":1938.983308617,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983311258,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py\", line 1105, in forward\n"}
+,{"stream_name":"stderr","time":1938.983313983,"data":"    hidden_states, _ = self.self_attn(\n"}
+,{"stream_name":"stderr","time":1938.983316477,"data":"                       ~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":1938.983318968,"data":"        hidden_states=hidden_states,\n"}
+,{"stream_name":"stderr","time":1938.983321474,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1938.98332399,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1938.983326543,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":1938.983329025,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1938.983331489,"data":"    )\n"}
+,{"stream_name":"stderr","time":1938.983333903,"data":"    ^\n"}
+,{"stream_name":"stderr","time":1938.983336351,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":1938.983339104,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983341639,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1938.98334418,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":1938.983346826,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983349741,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py\", line 616, in new_forward\n"}
+,{"stream_name":"stderr","time":1938.98335241,"data":"    return orig_forward(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983354961,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n"}
+,{"stream_name":"stderr","time":1938.983357612,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1938.983360129,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py\", line 177, in forward\n"}
+,{"stream_name":"stderr","time":1938.983362853,"data":"    attn_output, attn_weights = attention_interface(\n"}
+,{"stream_name":"stderr","time":1938.983365383,"data":"                                ~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":1938.983367925,"data":"        self,\n"}
+,{"stream_name":"stderr","time":1938.9833704,"data":"        ^^^^^\n"}
+,{"stream_name":"stderr","time":1938.98337285,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1938.983375375,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":1938.983377817,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1938.983380258,"data":"    )\n"}
+,{"stream_name":"stderr","time":1938.983382653,"data":"    ^\n"}
+,{"stream_name":"stderr","time":1938.983385114,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py\", line 183, in sdpa_attention_forward\n"}
+,{"stream_name":"stderr","time":1938.983387919,"data":"    attn_output = torch.nn.functional.scaled_dot_product_attention(\n"}
+,{"stream_name":"stderr","time":1938.983390652,"data":"        query,\n"}
+,{"stream_name":"stderr","time":1938.98339311,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1938.983398401,"data":"        **sdpa_kwargs,\n"}
+,{"stream_name":"stderr","time":1938.983401,"data":"    )\n"}
+,{"stream_name":"stderr","time":1938.983405112,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.09 GiB. GPU 0 has a total capacity of 14.56 GiB of which 376.81 MiB is free. Including non-PyTorch memory, this process has 14.19 GiB memory in use. Of the allocated memory 12.68 GiB is allocated by PyTorch, and 87.73 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":1939.177996124,"data":"Process SpawnProcess-1:\n"}
+,{"stream_name":"stderr","time":1939.178040959,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1939.178045087,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313, in _bootstrap\n"}
+,{"stream_name":"stderr","time":1939.178048132,"data":"    self.run()\n"}
+,{"stream_name":"stderr","time":1939.178050707,"data":"    ~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":1939.17805319,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108, in run\n"}
+,{"stream_name":"stderr","time":1939.178055948,"data":"    self._target(*self._args, **self._kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178058487,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178060997,"data":"  File \"/kaggle/working/run_exp.py\", line 2043, in run_r3c_model_worker\n"}
+,{"stream_name":"stderr","time":1939.178064055,"data":"    pt_ref_30 = run_pytorch_eager_30p_reference(\n"}
+,{"stream_name":"stderr","time":1939.178066752,"data":"        gpu_id=gpu_id, model_id=model_id, family=family, bmarks_6task=bmarks_6task, max_model_len=eff_max_model_len,\n"}
+,{"stream_name":"stderr","time":1939.17806949,"data":"    )\n"}
+,{"stream_name":"stderr","time":1939.178072341,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n"}
+,{"stream_name":"stderr","time":1939.178075171,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178077677,"data":"  File \"/kaggle/working/run_exp.py\", line 1841, in run_pytorch_eager_30p_reference\n"}
+,{"stream_name":"stderr","time":1939.178080362,"data":"    out = mdl(**kw_f)\n"}
+,{"stream_name":"stderr","time":1939.178082916,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":1939.178085684,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178088203,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178090711,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":1939.178093439,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178095952,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1081, in wrapper\n"}
+,{"stream_name":"stderr","time":1939.178098607,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.17810111,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n"}
+,{"stream_name":"stderr","time":1939.178103879,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178106434,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py\", line 1371, in forward\n"}
+,{"stream_name":"stderr","time":1939.178120365,"data":"    outputs = self.model(\n"}
+,{"stream_name":"stderr","time":1939.178123042,"data":"        input_ids=input_ids,\n"}
+,{"stream_name":"stderr","time":1939.178132832,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1939.178136081,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":1939.178138554,"data":"    )\n"}
+,{"stream_name":"stderr","time":1939.178141001,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":1939.178143704,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178146177,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178148676,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":1939.178151349,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178155087,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1227, in wrapper\n"}
+,{"stream_name":"stderr","time":1939.178157805,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178160297,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py\", line 362, in wrapper\n"}
+,{"stream_name":"stderr","time":1939.178162937,"data":"    outputs = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178165512,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n"}
+,{"stream_name":"stderr","time":1939.178168167,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178170699,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py\", line 1231, in forward\n"}
+,{"stream_name":"stderr","time":1939.178173433,"data":"    hidden_states = decoder_layer(\n"}
+,{"stream_name":"stderr","time":1939.178176114,"data":"        hidden_states,\n"}
+,{"stream_name":"stderr","time":1939.178178581,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1939.178181138,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":1939.178183592,"data":"    )\n"}
+,{"stream_name":"stderr","time":1939.178186106,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":1939.178188769,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178191252,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178193751,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":1939.178196472,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.17819896,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 124, in forward_with_checkpointing\n"}
+,{"stream_name":"stderr","time":1939.178201642,"data":"    return forward(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178204149,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n"}
+,{"stream_name":"stderr","time":1939.178206802,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178212101,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py\", line 1105, in forward\n"}
+,{"stream_name":"stderr","time":1939.178214924,"data":"    hidden_states, _ = self.self_attn(\n"}
+,{"stream_name":"stderr","time":1939.178217407,"data":"                       ~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":1939.178219901,"data":"        hidden_states=hidden_states,\n"}
+,{"stream_name":"stderr","time":1939.178222355,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178224834,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1939.178227367,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":1939.178229817,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.17823226,"data":"    )\n"}
+,{"stream_name":"stderr","time":1939.178234657,"data":"    ^\n"}
+,{"stream_name":"stderr","time":1939.178237082,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":1939.178239725,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178242251,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.17824477,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":1939.178247384,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.1782502,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py\", line 616, in new_forward\n"}
+,{"stream_name":"stderr","time":1939.178252889,"data":"    return orig_forward(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178255418,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n"}
+,{"stream_name":"stderr","time":1939.178258076,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178260612,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py\", line 177, in forward\n"}
+,{"stream_name":"stderr","time":1939.178263311,"data":"    attn_output, attn_weights = attention_interface(\n"}
+,{"stream_name":"stderr","time":1939.17826582,"data":"                                ~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":1939.178268421,"data":"        self,\n"}
+,{"stream_name":"stderr","time":1939.178270889,"data":"        ^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178273334,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1939.178275838,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":1939.178278262,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178280684,"data":"    )\n"}
+,{"stream_name":"stderr","time":1939.178283087,"data":"    ^\n"}
+,{"stream_name":"stderr","time":1939.178285538,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py\", line 183, in sdpa_attention_forward\n"}
+,{"stream_name":"stderr","time":1939.178288324,"data":"    attn_output = torch.nn.functional.scaled_dot_product_attention(\n"}
+,{"stream_name":"stderr","time":1939.178290873,"data":"        query,\n"}
+,{"stream_name":"stderr","time":1939.178293299,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1939.178295793,"data":"        **sdpa_kwargs,\n"}
+,{"stream_name":"stderr","time":1939.178298244,"data":"    )\n"}
+,{"stream_name":"stderr","time":1939.178303243,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.09 GiB. GPU 0 has a total capacity of 14.56 GiB of which 376.81 MiB is free. Including non-PyTorch memory, this process has 14.19 GiB memory in use. Of the allocated memory 12.68 GiB is allocated by PyTorch, and 87.73 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":1939.17830729,"data":"\n"}
+,{"stream_name":"stderr","time":1939.17830968,"data":"Process SpawnProcess-1:\n"}
+,{"stream_name":"stderr","time":1939.178312191,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1939.178314716,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313, in _bootstrap\n"}
+,{"stream_name":"stderr","time":1939.178317342,"data":"    self.run()\n"}
+,{"stream_name":"stderr","time":1939.178319764,"data":"    ~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":1939.178322232,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108, in run\n"}
+,{"stream_name":"stderr","time":1939.178324839,"data":"    self._target(*self._args, **self._kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178327356,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178329921,"data":"  File \"/kaggle/working/run_exp.py\", line 2043, in run_r3c_model_worker\n"}
+,{"stream_name":"stderr","time":1939.178332504,"data":"    pt_ref_30 = run_pytorch_eager_30p_reference(\n"}
+,{"stream_name":"stderr","time":1939.178335052,"data":"        gpu_id=gpu_id, model_id=model_id, family=family, bmarks_6task=bmarks_6task, max_model_len=eff_max_model_len,\n"}
+,{"stream_name":"stderr","time":1939.178337706,"data":"    )\n"}
+,{"stream_name":"stderr","time":1939.178340502,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n"}
+,{"stream_name":"stderr","time":1939.178343216,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178345727,"data":"  File \"/kaggle/working/run_exp.py\", line 1841, in run_pytorch_eager_30p_reference\n"}
+,{"stream_name":"stderr","time":1939.178348327,"data":"    out = mdl(**kw_f)\n"}
+,{"stream_name":"stderr","time":1939.178350785,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":1939.178353447,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178355949,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178358439,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":1939.178361066,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178363594,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1081, in wrapper\n"}
+,{"stream_name":"stderr","time":1939.178366428,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178368924,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n"}
+,{"stream_name":"stderr","time":1939.178371579,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178374085,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py\", line 1371, in forward\n"}
+,{"stream_name":"stderr","time":1939.178380239,"data":"    outputs = self.model(\n"}
+,{"stream_name":"stderr","time":1939.1783828,"data":"        input_ids=input_ids,\n"}
+,{"stream_name":"stderr","time":1939.178385289,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1939.178387811,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":1939.178390253,"data":"    )\n"}
+,{"stream_name":"stderr","time":1939.178392679,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":1939.178395351,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178397843,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178400398,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":1939.178403012,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178405501,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1227, in wrapper\n"}
+,{"stream_name":"stderr","time":1939.178408121,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178410614,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py\", line 362, in wrapper\n"}
+,{"stream_name":"stderr","time":1939.178415616,"data":"    outputs = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178418267,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n"}
+,{"stream_name":"stderr","time":1939.178420943,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178424682,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py\", line 1231, in forward\n"}
+,{"stream_name":"stderr","time":1939.178427693,"data":"    hidden_states = decoder_layer(\n"}
+,{"stream_name":"stderr","time":1939.178430201,"data":"        hidden_states,\n"}
+,{"stream_name":"stderr","time":1939.178433056,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1939.178435923,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":1939.1784386,"data":"    )\n"}
+,{"stream_name":"stderr","time":1939.178441107,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":1939.178443813,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178446377,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178448931,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":1939.178451655,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178454238,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 124, in forward_with_checkpointing\n"}
+,{"stream_name":"stderr","time":1939.178457007,"data":"    return forward(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178459514,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n"}
+,{"stream_name":"stderr","time":1939.178462169,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178466975,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py\", line 1105, in forward\n"}
+,{"stream_name":"stderr","time":1939.178469779,"data":"    hidden_states, _ = self.self_attn(\n"}
+,{"stream_name":"stderr","time":1939.178473289,"data":"                       ~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":1939.178475797,"data":"        hidden_states=hidden_states,\n"}
+,{"stream_name":"stderr","time":1939.178478764,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178481334,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1939.178483852,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":1939.178486309,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.17848882,"data":"    )\n"}
+,{"stream_name":"stderr","time":1939.178491227,"data":"    ^\n"}
+,{"stream_name":"stderr","time":1939.178493718,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":1939.178496364,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178498832,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178501409,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":1939.1785042,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178506707,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py\", line 616, in new_forward\n"}
+,{"stream_name":"stderr","time":1939.178509352,"data":"    return orig_forward(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178511962,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n"}
+,{"stream_name":"stderr","time":1939.178514657,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1939.178517181,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py\", line 177, in forward\n"}
+,{"stream_name":"stderr","time":1939.178519867,"data":"    attn_output, attn_weights = attention_interface(\n"}
+,{"stream_name":"stderr","time":1939.178522437,"data":"                                ~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":1939.178524978,"data":"        self,\n"}
+,{"stream_name":"stderr","time":1939.17852742,"data":"        ^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178529857,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1939.178532377,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":1939.178535073,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1939.178537547,"data":"    )\n"}
+,{"stream_name":"stderr","time":1939.178539947,"data":"    ^\n"}
+,{"stream_name":"stderr","time":1939.178542479,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py\", line 183, in sdpa_attention_forward\n"}
+,{"stream_name":"stderr","time":1939.17854521,"data":"    attn_output = torch.nn.functional.scaled_dot_product_attention(\n"}
+,{"stream_name":"stderr","time":1939.178547837,"data":"        query,\n"}
+,{"stream_name":"stderr","time":1939.17855025,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1939.178552747,"data":"        **sdpa_kwargs,\n"}
+,{"stream_name":"stderr","time":1939.178555208,"data":"    )\n"}
+,{"stream_name":"stderr","time":1939.178560583,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.09 GiB. GPU 0 has a total capacity of 14.56 GiB of which 376.81 MiB is free. Including non-PyTorch memory, this process has 14.19 GiB memory in use. Of the allocated memory 12.68 GiB is allocated by PyTorch, and 87.73 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":1940.684349561,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1940.684687237,"data":"  File \"/kaggle/working/run_exp.py\", line 2347, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1940.684707688,"data":"    main()\n"}
+,{"stream_name":"stderr","time":1940.684711595,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":1940.684714423,"data":"  File \"/kaggle/working/run_exp.py\", line 2342, in main\n"}
+,{"stream_name":"stderr","time":1940.684717365,"data":"    raise RuntimeError(f\"R3C worker failed: gpu0={p0.exitcode}, gpu1={p1.exitcode}\")\n"}
+,{"stream_name":"stderr","time":1940.68472024,"data":"RuntimeError: R3C worker failed: gpu0=1, gpu1=0\n"}
+,{"stream_name":"stderr","time":1940.886967433,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1940.887003663,"data":"  File \"/kaggle/working/run_exp.py\", line 2347, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1940.887009856,"data":"    main()\n"}
+,{"stream_name":"stderr","time":1940.887014063,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":1940.887017593,"data":"  File \"/kaggle/working/run_exp.py\", line 2342, in main\n"}
+,{"stream_name":"stderr","time":1940.887021437,"data":"    raise RuntimeError(f\"R3C worker failed: gpu0={p0.exitcode}, gpu1={p1.exitcode}\")\n"}
+,{"stream_name":"stderr","time":1940.887025331,"data":"RuntimeError: R3C worker failed: gpu0=1, gpu1=0\n"}
+,{"stream_name":"stderr","time":1940.887029031,"data":"\n"}
+,{"stream_name":"stderr","time":1940.887032468,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1940.887036082,"data":"  File \"/kaggle/working/run_exp.py\", line 2347, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1940.88704196,"data":"    main()\n"}
+,{"stream_name":"stderr","time":1940.88705039,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":1940.887052788,"data":"  File \"/kaggle/working/run_exp.py\", line 2342, in main\n"}
+,{"stream_name":"stderr","time":1940.887055361,"data":"    raise RuntimeError(f\"R3C worker failed: gpu0={p0.exitcode}, gpu1={p1.exitcode}\")\n"}
+,{"stream_name":"stderr","time":1940.887057896,"data":"RuntimeError: R3C worker failed: gpu0=1, gpu1=0\n"}
+,{"stream_name":"stderr","time":1943.642301369,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1943.643176141,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1943.643192908,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":1943.643199834,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1943.643205103,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":1943.643225067,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":1943.643229882,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1943.643234112,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":1943.64323937,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":1943.643243268,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":1943.643247097,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":1943.643251008,"data":"Exception encountered at \"In [2]\":\n"}
+,{"stream_name":"stderr","time":1943.643255308,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":1943.643259234,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":1943.643263072,"data":"/tmp/ipykernel_23/1161265073.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":1943.643268869,"data":"      4 rc = subprocess.call([sys.executable, \"-u\", \"/kaggle/working/run_exp.py\"])\n"}
+,{"stream_name":"stderr","time":1943.643277131,"data":"      5 if rc != 0:\n"}
+,{"stream_name":"stderr","time":1943.643279805,"data":"----\u003e 6     raise RuntimeError(f\"Experiment exited with code {rc}\")\n"}
+,{"stream_name":"stderr","time":1943.643282522,"data":"\n"}
+,{"stream_name":"stderr","time":1943.643284967,"data":"RuntimeError: Experiment exited with code 1\n"}
+,{"stream_name":"stderr","time":1943.643287505,"data":"\n"}
+,{"stream_name":"stderr","time":1946.313909564,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1946.313964246,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1946.477324048,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1946.477351624,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1947.355481848,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1947.443052409,"data":"[NbConvertApp] Writing 137704 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1950.222104808,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1950.901034369,"data":"[NbConvertApp] Writing 525925 bytes to __results__.html\n"}
+]

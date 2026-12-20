@@ -1,0 +1,4657 @@
+{
+  "total_elapsed_sec": 332.2,
+  "models": {
+    "ibm-granite/granite-4.0-h-1b": {
+      "c_len": 2736,
+      "n_blks": 171,
+      "hdr_blks": {
+        "0": [
+          2,
+          3
+        ],
+        "1": [
+          21
+        ],
+        "2": [
+          45
+        ],
+        "3": [
+          59
+        ],
+        "4": [
+          73
+        ],
+        "5": [
+          95
+        ],
+        "6": [
+          113
+        ],
+        "7": [
+          126
+        ],
+        "8": [
+          143,
+          144
+        ],
+        "9": [
+          155,
+          156
+        ]
+      },
+      "elapsed_sec": 294.0,
+      "arms": {
+        "A0_Full_Dense_Oracle": {
+          "arm": "A0_Full_Dense_Oracle",
+          "overall_hits": 22,
+          "overall_acc_pct": 91.67,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 10,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": null,
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1852<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": true,
+              "hdr": true,
+              "out": "1845<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": true,
+              "hdr": true,
+              "out": "1852<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": true,
+              "hdr": true,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1873<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": true,
+              "hdr": true,
+              "out": "1873<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": true,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": true,
+              "hdr": true,
+              "out": "1845<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": true,
+              "hdr": true,
+              "out": "1852<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": true,
+              "hdr": true,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": true,
+              "hdr": true,
+              "out": "1866<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": true,
+              "hdr": true,
+              "out": "1873<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            }
+          ]
+        },
+        "A1_R4v3_INT8_Strat_wh4": {
+          "arm": "A1_R4v3_INT8_Strat_wh4",
+          "overall_hits": 13,
+          "overall_acc_pct": 54.17,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 1,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 0.667,
+          "sel_blk_q25_q50_q75_mean": [
+            12.4,
+            50.7,
+            107.4
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": false,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": true,
+              "hdr": true,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": false,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": false,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": false,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            }
+          ]
+        },
+        "A2_Oracle_Header_wh32": {
+          "arm": "A2_Oracle_Header_wh32",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            9.8,
+            44.9,
+            95.0
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            }
+          ]
+        },
+        "A3a_ExactKV_MaxPool_L15_25": {
+          "arm": "A3a_ExactKV_MaxPool_L15_25",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            26.8,
+            74.1,
+            121.0
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            }
+          ]
+        },
+        "A3b_ExactKV_SumPool_L15_25": {
+          "arm": "A3b_ExactKV_SumPool_L15_25",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            23.8,
+            75.2,
+            119.6
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            }
+          ]
+        },
+        "A4_WarmL5_ExactKV_MaxOnly": {
+          "arm": "A4_WarmL5_ExactKV_MaxOnly",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            8.2,
+            41.9,
+            88.9
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            }
+          ]
+        },
+        "A5a_WarmL5_L15_25_Max_TopK": {
+          "arm": "A5a_WarmL5_L15_25_Max_TopK",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            9.6,
+            48.7,
+            112.4
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            }
+          ]
+        },
+        "A5b_WarmL5_L15_25_Max_Strat": {
+          "arm": "A5b_WarmL5_L15_25_Max_Strat",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            11.7,
+            59.5,
+            121.5
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            }
+          ]
+        },
+        "A6_INT8_L5_15_25_ZDetrend": {
+          "arm": "A6_INT8_L5_15_25_ZDetrend",
+          "overall_hits": 14,
+          "overall_acc_pct": 58.33,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 2,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 0.5,
+          "sel_blk_q25_q50_q75_mean": [
+            45.5,
+            91.5,
+            129.4
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": false,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": true,
+              "hdr": true,
+              "out": "1852<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": true,
+              "hdr": true,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": false,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": false,
+              "out": "1852<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": false,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": false,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": false,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            }
+          ]
+        },
+        "A7a_Oracle_KV_Refresh": {
+          "arm": "A7a_Oracle_KV_Refresh",
+          "overall_hits": 23,
+          "overall_acc_pct": 95.83,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 11,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            9.8,
+            44.9,
+            95.0
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": true,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1849<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": true,
+              "hdr": true,
+              "out": "1852<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": true,
+              "hdr": true,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": true,
+              "hdr": true,
+              "out": "1866<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": true,
+              "hdr": true,
+              "out": "1873<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": true,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": true,
+              "hdr": true,
+              "out": "1845<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": true,
+              "hdr": true,
+              "out": "1852<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": true,
+              "hdr": true,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": true,
+              "hdr": true,
+              "out": "1866<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": true,
+              "hdr": true,
+              "out": "1873<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            }
+          ]
+        },
+        "A7b_Oracle_PeriodicAnchors": {
+          "arm": "A7b_Oracle_PeriodicAnchors",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            18.2,
+            51.4,
+            104.1
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1838<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1859<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824<|fim_prefix|><|fim_suffix|>"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831<|fim_prefix|><|fim_suffix|>"
+            }
+          ]
+        }
+      }
+    },
+    "ibm-granite/granite-4.0-h-micro": {
+      "c_len": 2736,
+      "n_blks": 171,
+      "hdr_blks": {
+        "0": [
+          2,
+          3
+        ],
+        "1": [
+          21
+        ],
+        "2": [
+          45
+        ],
+        "3": [
+          59
+        ],
+        "4": [
+          73
+        ],
+        "5": [
+          95
+        ],
+        "6": [
+          113
+        ],
+        "7": [
+          126
+        ],
+        "8": [
+          143,
+          144
+        ],
+        "9": [
+          155,
+          156
+        ]
+      },
+      "elapsed_sec": 322.9,
+      "arms": {
+        "A0_Full_Dense_Oracle": {
+          "arm": "A0_Full_Dense_Oracle",
+          "overall_hits": 18,
+          "overall_acc_pct": 75.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 6,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": null,
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question  2"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 2:"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 3:"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 4:"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 5:"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1838Question  6"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": true,
+              "hdr": true,
+              "out": "1852QuestionQuestion"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": true,
+              "hdr": true,
+              "out": "1859Question 8"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": true,
+              "hdr": true,
+              "out": "1866Question 10"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": true,
+              "hdr": true,
+              "out": "1873Question 10:"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question  11"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 12:"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 13:"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 14:"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 15:"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1838Question 16:"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 17:"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": true,
+              "hdr": true,
+              "out": "1859Question 18"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1859"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": true,
+              "hdr": true,
+              "out": "1873Question 20:"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question  22"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 22:"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 24:"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 25:"
+            }
+          ]
+        },
+        "A1_R4v3_INT8_Strat_wh4": {
+          "arm": "A1_R4v3_INT8_Strat_wh4",
+          "overall_hits": 9,
+          "overall_acc_pct": 37.5,
+          "doc0_3_hits": 9,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 0.583,
+          "sel_blk_q25_q50_q75_mean": [
+            7.8,
+            32.3,
+            82.9
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 2:"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 2:"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 3:"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 4:"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": false,
+              "out": "1824Question 5"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 6"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 7"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 8"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": false,
+              "out": "1824Question 9"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": false,
+              "out": "1824Question 10:"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": false,
+              "hdr": true,
+              "out": "The exact 4-digit Charter Year l"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 12"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 13"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": false,
+              "hdr": true,
+              "out": "The exact 4-digit Charter Year l"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": false,
+              "out": "1824Question 15"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 16"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 17"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 18"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 19"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": false,
+              "out": "1824Question 20"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": false,
+              "hdr": true,
+              "out": "The exact 4-digit Charter Year l"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 22"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 23"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 24:"
+            }
+          ]
+        },
+        "A2_Oracle_Header_wh32": {
+          "arm": "A2_Oracle_Header_wh32",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            7.5,
+            22.0,
+            64.3
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 2:"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 2"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 3"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 4:"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 5"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 6"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1817Question 7"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1817Question 8"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1810Question 9:"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 10"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 11:"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 12"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 13"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 14:"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 15"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 16"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1817Question 17"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1817Question 18"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 19"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 20"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 21:"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 22"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 23"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 24:"
+            }
+          ]
+        },
+        "A3a_ExactKV_MaxPool_L15_25": {
+          "arm": "A3a_ExactKV_MaxPool_L15_25",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            9.4,
+            36.4,
+            72.6
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 2:"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question:\nIn"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 3"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 4:"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 5"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 6"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 7:"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 8"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 9:"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 10:"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 11:"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 12"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 13"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 14:"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 15"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 16"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 17:"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 18:"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 19:"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 20"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 21:"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 22"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 23"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 24"
+            }
+          ]
+        },
+        "A3b_ExactKV_SumPool_L15_25": {
+          "arm": "A3b_ExactKV_SumPool_L15_25",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            8.5,
+            35.9,
+            71.8
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 2:"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question:\nIn"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 3"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 4:"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 5"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 6"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 7:"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 8"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 9:"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824QuestionWhat is"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 11:"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 12"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 13"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 14"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 15"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 16"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 17:"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 18:"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 19:"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 20"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 21:"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 22"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 23"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 24"
+            }
+          ]
+        },
+        "A4_WarmL5_ExactKV_MaxOnly": {
+          "arm": "A4_WarmL5_ExactKV_MaxOnly",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            16.8,
+            54.9,
+            99.9
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 2:"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question:\nIn"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 3"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 4:"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 5"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 6:"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 7:"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 8"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 9"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824QuestionWhat is"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 11:"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 12"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 13"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 14:"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 15"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 16"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 17:"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 18:"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 19"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 20:"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 21:"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 22"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 23"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 24:"
+            }
+          ]
+        },
+        "A5a_WarmL5_L15_25_Max_TopK": {
+          "arm": "A5a_WarmL5_L15_25_Max_TopK",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            13.1,
+            45.3,
+            77.1
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 2:"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question:\nIn"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 3"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 4:"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 5"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 6"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 7:"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 8:"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 9:"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824QuestionWhat is"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question  11"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 12"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 13"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 14:"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 15"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 16"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 17:"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 18:"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 19:"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 20:"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question  22"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Answer with the "
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 23"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 24:"
+            }
+          ]
+        },
+        "A5b_WarmL5_L15_25_Max_Strat": {
+          "arm": "A5b_WarmL5_L15_25_Max_Strat",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            16.0,
+            56.3,
+            97.5
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 2:"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question:\nIn"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 3:"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 4:"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 5"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 6:"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 7:"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 8 Answer"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 9:"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824QuestionWhat is"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 11:"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question:\nIn"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 13"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 14:"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824QuestionWhat is"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 16:"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 17:"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 18:"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 19"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 20:"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 22:"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question:\nIn"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 23:"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 24:"
+            }
+          ]
+        },
+        "A6_INT8_L5_15_25_ZDetrend": {
+          "arm": "A6_INT8_L5_15_25_ZDetrend",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 0.417,
+          "sel_blk_q25_q50_q75_mean": [
+            45.8,
+            77.0,
+            109.2
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 2:"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 2"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 3"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 4:"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": false,
+              "out": "1824Question 5"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 6"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": false,
+              "out": "1831Question 7"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 8"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": false,
+              "out": "1824Question 9"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": false,
+              "out": "1824Question 10"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 11:"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 12"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 13"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 14:"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": false,
+              "out": "1824Question 15"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 16"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1831Question 17"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 18"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": false,
+              "out": "1824Question 19"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": false,
+              "out": "1824Question 20"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 21:"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 22"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 23"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 24:"
+            }
+          ]
+        },
+        "A7a_Oracle_KV_Refresh": {
+          "arm": "A7a_Oracle_KV_Refresh",
+          "overall_hits": 15,
+          "overall_acc_pct": 62.5,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 3,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            7.5,
+            22.0,
+            64.3
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 2:"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817QuestionWhat is"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 3"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 4:"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": true,
+              "hdr": true,
+              "out": "1838Question 5:"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": true,
+              "hdr": true,
+              "out": "1845Question 6"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 7"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 8"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 9"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 10"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 11:"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 12"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 13"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 14:"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": true,
+              "hdr": true,
+              "out": "1838Question 15:"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 16"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 17"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1817Question 18"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 19"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 20"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 21:"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 22"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 23"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 24:"
+            }
+          ]
+        },
+        "A7b_Oracle_PeriodicAnchors": {
+          "arm": "A7b_Oracle_PeriodicAnchors",
+          "overall_hits": 12,
+          "overall_acc_pct": 50.0,
+          "doc0_3_hits": 12,
+          "doc4_9_hits": 0,
+          "hdr_recall_doc0_3": 1.0,
+          "hdr_recall_doc4_9": 1.0,
+          "sel_blk_q25_q50_q75_mean": [
+            9.8,
+            38.9,
+            76.5
+          ],
+          "samples": [
+            {
+              "req": 0,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 2:"
+            },
+            {
+              "req": 1,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 2"
+            },
+            {
+              "req": 2,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 3"
+            },
+            {
+              "req": 3,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 4"
+            },
+            {
+              "req": 4,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 5"
+            },
+            {
+              "req": 5,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 6"
+            },
+            {
+              "req": 6,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1817Question 7"
+            },
+            {
+              "req": 7,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1817Question 8"
+            },
+            {
+              "req": 8,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1810Question 9:"
+            },
+            {
+              "req": 9,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 10"
+            },
+            {
+              "req": 10,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 11:"
+            },
+            {
+              "req": 11,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 12"
+            },
+            {
+              "req": 12,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 13"
+            },
+            {
+              "req": 13,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 14"
+            },
+            {
+              "req": 14,
+              "doc": 4,
+              "gold": "1838",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 15"
+            },
+            {
+              "req": 15,
+              "doc": 5,
+              "gold": "1845",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 16"
+            },
+            {
+              "req": 16,
+              "doc": 6,
+              "gold": "1852",
+              "ok": false,
+              "hdr": true,
+              "out": "1817Question 17"
+            },
+            {
+              "req": 17,
+              "doc": 7,
+              "gold": "1859",
+              "ok": false,
+              "hdr": true,
+              "out": "1817Question 18"
+            },
+            {
+              "req": 18,
+              "doc": 8,
+              "gold": "1866",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 19"
+            },
+            {
+              "req": 19,
+              "doc": 9,
+              "gold": "1873",
+              "ok": false,
+              "hdr": true,
+              "out": "1824Question 20"
+            },
+            {
+              "req": 20,
+              "doc": 0,
+              "gold": "1810",
+              "ok": true,
+              "hdr": true,
+              "out": "1810Question 21:"
+            },
+            {
+              "req": 21,
+              "doc": 1,
+              "gold": "1817",
+              "ok": true,
+              "hdr": true,
+              "out": "1817Question 22"
+            },
+            {
+              "req": 22,
+              "doc": 2,
+              "gold": "1824",
+              "ok": true,
+              "hdr": true,
+              "out": "1824Question 23"
+            },
+            {
+              "req": 23,
+              "doc": 3,
+              "gold": "1831",
+              "ok": true,
+              "hdr": true,
+              "out": "1831Question 24"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

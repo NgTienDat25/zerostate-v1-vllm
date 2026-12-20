@@ -1,0 +1,171 @@
+[{"stream_name":"stderr","time":6.623183416,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.623245321,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.623251649,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.623255171,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.171662523,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.171689658,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.171714345,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.17172082,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.458750748,"data":"2xT4 VERIFIED: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":16.961365893,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":16.961390068,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":16.961395551,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":16.961399232,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.163077847,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":17.163111098,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.163115325,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.163118095,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.163120735,"data":"\n"}
+,{"stream_name":"stderr","time":17.163123013,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":17.16312554,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.16312856,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.16314848,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":18.767509899,"data":"[PROBE] Installing vLLM into /tmp/vllm_v1_pkg...\n"}
+,{"stream_name":"stdout","time":18.970177389,"data":"[PROBE] Installing vLLM into /tmp/vllm_v1_pkg...\n"}
+,{"stream_name":"stdout","time":80.147639501,"data":"[PROBE] Wrote probe_extra_xray.json\n"}
+,{"stream_name":"stdout","time":80.147714926,"data":"=== Mamba2._compute_common_metadata ===\n"}
+,{"stream_name":"stdout","time":80.147722314,"data":"    def _compute_common_metadata(\n"}
+,{"stream_name":"stdout","time":80.147726487,"data":"        self,\n"}
+,{"stream_name":"stdout","time":80.147730156,"data":"        common_attn_metadata: CommonAttentionMetadata,\n"}
+,{"stream_name":"stdout","time":80.147734193,"data":"        *,\n"}
+,{"stream_name":"stdout","time":80.147737873,"data":"        num_accepted_tokens: torch.Tensor | None = None,\n"}
+,{"stream_name":"stdout","time":80.147741744,"data":"        num_decode_draft_tokens_cpu: torch.Tensor | None = None,\n"}
+,{"stream_name":"stdout","time":80.147745754,"data":"    ) -\u003e M:\n"}
+,{"stream_name":"stdout","time":80.147750032,"data":"        \"\"\"Compute metadata common to all Mamba-like backends.\"\"\"\n"}
+,{"stream_name":"stdout","time":80.147754298,"data":"        num_reqs = common_attn_metadata.num_reqs\n"}
+,{"stream_name":"stdout","time":80.147758276,"data":"\n"}
+,{"stream_name":"stdout","time":80.14776179,"data":"        # Treat multi-token queries as decode requests when\n"}
+,{"stream_name":"stdout","time":80.147765599,"data":"        # speculative decoding is enabled. Otherwise, use the\n"}
+,{"stream_name":"stdout","time":80.147769375,"data":"        # default decode threshold to prevent misclassification\n"}
+,{"stream_name":"stdout","time":80.147773364,"data":"        # of prefill queries as decode requests.\n"}
+,{"stream_name":"stdout","time":80.147777495,"data":"        decode_threshold = (\n"}
+,{"stream_name":"stdout","time":80.147782211,"data":"            self.reorder_batch_threshold if num_accepted_tokens is not None else 1\n"}
+,{"stream_name":"stdout","time":80.147786053,"data":"        )\n"}
+,{"stream_name":"stdout","time":80.14779003,"data":"\n"}
+,{"stream_name":"stdout","time":80.147793988,"data":"        # FULL-CG dispatch is shape-based, so one-token prefills with\n"}
+,{"stream_name":"stdout","time":80.147797984,"data":"        # prior Mamba state can replay a decode graph while `is_prefilling`\n"}
+,{"stream_name":"stdout","time":80.147801621,"data":"        # is still true. Treat them as decode/update rows. This is required\n"}
+,{"stream_name":"stdout","time":80.147805675,"data":"        # for NIXL disagg's h(N-1)-\u003eN recompute path and for sporadic\n"}
+,{"stream_name":"stdout","time":80.14781012,"data":"        # final single-token prefill chunks that land in a `uniform` FULL-CG\n"}
+,{"stream_name":"stdout","time":80.147814839,"data":"        # batch. Relies on `reorder` putting short extends before pure prefills.\n"}
+,{"stream_name":"stdout","time":80.147819173,"data":"        is_prefilling = common_attn_metadata.is_prefilling\n"}
+,{"stream_name":"stdout","time":80.147823855,"data":"        assert is_prefilling is not None\n"}
+,{"stream_name":"stdout","time":80.147827991,"data":"        seq_lens_cpu = common_attn_metadata.seq_lens_cpu_upper_bound\n"}
+,{"stream_name":"stdout","time":80.147832147,"data":"        assert seq_lens_cpu is not None\n"}
+,{"stream_name":"stdout","time":80.147835794,"data":"        query_lens_cpu = torch.diff(common_attn_metadata.query_start_loc_cpu)\n"}
+,{"stream_name":"stdout","time":80.147840281,"data":"\n"}
+,{"stream_name":"stdout","time":80.147844533,"data":"        # First prompt chunks have no pr\n"}
+,{"stream_name":"stdout","time":80.147849136,"data":"=== KVCacheConfig.num_blocks_of ===\n"}
+,{"stream_name":"stdout","time":80.147853637,"data":"    def num_blocks_of(self, tensor: KVCacheTensor) -\u003e int:\n"}
+,{"stream_name":"stdout","time":80.147858281,"data":"        \"\"\"Number of blocks addressable by the pool backing `tensor`.\"\"\"\n"}
+,{"stream_name":"stdout","time":80.147871129,"data":"        if not tensor.host_resident:\n"}
+,{"stream_name":"stdout","time":80.147876029,"data":"            return self.num_blocks\n"}
+,{"stream_name":"stdout","time":80.147880155,"data":"        assert self.hisparse_host_num_blocks is not None\n"}
+,{"stream_name":"stdout","time":80.147884586,"data":"        return self.hisparse_host_num_blocks\n"}
+,{"stream_name":"stdout","time":80.147888917,"data":"\n"}
+,{"stream_name":"stdout","time":80.147893166,"data":"=== MambaSpec.block_table_width ===\n"}
+,{"stream_name":"stdout","time":80.147897651,"data":"    def block_table_width(self, vllm_config: VllmConfig, max_len: int) -\u003e int:\n"}
+,{"stream_name":"stdout","time":80.14790557,"data":"        \"\"\"`max_num_blocks_per_req` (which accounts for DCP sharding: attention\n"}
+,{"stream_name":"stdout","time":80.147910378,"data":"        KV is sharded, recurrent state replicated) padded to the manager's\n"}
+,{"stream_name":"stdout","time":80.147914984,"data":"        block-table token alignment.\"\"\"\n"}
+,{"stream_name":"stdout","time":80.147919435,"data":"        return get_block_table_width(\n"}
+,{"stream_name":"stdout","time":80.147923261,"data":"            self.max_num_blocks_per_req(vllm_config, max_len),\n"}
+,{"stream_name":"stdout","time":80.147926963,"data":"            self.block_size,\n"}
+,{"stream_name":"stdout","time":80.147941488,"data":"            token_alignment=self.manager_cls.block_table_token_alignment,\n"}
+,{"stream_name":"stdout","time":80.147964878,"data":"        )\n"}
+,{"stream_name":"stdout","time":80.147969325,"data":"\n"}
+,{"stream_name":"stdout","time":80.147973619,"data":"=== MambaBase.bind_kv_cache ===\n"}
+,{"stream_name":"stdout","time":80.14797769,"data":"    def bind_kv_cache(self, kv_cache: torch.Tensor) -\u003e None:\n"}
+,{"stream_name":"stdout","time":80.14798236,"data":"        \"\"\"Unpack a raw `[B, 1, 1, C]` int8 page view into per-state views.\n"}
+,{"stream_name":"stdout","time":80.147987127,"data":"\n"}
+,{"stream_name":"stdout","time":80.147991919,"data":"        Each block's `C` bytes hold the layer's states (e.g. conv, ssm)\n"}
+,{"stream_name":"stdout","time":80.147996596,"data":"        packed by dtype/shape with the layer's state alignment.\n"}
+,{"stream_name":"stdout","time":80.148000873,"data":"        \"\"\"\n"}
+,{"stream_name":"stdout","time":80.148005507,"data":"        pages = kv_cache.squeeze(dim=(1, 2))\n"}
+,{"stream_name":"stdout","time":80.14800934,"data":"        states: list[torch.Tensor] = []\n"}
+,{"stream_name":"stdout","time":80.14801321,"data":"        offset = 0\n"}
+,{"stream_name":"stdout","time":80.148017025,"data":"        for shape, dtype in zip(self.get_state_shape(), self.get_state_dtype()):\n"}
+,{"stream_name":"stdout","time":80.148030933,"data":"            nbytes = prod(shape) * get_dtype_size(dtype)\n"}
+,{"stream_name":"stdout","time":80.148034371,"data":"            state = pages[:, offset : offset + nbytes].view(dtype)\n"}
+,{"stream_name":"stdout","time":80.148038537,"data":"            states.append(state.view(-1, *shape))\n"}
+,{"stream_name":"stdout","time":80.148041381,"data":"            offset += round_up(nbytes, self.state_alignment)\n"}
+,{"stream_name":"stdout","time":80.148044314,"data":"        self.kv_cache = tuple(states)\n"}
+,{"stream_name":"stdout","time":80.14806448,"data":"\n"}
+,{"stream_name":"stdout","time":80.351316885,"data":"[PROBE] Wrote probe_extra_xray.json\n"}
+,{"stream_name":"stdout","time":80.351340581,"data":"=== Mamba2._compute_common_metadata ===\n"}
+,{"stream_name":"stdout","time":80.351353978,"data":"    def _compute_common_metadata(\n"}
+,{"stream_name":"stdout","time":80.351357973,"data":"        self,\n"}
+,{"stream_name":"stdout","time":80.351361688,"data":"        common_attn_metadata: CommonAttentionMetadata,\n"}
+,{"stream_name":"stdout","time":80.351364872,"data":"        *,\n"}
+,{"stream_name":"stdout","time":80.35136802,"data":"        num_accepted_tokens: torch.Tensor | None = None,\n"}
+,{"stream_name":"stdout","time":80.351371361,"data":"        num_decode_draft_tokens_cpu: torch.Tensor | None = None,\n"}
+,{"stream_name":"stdout","time":80.351374693,"data":"    ) -\u003e M:\n"}
+,{"stream_name":"stdout","time":80.351378274,"data":"        \"\"\"Compute metadata common to all Mamba-like backends.\"\"\"\n"}
+,{"stream_name":"stdout","time":80.351382376,"data":"        num_reqs = common_attn_metadata.num_reqs\n"}
+,{"stream_name":"stdout","time":80.351399107,"data":"\n"}
+,{"stream_name":"stdout","time":80.351402651,"data":"        # Treat multi-token queries as decode requests when\n"}
+,{"stream_name":"stdout","time":80.351404944,"data":"        # speculative decoding is enabled. Otherwise, use the\n"}
+,{"stream_name":"stdout","time":80.351407315,"data":"        # default decode threshold to prevent misclassification\n"}
+,{"stream_name":"stdout","time":80.351409528,"data":"        # of prefill queries as decode requests.\n"}
+,{"stream_name":"stdout","time":80.351411816,"data":"        decode_threshold = (\n"}
+,{"stream_name":"stdout","time":80.351414188,"data":"            self.reorder_batch_threshold if num_accepted_tokens is not None else 1\n"}
+,{"stream_name":"stdout","time":80.351416499,"data":"        )\n"}
+,{"stream_name":"stdout","time":80.351418624,"data":"\n"}
+,{"stream_name":"stdout","time":80.351420814,"data":"        # FULL-CG dispatch is shape-based, so one-token prefills with\n"}
+,{"stream_name":"stdout","time":80.351423043,"data":"        # prior Mamba state can replay a decode graph while `is_prefilling`\n"}
+,{"stream_name":"stdout","time":80.351425291,"data":"        # is still true. Treat them as decode/update rows. This is required\n"}
+,{"stream_name":"stdout","time":80.351427506,"data":"        # for NIXL disagg's h(N-1)-\u003eN recompute path and for sporadic\n"}
+,{"stream_name":"stdout","time":80.351429836,"data":"        # final single-token prefill chunks that land in a `uniform` FULL-CG\n"}
+,{"stream_name":"stdout","time":80.351432064,"data":"        # batch. Relies on `reorder` putting short extends before pure prefills.\n"}
+,{"stream_name":"stdout","time":80.351434323,"data":"        is_prefilling = common_attn_metadata.is_prefilling\n"}
+,{"stream_name":"stdout","time":80.351436635,"data":"        assert is_prefilling is not None\n"}
+,{"stream_name":"stdout","time":80.351441924,"data":"        seq_lens_cpu = common_attn_metadata.seq_lens_cpu_upper_bound\n"}
+,{"stream_name":"stdout","time":80.351444298,"data":"        assert seq_lens_cpu is not None\n"}
+,{"stream_name":"stdout","time":80.351446535,"data":"        query_lens_cpu = torch.diff(common_attn_metadata.query_start_loc_cpu)\n"}
+,{"stream_name":"stdout","time":80.351448857,"data":"\n"}
+,{"stream_name":"stdout","time":80.351450927,"data":"        # First prompt chunks have no pr\n"}
+,{"stream_name":"stdout","time":80.351453176,"data":"=== KVCacheConfig.num_blocks_of ===\n"}
+,{"stream_name":"stdout","time":80.351455404,"data":"    def num_blocks_of(self, tensor: KVCacheTensor) -\u003e int:\n"}
+,{"stream_name":"stdout","time":80.351457722,"data":"        \"\"\"Number of blocks addressable by the pool backing `tensor`.\"\"\"\n"}
+,{"stream_name":"stdout","time":80.351460178,"data":"        if not tensor.host_resident:\n"}
+,{"stream_name":"stdout","time":80.35146527,"data":"            return self.num_blocks\n"}
+,{"stream_name":"stdout","time":80.351467524,"data":"        assert self.hisparse_host_num_blocks is not None\n"}
+,{"stream_name":"stdout","time":80.351469749,"data":"        return self.hisparse_host_num_blocks\n"}
+,{"stream_name":"stdout","time":80.351471942,"data":"\n"}
+,{"stream_name":"stdout","time":80.351473992,"data":"=== MambaSpec.block_table_width ===\n"}
+,{"stream_name":"stdout","time":80.351476198,"data":"    def block_table_width(self, vllm_config: VllmConfig, max_len: int) -\u003e int:\n"}
+,{"stream_name":"stdout","time":80.351479718,"data":"        \"\"\"`max_num_blocks_per_req` (which accounts for DCP sharding: attention\n"}
+,{"stream_name":"stdout","time":80.351482123,"data":"        KV is sharded, recurrent state replicated) padded to the manager's\n"}
+,{"stream_name":"stdout","time":80.351484408,"data":"        block-table token alignment.\"\"\"\n"}
+,{"stream_name":"stdout","time":80.351486636,"data":"        return get_block_table_width(\n"}
+,{"stream_name":"stdout","time":80.351488826,"data":"            self.max_num_blocks_per_req(vllm_config, max_len),\n"}
+,{"stream_name":"stdout","time":80.351491091,"data":"            self.block_size,\n"}
+,{"stream_name":"stdout","time":80.351493363,"data":"            token_alignment=self.manager_cls.block_table_token_alignment,\n"}
+,{"stream_name":"stdout","time":80.351495754,"data":"        )\n"}
+,{"stream_name":"stdout","time":80.351497914,"data":"\n"}
+,{"stream_name":"stdout","time":80.351500018,"data":"=== MambaBase.bind_kv_cache ===\n"}
+,{"stream_name":"stdout","time":80.351502226,"data":"    def bind_kv_cache(self, kv_cache: torch.Tensor) -\u003e None:\n"}
+,{"stream_name":"stdout","time":80.351504552,"data":"        \"\"\"Unpack a raw `[B, 1, 1, C]` int8 page view into per-state views.\n"}
+,{"stream_name":"stdout","time":80.351506871,"data":"\n"}
+,{"stream_name":"stdout","time":80.351508961,"data":"        Each block's `C` bytes hold the layer's states (e.g. conv, ssm)\n"}
+,{"stream_name":"stdout","time":80.351511234,"data":"        packed by dtype/shape with the layer's state alignment.\n"}
+,{"stream_name":"stdout","time":80.351513484,"data":"        \"\"\"\n"}
+,{"stream_name":"stdout","time":80.351515649,"data":"        pages = kv_cache.squeeze(dim=(1, 2))\n"}
+,{"stream_name":"stdout","time":80.351517849,"data":"        states: list[torch.Tensor] = []\n"}
+,{"stream_name":"stdout","time":80.35152015,"data":"        offset = 0\n"}
+,{"stream_name":"stdout","time":80.351522314,"data":"        for shape, dtype in zip(self.get_state_shape(), self.get_state_dtype()):\n"}
+,{"stream_name":"stdout","time":80.351524601,"data":"            nbytes = prod(shape) * get_dtype_size(dtype)\n"}
+,{"stream_name":"stdout","time":80.351526839,"data":"            state = pages[:, offset : offset + nbytes].view(dtype)\n"}
+,{"stream_name":"stdout","time":80.351529094,"data":"            states.append(state.view(-1, *shape))\n"}
+,{"stream_name":"stdout","time":80.351531286,"data":"            offset += round_up(nbytes, self.state_alignment)\n"}
+,{"stream_name":"stdout","time":80.351533528,"data":"        self.kv_cache = tuple(states)\n"}
+,{"stream_name":"stdout","time":80.351535758,"data":"\n"}
+,{"stream_name":"stderr","time":86.531313083,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":86.53133988,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":86.65904948,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":86.659087993,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":88.230146267,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":88.301031994,"data":"[NbConvertApp] Writing 10466 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":90.737580488,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":91.2578984,"data":"[NbConvertApp] Writing 286168 bytes to __results__.html\n"}
+]

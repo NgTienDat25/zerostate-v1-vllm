@@ -1,0 +1,29 @@
+{
+  "tests": {
+    "attack_1a_forced_barrier": {
+      "v1_ratio": 31.8585,
+      "pp_ratio": 1.0003
+    },
+    "attack_1b_decoy_starvation": {
+      "v1_ratio": 16.8184,
+      "pp_ratio": 1.0318
+    },
+    "attack_1c_chasing_tip": {
+      "v1_ratio": 20.4601,
+      "pp_ratio": 1.0097
+    },
+    "single_node_4x_vs_pp": {
+      "single_node_ratio": 3.6612,
+      "pp_ratio": 1.9631
+    },
+    "tri_modal_and_runtime": {
+      "pp_vs_dinkelbach_speedup_x": 2.16,
+      "v1_total_sec": 0.8202,
+      "pp_total_sec": 0.3792,
+      "max_ratio_vs_zero_mat_lb": 1.804,
+      "mean_ratio_vs_zero_mat_lb": 1.408
+    }
+  },
+  "elapsed_sec": 7.73,
+  "all_passed": true
+}

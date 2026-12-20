@@ -1,0 +1,47 @@
+[{"stream_name":"stderr","time":6.89519088,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.895245098,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.895251464,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.895255381,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.447774883,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.447802766,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.447807721,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.447811253,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.796046755999999,"data":"============================================================================================\n"}
+,{"stream_name":"stdout","time":13.796069949,"data":"RADIXDELTA GATE-1 REAL-WEIGHT VERIFICATION | PyTorch=2.11.0+cu130 | CUDA=True | GPUs=2\n"}
+,{"stream_name":"stdout","time":13.796080234,"data":"  GPU0: Tesla T4 (14.56 GB, SM75)\n"}
+,{"stream_name":"stdout","time":13.796082982,"data":"  GPU1: Tesla T4 (14.56 GB, SM75)\n"}
+,{"stream_name":"stdout","time":13.796085333,"data":"============================================================================================\n"}
+,{"stream_name":"stdout","time":15.100450281,"data":"[GPU Self-Check PASSED] RootA=2.07e-07 | RootB=2.07e-07 | 8-Branch Cascade=2.59e-07 | BF16-T_b=9.44x vs FP32-T_b=0.0272\n"}
+,{"stream_name":"stdout","time":38.030508201,"data":"[Exp4 RadixPromote-Tree (Qwen3.5 48MiB/state)] Coalition GiB: Eager=385.5 | 1-Node=276.068 | RadixPromote=179.022 (LB=176.162) | Beam W=16 GiB: Eager=384.0 -\u003e RadixPromote=88.591 (4.33x HBM saved!)\n"}
+,{"stream_name":"stderr","time":41.059070283,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":41.059645169,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":41.059660451,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":41.059665983,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":41.059670786,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":41.05967528,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":41.05967948,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":41.059689558,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":41.059693418,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":41.059696193,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":41.059699185,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":41.059702274,"data":"Exception encountered at \"In [5]\":\n"}
+,{"stream_name":"stderr","time":41.059714511,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":41.059717111,"data":"NameError                                 Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":41.059719418,"data":"/tmp/ipykernel_22/1987843908.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":41.05972194,"data":"     21         \"n_gsm8k\": 24,\n"}
+,{"stream_name":"stderr","time":41.059724314,"data":"     22         \"n_rag\": 20,\n"}
+,{"stream_name":"stderr","time":41.059726701,"data":"---\u003e 23         \"run_vlm_case_study\": true,\n"}
+,{"stream_name":"stderr","time":41.059729126,"data":"     24         \"n_chartqa\": 16,\n"}
+,{"stream_name":"stderr","time":41.059731534,"data":"     25         \"run_4k_probe\": true\n"}
+,{"stream_name":"stderr","time":41.059733939,"data":"\n"}
+,{"stream_name":"stderr","time":41.059736216,"data":"NameError: name 'true' is not defined\n"}
+,{"stream_name":"stderr","time":41.059738565,"data":"\n"}
+,{"stream_name":"stderr","time":43.215413193,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":43.21545413,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":43.349758054,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":43.349781554,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":44.076690901,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":44.152732597,"data":"[NbConvertApp] Writing 167343 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":46.6198864,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":47.738968841,"data":"[NbConvertApp] Writing 959129 bytes to __results__.html\n"}
+]

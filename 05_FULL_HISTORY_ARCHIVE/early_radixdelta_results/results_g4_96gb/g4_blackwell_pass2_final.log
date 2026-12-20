@@ -1,0 +1,59 @@
+WARNING:fla.utils.env:Detected NVIDIA Blackwell (sm120) with Triton 3.8.0. Triton 3.9.0 or newer is recommended for Hopper and Blackwell. Please consider upgrading Triton.
+[Resume] Reused verified gate1_triton_v2_sm120 from saved JSON!
+
+============================================================================================
+PASS-2 A* OPTIMIZED BENCHMARK ON BLACKWELL G4 96GB: Qwen/Qwen3.5-4B
+============================================================================================
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:140: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+[Loaded Qwen/Qwen3.5-4B in 13.3s] Model VRAM=8.46 GB
+  [V2 Qwen3.5-4B] L= 4096 B= 1 (comp=6.6s) | Full=156.1ms (26238.9 tok/s, 14.84GB) | Copy=108.7ms (14.66GB) | DeltaBlend=81.3ms (50381.0 tok/s, 14.37GB) | Speedup=1.92x Full / 1.34x Copy
+  [V2 Qwen3.5-4B] L= 4096 B= 4 (comp=6.6s) | Full=656.09ms (24972.3 tok/s, 17.4GB) | Copy=461.64ms (16.67GB) | DeltaBlend=149.85ms (109333.4 tok/s, 15.52GB) | Speedup=4.38x Full / 3.08x Copy
+  [V2 Qwen3.5-4B] L= 4096 B= 8 (comp=6.6s) | Full=1316.64ms (24887.6 tok/s, 20.82GB) | Copy=934.57ms (19.36GB) | DeltaBlend=286.48ms (114379.5 tok/s, 17.06GB) | Speedup=4.6x Full / 3.26x Copy
+  [V2 Qwen3.5-4B] L= 4096 B=16 (comp=6.6s) | Full=2633.14ms (24888.9 tok/s, 27.67GB) | Copy=1868.87ms (24.75GB) | DeltaBlend=574.55ms (114064.2 tok/s, 20.14GB) | Speedup=4.58x Full / 3.25x Copy
+  [V2 Qwen3.5-4B] L= 8192 B= 1 (comp=6.4s) | Full=321.27ms (25495.8 tok/s, 15.75GB) | Copy=219.48ms (15.4GB) | DeltaBlend=104.86ms (78116.1 tok/s, 14.82GB) | Speedup=3.06x Full / 2.09x Copy
+  [V2 Qwen3.5-4B] L= 8192 B= 4 (comp=6.4s) | Full=1347.52ms (24314.3 tok/s, 20.72GB) | Copy=961.03ms (19.27GB) | DeltaBlend=310.92ms (105376.8 tok/s, 16.97GB) | Speedup=4.33x Full / 3.09x Copy
+  [V2 Qwen3.5-4B] L= 8192 B= 8 (comp=6.4s) | Full=2691.79ms (24343.7 tok/s, 27.37GB) | Copy=1918.96ms (24.47GB) | DeltaBlend=609.86ms (107447.9 tok/s, 19.85GB) | Speedup=4.41x Full / 3.15x Copy
+  [V2 Qwen3.5-4B] L= 8192 B=16 (comp=6.4s) | Full=5373.98ms (24387.1 tok/s, 40.66GB) | Copy=3872.23ms (34.86GB) | DeltaBlend=1282.04ms (102224.2 tok/s, 25.63GB) | Speedup=4.19x Full / 3.02x Copy
+  [V2 Qwen3.5-4B] L=16384 B= 1 (comp=6.4s) | Full=693.21ms (23634.9 tok/s, 17.72GB) | Copy=497.64ms (17.0GB) | DeltaBlend=197.88ms (82798.8 tok/s, 15.84GB) | Speedup=3.5x Full / 2.51x Copy
+  [V2 Qwen3.5-4B] L=16384 B= 4 (comp=6.4s) | Full=2789.34ms (23495.1 tok/s, 27.53GB) | Copy=2009.07ms (24.65GB) | DeltaBlend=703.65ms (93137.6 tok/s, 20.02GB) | Speedup=3.96x Full / 2.86x Copy
+  [V2 Qwen3.5-4B] L=16384 B= 8 (comp=6.4s) | Full=5584.4ms (23471.1 tok/s, 40.63GB) | Copy=4031.71ms (34.85GB) | DeltaBlend=1458.6ms (89861.4 tok/s, 25.6GB) | Speedup=3.83x Full / 2.76x Copy
+  [V2 Qwen3.5-4B] L=16384 B=16 (comp=6.4s) | Full=11230.42ms (23342.3 tok/s, 66.81GB) | Copy=8276.98ms (55.25GB) | DeltaBlend=2968.11ms (88320.1 tok/s, 36.75GB) | Speedup=3.78x Full / 2.79x Copy
+  [V2 Qwen3.5-4B] L=32768 B= 1 (comp=6.5s) | Full=1481.0ms (21625.3 tok/s, 21.57GB) | Copy=1070.52ms (20.12GB) | DeltaBlend=456.78ms (70114.4 tok/s, 17.82GB) | Speedup=3.24x Full / 2.34x Copy
+  [V2 Qwen3.5-4B] L=32768 B= 4 (comp=6.5s) | Full=5893.51ms (21737.1 tok/s, 40.62GB) | Copy=4238.14ms (34.8GB) | DeltaBlend=1724.08ms (74305.2 tok/s, 25.63GB) | Speedup=3.42x Full / 2.46x Copy
+  [V2 Qwen3.5-4B] L=32768 B= 8 (comp=6.5s) | Full=11861.89ms (21599.9 tok/s, 66.02GB) | Copy=8838.94ms (54.39GB) | DeltaBlend=3487.36ms (73469.8 tok/s, 36.03GB) | Speedup=3.4x Full / 2.53x Copy
+  [V2 Qwen3.5-4B] L=32768 B=16 (comp=6.5s) | Full=Nonems (None tok/s, NoneGB) | Copy=Nonems (NoneGB) | DeltaBlend=7028.17ms (72911.2 tok/s, 56.86GB) | Speedup=Nonex Full / Nonex Copy
+
+[Accuracy Audit Qwen/Qwen3.5-4B] Mid-Chunk Permuted RAG (n=12) + 32K Long-Doc Retrieval (n=4)...
+  [ACC Qwen3.5-4B] MidChunk(n=12): Oracle=83.33% vs DeltaBlend=75.0% (Top1=100.0%, KL=0.1199)
+  [ACC Qwen3.5-4B] 32K Permuted(n=4): Oracle=100.0% vs DeltaBlend=50.0% (Top1=50.0%, KL=1.3236, L0_err=6.39e-03, DeepGDN_err=0.2673)
+
+============================================================================================
+PASS-2 A* OPTIMIZED BENCHMARK ON BLACKWELL G4 96GB: Qwen/Qwen3.5-9B
+============================================================================================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[Loaded Qwen/Qwen3.5-9B in 63.4s] Model VRAM=17.56 GB
+  [V2 Qwen3.5-9B] L= 4096 B= 1 (comp=6.6s) | Full=224.83ms (18218.4 tok/s, 24.1GB) | Copy=152.3ms (23.88GB) | DeltaBlend=88.4ms (46336.5 tok/s, 23.56GB) | Speedup=2.54x Full / 1.72x Copy
+  [V2 Qwen3.5-9B] L= 4096 B= 4 (comp=6.6s) | Full=973.3ms (16833.4 tok/s, 27.01GB) | Copy=674.46ms (26.12GB) | DeltaBlend=215.45ms (76045.3 tok/s, 24.82GB) | Speedup=4.52x Full / 3.13x Copy
+  [V2 Qwen3.5-9B] L= 4096 B= 8 (comp=6.6s) | Full=1942.89ms (16865.6 tok/s, 30.9GB) | Copy=1353.43ms (29.13GB) | DeltaBlend=419.3ms (78150.1 tok/s, 26.51GB) | Speedup=4.63x Full / 3.23x Copy
+  [V2 Qwen3.5-9B] L= 4096 B=16 (comp=6.6s) | Full=3889.22ms (16850.7 tok/s, 38.69GB) | Copy=2696.87ms (35.14GB) | DeltaBlend=851.68ms (76949.5 tok/s, 29.9GB) | Speedup=4.57x Full / 3.17x Copy
+  [V2 Qwen3.5-9B] L= 8192 B= 1 (comp=6.5s) | Full=492.05ms (16646.5 tok/s, 25.12GB) | Copy=325.99ms (24.69GB) | DeltaBlend=130.07ms (62975.0 tok/s, 24.03GB) | Speedup=3.78x Full / 2.51x Copy
+  [V2 Qwen3.5-9B] L= 8192 B= 4 (comp=6.5s) | Full=1977.59ms (16567.6 tok/s, 30.81GB) | Copy=1386.57ms (29.04GB) | DeltaBlend=444.26ms (73750.0 tok/s, 26.43GB) | Speedup=4.45x Full / 3.12x Copy
+  [V2 Qwen3.5-9B] L= 8192 B= 8 (comp=6.5s) | Full=3957.41ms (16558.3 tok/s, 38.39GB) | Copy=2771.63ms (34.86GB) | DeltaBlend=894.77ms (73234.2 tok/s, 29.62GB) | Speedup=4.42x Full / 3.1x Copy
+  [V2 Qwen3.5-9B] L= 8192 B=16 (comp=6.5s) | Full=7952.94ms (16478.9 tok/s, 53.56GB) | Copy=5537.54ms (46.5GB) | DeltaBlend=1844.39ms (71056.6 tok/s, 36.02GB) | Speedup=4.31x Full / 3.0x Copy
+  [V2 Qwen3.5-9B] L=16384 B= 1 (comp=6.6s) | Full=1020.43ms (16056.1 tok/s, 27.36GB) | Copy=715.12ms (26.48GB) | DeltaBlend=260.11ms (62988.3 tok/s, 25.17GB) | Speedup=3.92x Full / 2.75x Copy
+  [V2 Qwen3.5-9B] L=16384 B= 4 (comp=6.6s) | Full=4059.22ms (16145.0 tok/s, 38.58GB) | Copy=2857.67ms (35.06GB) | DeltaBlend=987.43ms (66370.4 tok/s, 29.82GB) | Speedup=4.11x Full / 2.89x Copy
+  [V2 Qwen3.5-9B] L=16384 B= 8 (comp=6.6s) | Full=8160.68ms (16061.4 tok/s, 53.55GB) | Copy=5705.92ms (46.52GB) | DeltaBlend=2022.54ms (64805.6 tok/s, 36.02GB) | Speedup=4.03x Full / 2.82x Copy
+  [V2 Qwen3.5-9B] L=16384 B=16 (comp=6.6s) | Full=Nonems (None tok/s, NoneGB) | Copy=11795.35ms (69.42GB) | DeltaBlend=4026.85ms (65099.0 tok/s, 48.42GB) | Speedup=Nonex Full / 2.93x Copy
+  [V2 Qwen3.5-9B] L=32768 B= 1 (comp=6.9s) | Full=2102.6ms (15232.1 tok/s, 31.68GB) | Copy=1491.56ms (29.91GB) | DeltaBlend=578.34ms (55377.1 tok/s, 27.31GB) | Speedup=3.64x Full / 2.58x Copy
+  [V2 Qwen3.5-9B] L=32768 B= 4 (comp=6.9s) | Full=8401.68ms (15247.9 tok/s, 53.48GB) | Copy=5890.65ms (46.42GB) | DeltaBlend=2261.72ms (56641.9 tok/s, 35.99GB) | Speedup=3.71x Full / 2.6x Copy
+  [V2 Qwen3.5-9B] L=32768 B= 8 (comp=6.9s) | Full=16908.43ms (15153.2 tok/s, 82.55GB) | Copy=12066.79ms (68.41GB) | DeltaBlend=4509.56ms (56816.1 tok/s, 47.56GB) | Speedup=3.75x Full / 2.68x Copy
+  [V2 Qwen3.5-9B] L=32768 B=16 (comp=6.9s) | Full=Nonems (None tok/s, NoneGB) | Copy=Nonems (NoneGB) | DeltaBlend=9083.36ms (56414.4 tok/s, 70.71GB) | Speedup=Nonex Full / Nonex Copy
+
+[Accuracy Audit Qwen/Qwen3.5-9B] Mid-Chunk Permuted RAG (n=12) + 32K Long-Doc Retrieval (n=4)...
+  [ACC Qwen3.5-9B] MidChunk(n=12): Oracle=100.0% vs DeltaBlend=25.0% (Top1=75.0%, KL=0.9742)
+  [ACC Qwen3.5-9B] 32K Permuted(n=4): Oracle=100.0% vs DeltaBlend=100.0% (Top1=100.0%, KL=0.0002, L0_err=7.08e-03, DeepGDN_err=0.2819)
+
+[ALL BLACKWELL G4 PASS-2 A* BENCHMARKS COMPLETE in 22.05 min] -> /content/radixdelta/g4_blackwell_pass2_astar_results.json

@@ -1,0 +1,121 @@
+{
+  "theorems": {
+    "T1_monoid_closure": {
+      "compose_rel_err": 4.384252915486576e-16,
+      "psys_diff_splice_rel_err": 4.3208895159167304e-16,
+      "shared_qk_aniso_r16_rel_err": 6.168278345460866e-16
+    },
+    "T2_lyapunov_desert": {
+      "frob_sq_theory": {
+        "256": 28.43493,
+        "512": 6.31676,
+        "1024": 0.31173,
+        "1600": 0.01056,
+        "2560": 4e-05
+      },
+      "frob_sq_empirical": {
+        "256": 28.35915,
+        "512": 6.3209,
+        "1024": 0.31383,
+        "1600": 0.01067,
+        "2560": 4e-05
+      },
+      "rank_1e2_L512_desert": 106.19,
+      "rank_1e2_L1024": 61.94,
+      "rank_1e2_L1600_finite_d_broadening": 21.25,
+      "rank_1e2_L2560_nonasymp_pruned": 0.0,
+      "L1024_sigma_1_64_128": [
+        0.16897,
+        0.00903,
+        9e-07
+      ],
+      "beta2_orth_frob_sq_L512": 128.0
+    },
+    "T3_matrix_fp8_weyl": {
+      "d_16": {
+        "exact_norm": 1.0,
+        "unclamped_fp8_norm": 1.18986,
+        "clamped_fp8_norm": 1.0,
+        "rho_scale": 0.840438,
+        "K16_unclamped_norm": 16.14,
+        "K16_clamped_norm": 1.0
+      },
+      "d_256": {
+        "exact_norm": 1.0,
+        "unclamped_fp8_norm": 1.90058,
+        "clamped_fp8_norm": 1.0,
+        "rho_scale": 0.526156,
+        "K16_unclamped_norm": 28984.23,
+        "K16_clamped_norm": 1.0
+      }
+    },
+    "T4_tb_schur_and_pstar": {
+      "closed_form_checks": {
+        "P16_b1.95": {
+          "empirical": 17.8181,
+          "formula": 17.8181
+        },
+        "P16_b1.99": {
+          "empirical": 21.20857,
+          "formula": 21.20857
+        },
+        "P16_b2.0": {
+          "empirical": 22.27106,
+          "formula": 22.27106
+        },
+        "P64_b1.95": {
+          "empirical": 46.48186,
+          "formula": 46.48186
+        },
+        "P64_b2.0": {
+          "empirical": 90.15542,
+          "formula": 90.15542
+        }
+      },
+      "schur_2000_max_fro": 15.8669,
+      "schur_ub_fro": 25.2982,
+      "schur_2000_max_spec": 13.4104,
+      "schur_ub_spec": 40.0,
+      "sink_P16_b199_64pages": {
+        "fp32": {
+          "lam_page_rne": 0.8514585,
+          "pow64_err_vs_exact": 1.8599887071006171e-09,
+          "l1_norm_Tb": 244.01
+        },
+        "fp16": {
+          "lam_page_rne": 0.86396484,
+          "pow64_err_vs_exact": 5.232919279790715e-05,
+          "l1_norm_Tb": 243.998
+        },
+        "bf16": {
+          "lam_page_rne": 1.15546875,
+          "pow64_err_vs_exact": 10387.835818634332,
+          "l1_norm_Tb": 244.047
+        }
+      }
+    },
+    "T5_kda_and_rwkv7": {
+      "kda_norm_breach": {
+        "M2_norm": 0.0,
+        "Phi2_norm": 0.5
+      },
+      "kda_rank_breach": {
+        "dim_K": 1,
+        "rank_Phi_minus_M": 2
+      },
+      "rwkv7_jsr_proof": {
+        "rho_A1": 0.95,
+        "rho_A2": 0.95,
+        "rho_A1A2": 1.118124,
+        "jsr_lower_bound": 1.057414,
+        "norm_after_100_steps": 268.45
+      }
+    },
+    "T6_mamba3_5tuple": {
+      "exact_5tuple_compose_rel_err": 4.121799882965803e-16,
+      "naive_no_lag_rel_err": 0.011405717709556914
+    }
+  },
+  "elapsed_sec": 7.59,
+  "all_passed": true
+}

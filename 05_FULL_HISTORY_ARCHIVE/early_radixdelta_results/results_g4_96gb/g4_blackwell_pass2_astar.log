@@ -1,0 +1,250 @@
+WARNING:fla.utils.env:Detected NVIDIA Blackwell (sm120) with Triton 3.8.0. Triton 3.9.0 or newer is recommended for Hopper and Blackwell. Please consider upgrading Triton.
+[Two-Stage FlashAttention-2 LSE Merge Self-Check] ContigErr=3.25e-03 | SparseErr=3.31e-03 | PASS=True
+
+============================================================================================
+PART 1: COUNCIL PASS-2 GATE-1 TRITON V2 ON BLACKWELL sm_120 (Fused Low-B + Native FP8 tl.dot)
+============================================================================================
+  Ls=64 B=  1 | Eager=  11.7us | v1-FP8= 23.9us -> v2-FP8= 22.9us ( 0.51x vs Eager, 1.04x vs v1, err=0.0029) | v2-BF16= 21.6us ( 0.54x, err=0.0029)
+  Ls=64 B=  4 | Eager=  18.7us | v1-FP8= 24.9us -> v2-FP8= 25.9us ( 0.72x vs Eager, 0.96x vs v1, err=0.0028) | v2-BF16= 25.1us ( 0.74x, err=0.0028)
+  Ls=64 B=  8 | Eager=  28.1us | v1-FP8= 26.3us -> v2-FP8= 27.8us ( 1.01x vs Eager, 0.95x vs v1, err=0.0028) | v2-BF16= 27.5us ( 1.02x, err=0.0028)
+  Ls=64 B= 16 | Eager=  55.0us | v1-FP8= 27.9us -> v2-FP8= 28.0us ( 1.96x vs Eager, 1.00x vs v1, err=0.0033) | v2-BF16= 26.6us ( 2.07x, err=0.0033)
+  Ls=64 B= 64 | Eager= 192.8us | v1-FP8= 41.4us -> v2-FP8= 43.0us ( 4.49x vs Eager, 0.96x vs v1, err=0.0032) | v2-BF16= 45.2us ( 4.27x, err=0.0032)
+  Ls=64 B=256 | Eager= 742.2us | v1-FP8= 98.1us -> v2-FP8= 99.8us ( 7.44x vs Eager, 0.98x vs v1, err=0.0032) | v2-BF16=105.6us ( 7.03x, err=0.0032)
+  Ls= 0 B=  1 | Eager=  11.9us | v1-FP8= 17.7us -> v2-FP8= 12.4us ( 0.96x vs Eager, 1.43x vs v1, err=0.0022) | v2-BF16= 12.4us ( 0.96x, err=0.0022)
+  Ls= 0 B=  4 | Eager=  18.1us | v1-FP8= 18.2us -> v2-FP8= 14.5us ( 1.25x vs Eager, 1.26x vs v1, err=0.0022) | v2-BF16= 14.9us ( 1.21x, err=0.0022)
+  Ls= 0 B=  8 | Eager=  27.3us | v1-FP8= 19.2us -> v2-FP8= 15.6us ( 1.75x vs Eager, 1.23x vs v1, err=0.0022) | v2-BF16= 16.0us ( 1.71x, err=0.0022)
+  Ls= 0 B= 16 | Eager=  54.5us | v1-FP8= 20.4us -> v2-FP8= 20.5us ( 2.66x vs Eager, 1.00x vs v1, err=0.0029) | v2-BF16= 21.1us ( 2.59x, err=0.0029)
+  Ls= 0 B= 64 | Eager= 189.0us | v1-FP8= 33.8us -> v2-FP8= 33.8us ( 5.60x vs Eager, 1.00x vs v1, err=0.0029) | v2-BF16= 40.7us ( 4.64x, err=0.0029)
+  Ls= 0 B=256 | Eager= 742.2us | v1-FP8= 75.6us -> v2-FP8= 75.6us ( 9.81x vs Eager, 1.00x vs v1, err=0.0029) | v2-BF16= 87.8us ( 8.46x, err=0.0029)
+
+============================================================================================
+PASS-2 A* OPTIMIZED BENCHMARK ON BLACKWELL G4 96GB: Qwen/Qwen3.5-4B
+============================================================================================
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:140: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+[Loaded Qwen/Qwen3.5-4B in 13.4s] Model VRAM=8.49 GB
+  [V2 Qwen3.5-4B] L= 4096 B= 1 (comp=6.5s) | Full=151.89ms (26967.4 tok/s, 14.83GB) | Copy=105.01ms (14.66GB) | DeltaBlend=86.17ms (47532.9 tok/s, 14.37GB) | Speedup=1.76x Full / 1.22x Copy
+  [V2 Qwen3.5-4B] L= 4096 B= 4 (comp=6.5s) | Full=651.61ms (25143.8 tok/s, 17.4GB) | Copy=461.45ms (16.67GB) | DeltaBlend=158.65ms (103271.4 tok/s, 15.52GB) | Speedup=4.11x Full / 2.91x Copy
+  [V2 Qwen3.5-4B] L= 4096 B= 8 (comp=6.5s) | Full=1317.6ms (24869.5 tok/s, 20.82GB) | Copy=934.8ms (19.36GB) | DeltaBlend=316.71ms (103465.2 tok/s, 17.06GB) | Speedup=4.16x Full / 2.95x Copy
+  [V2 Qwen3.5-4B] L= 4096 B=16 (comp=6.5s) | Full=2634.34ms (24877.6 tok/s, 27.67GB) | Copy=1867.1ms (24.75GB) | DeltaBlend=638.22ms (102685.6 tok/s, 20.15GB) | Speedup=4.13x Full / 2.93x Copy
+  [V2 Qwen3.5-4B] L= 8192 B= 1 (comp=6.5s) | Full=321.5ms (25477.6 tok/s, 15.76GB) | Copy=219.63ms (15.4GB) | DeltaBlend=110.93ms (73839.4 tok/s, 14.87GB) | Speedup=2.9x Full / 1.98x Copy
+  [V2 Qwen3.5-4B] L= 8192 B= 4 (comp=6.5s) | Full=1347.51ms (24314.4 tok/s, 20.73GB) | Copy=961.37ms (19.28GB) | DeltaBlend=355.69ms (92114.9 tok/s, 17.16GB) | Speedup=3.79x Full / 2.7x Copy
+  [V2 Qwen3.5-4B] L= 8192 B= 8 (comp=6.5s) | Full=2692.19ms (24340.1 tok/s, 27.38GB) | Copy=1920.35ms (24.48GB) | DeltaBlend=706.27ms (92780.8 tok/s, 20.23GB) | Speedup=3.81x Full / 2.72x Copy
+  [V2 Qwen3.5-4B] L= 8192 B=16 (comp=6.5s) | Full=5377.86ms (24369.5 tok/s, 40.67GB) | Copy=3848.91ms (34.87GB) | DeltaBlend=1491.03ms (87896.2 tok/s, 26.37GB) | Speedup=3.61x Full / 2.58x Copy
+  [V2 Qwen3.5-4B] L=16384 B= 1 (comp=6.5s) | Full=693.38ms (23629.0 tok/s, 17.72GB) | Copy=498.16ms (17.0GB) | DeltaBlend=232.21ms (70557.6 tok/s, 16.04GB) | Speedup=2.99x Full / 2.15x Copy
+  [V2 Qwen3.5-4B] L=16384 B= 4 (comp=6.5s) | Full=2790.62ms (23484.4 tok/s, 27.54GB) | Copy=2007.58ms (24.65GB) | DeltaBlend=895.44ms (73188.3 tok/s, 20.76GB) | Speedup=3.12x Full / 2.24x Copy
+  [V2 Qwen3.5-4B] L=16384 B= 8 (comp=6.5s) | Full=5584.55ms (23470.5 tok/s, 40.63GB) | Copy=4007.69ms (34.85GB) | DeltaBlend=1847.02ms (70964.1 tok/s, 27.06GB) | Speedup=3.02x Full / 2.17x Copy
+  [V2 Qwen3.5-4B] L=16384 B=16 (comp=6.5s) | Full=11221.81ms (23360.2 tok/s, 66.82GB) | Copy=8334.11ms (55.26GB) | DeltaBlend=3741.38ms (70066.1 tok/s, 39.66GB) | Speedup=3.0x Full / 2.23x Copy
+  [V2 Qwen3.5-4B] L=32768 B= 1 (comp=6.6s) | Full=1479.94ms (21640.8 tok/s, 21.57GB) | Copy=1068.75ms (20.12GB) | DeltaBlend=594.01ms (53916.3 tok/s, 18.2GB) | Speedup=2.49x Full / 1.8x Copy
+  [V2 Qwen3.5-4B] L=32768 B= 4 (comp=6.6s) | Full=5888.36ms (21756.2 tok/s, 40.62GB) | Copy=4237.93ms (34.81GB) | DeltaBlend=2328.96ms (55006.6 tok/s, 27.07GB) | Speedup=2.53x Full / 1.82x Copy
+  [V2 Qwen3.5-4B] L=32768 B= 8 (comp=6.6s) | Full=11851.64ms (21618.6 tok/s, 66.03GB) | Copy=8829.05ms (54.39GB) | DeltaBlend=4687.0ms (54665.3 tok/s, 38.92GB) | Speedup=2.53x Full / 1.88x Copy
+  [V2 Qwen3.5-4B] L=32768 B=16 (comp=6.6s) | Full=Nonems (None tok/s, NoneGB) | Copy=Nonems (NoneGB) | DeltaBlend=9486.58ms (54016.5 tok/s, 62.62GB) | Speedup=Nonex Full / Nonex Copy
+
+[Accuracy Audit Qwen/Qwen3.5-4B] Mid-Chunk Permuted RAG (n=12) + 32K Long-Doc Retrieval (n=4)...
+
+[REMOTE ERROR] TypeError: bad operand type for unary -: 'NoneType'
+[0;31m---------------------------------------------------------------------------[0m
+[0;31mTypeError[0m                                 Traceback (most recent call last)
+[0;32m/tmp/ipykernel_237293/2995276649.py[0m in [0;36m<cell line: 0>[0;34m()[0m
+[1;32m   1423[0m [0;34m[0m[0m
+[1;32m   1424[0m [0;32mif[0m [0m__name__[0m [0;34m==[0m [0;34m"__main__"[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1425[0;31m     [0mmain[0m[0;34m([0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m
+[0;32m/tmp/ipykernel_237293/2995276649.py[0m in [0;36mmain[0;34m()[0m
+[1;32m   1410[0m     [0msave_json_atomic[0m[0;34m([0m[0mres[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1411[0m [0;34m[0m[0m
+[0;32m-> 1412[0;31m     [0mres[0m[0;34m[[0m[0;34m"qwen3_5_4b_v2"[0m[0;34m][0m [0;34m=[0m [0mbenchmark_model_v2[0m[0;34m([0m[0;34m"Qwen/Qwen3.5-4B"[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1413[0m     [0msave_json_atomic[0m[0;34m([0m[0mres[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1414[0m [0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py[0m in [0;36mdecorate_context[0;34m(*args, **kwargs)[0m
+[1;32m    122[0m         [0;31m# pyrefly: ignore [bad-context-manager][0m[0;34m[0m[0;34m[0m[0m
+[1;32m    123[0m         [0;32mwith[0m [0mctx_factory[0m[0;34m([0m[0;34m)[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 124[0;31m             [0;32mreturn[0m [0mfunc[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m    125[0m [0;34m[0m[0m
+[1;32m    126[0m     [0;32mreturn[0m [0mdecorate_context[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/tmp/ipykernel_237293/2995276649.py[0m in [0;36mbenchmark_model_v2[0;34m(model_id)[0m
+[1;32m   1299[0m             [0mall_ids[0m [0;34m=[0m [0mtorch[0m[0;34m.[0m[0mcat[0m[0;34m([0m[0;34m[[0m[0mids_sys[0m[0;34m][0m [0;34m+[0m [0;34m[[0m[0mpcs[0m[0;34m[[0m[0mi[0m[0;34m][0m[0;34m[[0m[0;34m"ids"[0m[0;34m][0m [0;32mfor[0m [0mi[0m [0;32min[0m [0mperm[0m[0;34m][0m[0;34m,[0m [0mdim[0m[0;34m=[0m[0;36m1[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1300[0m             [0mHo[0m[0;34m,[0m [0mco[0m[0;34m,[0m [0mkvo[0m [0;34m=[0m [0mrun_full_prefill_v2[0m[0;34m([0m[0mmdl[0m[0;34m,[0m [0mall_ids[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1301[0;31m             [0mt_or[0m[0;34m,[0m [0mid_or[0m[0;34m,[0m [0mlg_or[0m [0;34m=[0m [0mgreedy_decode_dicts[0m[0;34m([0m[0mmdl[0m[0;34m,[0m [0mproc[0m[0;34m,[0m [0mHo[0m[0;34m,[0m [0mco[0m[0;34m,[0m [0mkvo[0m[0;34m,[0m [0mq_ids[0m[0;34m,[0m [0mall_ids[0m[0;34m.[0m[0mshape[0m[0;34m[[0m[0;36m1[0m[0;34m][0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1302[0m             [0mlp_or[0m [0;34m=[0m [0mF[0m[0;34m.[0m[0mlog_softmax[0m[0;34m([0m[0mlg_or[0m[0;34m,[0m [0mdim[0m[0;34m=[0m[0;34m-[0m[0;36m1[0m[0;34m)[0m[0;34m;[0m [0mp_or[0m [0;34m=[0m [0mlp_or[0m[0;34m.[0m[0mexp[0m[0;34m([0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1303[0m [0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py[0m in [0;36mdecorate_context[0;34m(*args, **kwargs)[0m
+[1;32m    122[0m         [0;31m# pyrefly: ignore [bad-context-manager][0m[0;34m[0m[0;34m[0m[0m
+[1;32m    123[0m         [0;32mwith[0m [0mctx_factory[0m[0;34m([0m[0;34m)[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 124[0;31m             [0;32mreturn[0m [0mfunc[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m    125[0m [0;34m[0m[0m
+[1;32m    126[0m     [0;32mreturn[0m [0mdecorate_context[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/tmp/ipykernel_237293/2995276649.py[0m in [0;36mgreedy_decode_dicts[0;34m(model, proc, Hs, Cs, KVs, q_ids, start_pos, max_new)[0m
+[1;32m   1111[0m     [0mwc[0m [0;34m=[0m [0m_pack_hf_cache[0m[0;34m([0m[0mmodel[0m[0;34m,[0m [0mHs[0m[0;34m,[0m [0mCs[0m[0;34m,[0m [0mKVs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1112[0m     [0mpq[0m [0;34m=[0m [0mmake_1d_pos_ids[0m[0;34m([0m[0mstart_pos[0m[0;34m,[0m [0mq_ids[0m[0;34m.[0m[0mshape[0m[0;34m[[0m[0;36m1[0m[0;34m][0m[0;34m,[0m [0;36m1[0m[0;34m,[0m [0mdev[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1113[0;31m     [0mlg0[0m [0;34m=[0m [0mmodel[0m[0;34m([0m[0minput_ids[0m[0;34m=[0m[0mq_ids[0m[0;34m,[0m [0mposition_ids[0m[0;34m=[0m[0mpq[0m[0;34m,[0m [0mpast_key_values[0m[0;34m=[0m[0mwc[0m[0;34m,[0m [0muse_cache[0m[0;34m=[0m[0;32mTrue[0m[0;34m,[0m [0mlogits_to_keep[0m[0;34m=[0m[0;36m1[0m[0;34m)[0m[0;34m.[0m[0mlogits[0m[0;34m[[0m[0;34m:[0m[0;34m,[0m [0;34m-[0m[0;36m1[0m[0;34m,[0m [0;34m:[0m[0;34m][0m[0;34m.[0m[0mdetach[0m[0;34m([0m[0;34m)[0m[0;34m.[0m[0mfloat[0m[0;34m([0m[0;34m)[0m[0;34m.[0m[0mclone[0m[0;34m([0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1114[0m     [0mgen[0m [0;34m=[0m [0;34m[[0m[0mint[0m[0;34m([0m[0mlg0[0m[0;34m.[0m[0margmax[0m[0;34m([0m[0mdim[0m[0;34m=[0m[0;34m-[0m[0;36m1[0m[0;34m)[0m[0;34m.[0m[0mitem[0m[0;34m([0m[0;34m)[0m[0;34m)[0m[0;34m][0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1115[0m     [0mlp[0m [0;34m=[0m [0mpq[0m[0;34m[[0m[0;34m:[0m[0;34m,[0m [0;34m:[0m[0;34m,[0m [0;34m-[0m[0;36m1[0m[0;34m:[0m[0;34m][0m[0;34m.[0m[0mclone[0m[0;34m([0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py[0m in [0;36m_wrapped_call_impl[0;34m(self, *args, **kwargs)[0m
+[1;32m   1781[0m             [0;32mreturn[0m [0mself[0m[0;34m.[0m[0m_compiled_call_impl[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m  [0;31m# type: ignore[misc][0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1782[0m         [0;32melse[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1783[0;31m             [0;32mreturn[0m [0mself[0m[0;34m.[0m[0m_call_impl[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1784[0m [0;34m[0m[0m
+[1;32m   1785[0m     [0;31m# torchrec tests the code consistency with the following code[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py[0m in [0;36m_call_impl[0;34m(self, *args, **kwargs)[0m
+[1;32m   1792[0m                 [0;32mor[0m [0m_global_backward_pre_hooks[0m [0;32mor[0m [0m_global_backward_hooks[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1793[0m                 or _global_forward_hooks or _global_forward_pre_hooks):
+[0;32m-> 1794[0;31m             [0;32mreturn[0m [0mforward_call[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1795[0m [0;34m[0m[0m
+[1;32m   1796[0m         [0mresult[0m [0;34m=[0m [0;32mNone[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py[0m in [0;36mwrapper[0;34m(self, *args, **kwargs)[0m
+[1;32m    941[0m         [0;32mif[0m [0mreturn_dict_passed[0m [0;32mis[0m [0;32mnot[0m [0;32mNone[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    942[0m             [0mreturn_dict[0m [0;34m=[0m [0mreturn_dict_passed[0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 943[0;31m         [0moutput[0m [0;34m=[0m [0mfunc[0m[0;34m([0m[0mself[0m[0;34m,[0m [0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m    944[0m         [0;32mif[0m [0;32mnot[0m [0mreturn_dict[0m [0;32mand[0m [0;32mnot[0m [0misinstance[0m[0;34m([0m[0moutput[0m[0;34m,[0m [0mtuple[0m[0;34m)[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    945[0m             [0moutput[0m [0;34m=[0m [0moutput[0m[0;34m.[0m[0mto_tuple[0m[0;34m([0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py[0m in [0;36mforward[0;34m(self, input_ids, attention_mask, position_ids, past_key_values, inputs_embeds, labels, pixel_values, pixel_values_videos, image_grid_thw, video_grid_thw, mm_token_type_ids, logits_to_keep, mm_encoder_outputs, **kwargs)[0m
+[1;32m   1848[0m         """
+[1;32m   1849[0m [0;34m[0m[0m
+[0;32m-> 1850[0;31m         outputs = self.model(
+[0m[1;32m   1851[0m             [0minput_ids[0m[0;34m=[0m[0minput_ids[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1852[0m             [0mpixel_values[0m[0;34m=[0m[0mpixel_values[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py[0m in [0;36m_wrapped_call_impl[0;34m(self, *args, **kwargs)[0m
+[1;32m   1781[0m             [0;32mreturn[0m [0mself[0m[0;34m.[0m[0m_compiled_call_impl[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m  [0;31m# type: ignore[misc][0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1782[0m         [0;32melse[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1783[0;31m             [0;32mreturn[0m [0mself[0m[0;34m.[0m[0m_call_impl[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1784[0m [0;34m[0m[0m
+[1;32m   1785[0m     [0;31m# torchrec tests the code consistency with the following code[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py[0m in [0;36m_call_impl[0;34m(self, *args, **kwargs)[0m
+[1;32m   1792[0m                 [0;32mor[0m [0m_global_backward_pre_hooks[0m [0;32mor[0m [0m_global_backward_hooks[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1793[0m                 or _global_forward_hooks or _global_forward_pre_hooks):
+[0;32m-> 1794[0;31m             [0;32mreturn[0m [0mforward_call[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1795[0m [0;34m[0m[0m
+[1;32m   1796[0m         [0mresult[0m [0;34m=[0m [0;32mNone[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py[0m in [0;36mwrapper[0;34m(self, *args, **kwargs)[0m
+[1;32m    941[0m         [0;32mif[0m [0mreturn_dict_passed[0m [0;32mis[0m [0;32mnot[0m [0;32mNone[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    942[0m             [0mreturn_dict[0m [0;34m=[0m [0mreturn_dict_passed[0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 943[0;31m         [0moutput[0m [0;34m=[0m [0mfunc[0m[0;34m([0m[0mself[0m[0;34m,[0m [0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m    944[0m         [0;32mif[0m [0;32mnot[0m [0mreturn_dict[0m [0;32mand[0m [0;32mnot[0m [0misinstance[0m[0;34m([0m[0moutput[0m[0;34m,[0m [0mtuple[0m[0;34m)[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    945[0m             [0moutput[0m [0;34m=[0m [0moutput[0m[0;34m.[0m[0mto_tuple[0m[0;34m([0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py[0m in [0;36mforward[0;34m(self, input_ids, attention_mask, position_ids, past_key_values, inputs_embeds, use_cache, pixel_values, pixel_values_videos, image_grid_thw, video_grid_thw, mm_token_type_ids, mm_encoder_outputs, **kwargs)[0m
+[1;32m   1641[0m             )
+[1;32m   1642[0m [0;34m[0m[0m
+[0;32m-> 1643[0;31m         outputs = self.language_model(
+[0m[1;32m   1644[0m             [0minput_ids[0m[0;34m=[0m[0;32mNone[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1645[0m             [0mposition_ids[0m[0;34m=[0m[0mposition_ids[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py[0m in [0;36m_wrapped_call_impl[0;34m(self, *args, **kwargs)[0m
+[1;32m   1781[0m             [0;32mreturn[0m [0mself[0m[0;34m.[0m[0m_compiled_call_impl[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m  [0;31m# type: ignore[misc][0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1782[0m         [0;32melse[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1783[0;31m             [0;32mreturn[0m [0mself[0m[0;34m.[0m[0m_call_impl[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1784[0m [0;34m[0m[0m
+[1;32m   1785[0m     [0;31m# torchrec tests the code consistency with the following code[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py[0m in [0;36m_call_impl[0;34m(self, *args, **kwargs)[0m
+[1;32m   1792[0m                 [0;32mor[0m [0m_global_backward_pre_hooks[0m [0;32mor[0m [0m_global_backward_hooks[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1793[0m                 or _global_forward_hooks or _global_forward_pre_hooks):
+[0;32m-> 1794[0;31m             [0;32mreturn[0m [0mforward_call[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1795[0m [0;34m[0m[0m
+[1;32m   1796[0m         [0mresult[0m [0;34m=[0m [0;32mNone[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py[0m in [0;36mwrapper[0;34m(self, *args, **kwargs)[0m
+[1;32m   1079[0m                     [0moutput[0m [0;34m=[0m [0mfunc[0m[0;34m([0m[0mself[0m[0;34m,[0m [0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1080[0m             [0;32melse[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1081[0;31m                 [0moutput[0m [0;34m=[0m [0mfunc[0m[0;34m([0m[0mself[0m[0;34m,[0m [0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1082[0m         [0;31m# Restore original config value[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1083[0m         [0;32mfinally[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py[0m in [0;36mwrapper[0;34m(self, *args, **kwargs)[0m
+[1;32m    285[0m             [0;31m# Run the forward[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    286[0m             [0;32mtry[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 287[0;31m                 [0moutputs[0m [0;34m=[0m [0mfunc[0m[0;34m([0m[0mself[0m[0;34m,[0m [0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m    288[0m             [0;31m# Reset the states[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    289[0m             [0;32mfinally[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py[0m in [0;36mforward[0;34m(self, input_ids, attention_mask, position_ids, past_key_values, inputs_embeds, use_cache, **kwargs)[0m
+[1;32m   1277[0m [0;34m[0m[0m
+[1;32m   1278[0m         [0;32mfor[0m [0mi[0m[0;34m,[0m [0mdecoder_layer[0m [0;32min[0m [0menumerate[0m[0;34m([0m[0mself[0m[0;34m.[0m[0mlayers[0m[0;34m[[0m[0;34m:[0m [0mself[0m[0;34m.[0m[0mconfig[0m[0;34m.[0m[0mnum_hidden_layers[0m[0;34m][0m[0;34m)[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1279[0;31m             hidden_states = decoder_layer(
+[0m[1;32m   1280[0m                 [0mhidden_states[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1281[0m                 [0mposition_embeddings[0m[0;34m=[0m[0mposition_embeddings[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py[0m in [0;36m__call__[0;34m(self, *args, **kwargs)[0m
+[1;32m    109[0m [0;34m[0m[0m
+[1;32m    110[0m             [0;32mreturn[0m [0mself[0m[0;34m.[0m[0m_gradient_checkpointing_func[0m[0;34m([0m[0mpartial[0m[0;34m([0m[0msuper[0m[0;34m([0m[0;34m)[0m[0;34m.[0m[0m__call__[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m,[0m [0;34m*[0m[0margs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 111[0;31m         [0;32mreturn[0m [0msuper[0m[0;34m([0m[0;34m)[0m[0;34m.[0m[0m__call__[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m    112[0m [0;34m[0m[0m
+[1;32m    113[0m [0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py[0m in [0;36m_wrapped_call_impl[0;34m(self, *args, **kwargs)[0m
+[1;32m   1781[0m             [0;32mreturn[0m [0mself[0m[0;34m.[0m[0m_compiled_call_impl[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m  [0;31m# type: ignore[misc][0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1782[0m         [0;32melse[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1783[0;31m             [0;32mreturn[0m [0mself[0m[0;34m.[0m[0m_call_impl[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1784[0m [0;34m[0m[0m
+[1;32m   1785[0m     [0;31m# torchrec tests the code consistency with the following code[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py[0m in [0;36m_call_impl[0;34m(self, *args, **kwargs)[0m
+[1;32m   1792[0m                 [0;32mor[0m [0m_global_backward_pre_hooks[0m [0;32mor[0m [0m_global_backward_hooks[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1793[0m                 or _global_forward_hooks or _global_forward_pre_hooks):
+[0;32m-> 1794[0;31m             [0;32mreturn[0m [0mforward_call[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1795[0m [0;34m[0m[0m
+[1;32m   1796[0m         [0mresult[0m [0;34m=[0m [0;32mNone[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py[0m in [0;36mforward[0;34m(self, hidden_states, position_embeddings, attention_mask, position_ids, past_key_values, **kwargs)[0m
+[1;32m    874[0m         [0;31m# Token Mixer[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    875[0m         [0;32mif[0m [0mself[0m[0;34m.[0m[0mblock_type[0m [0;34m==[0m [0;34m"linear_attention"[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 876[0;31m             hidden_states = self.linear_attn(
+[0m[1;32m    877[0m                 [0mhidden_states[0m[0;34m=[0m[0mhidden_states[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    878[0m                 [0mcache_params[0m[0;34m=[0m[0mpast_key_values[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py[0m in [0;36m_wrapped_call_impl[0;34m(self, *args, **kwargs)[0m
+[1;32m   1781[0m             [0;32mreturn[0m [0mself[0m[0;34m.[0m[0m_compiled_call_impl[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m  [0;31m# type: ignore[misc][0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1782[0m         [0;32melse[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1783[0;31m             [0;32mreturn[0m [0mself[0m[0;34m.[0m[0m_call_impl[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1784[0m [0;34m[0m[0m
+[1;32m   1785[0m     [0;31m# torchrec tests the code consistency with the following code[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py[0m in [0;36m_call_impl[0;34m(self, *args, **kwargs)[0m
+[1;32m   1792[0m                 [0;32mor[0m [0m_global_backward_pre_hooks[0m [0;32mor[0m [0m_global_backward_hooks[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1793[0m                 or _global_forward_hooks or _global_forward_pre_hooks):
+[0;32m-> 1794[0;31m             [0;32mreturn[0m [0mforward_call[0m[0;34m([0m[0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1795[0m [0;34m[0m[0m
+[1;32m   1796[0m         [0mresult[0m [0;34m=[0m [0;32mNone[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/transformers/integrations/accelerate.py[0m in [0;36mwrapped[0;34m(self, *args, **kwargs)[0m
+[1;32m   1010[0m                     [0mhook[0m[0;34m.[0m[0mpre_forward[0m[0;34m([0m[0mhooked_module[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1011[0m [0;34m[0m[0m
+[0;32m-> 1012[0;31m             [0moutput[0m [0;34m=[0m [0mforward_func[0m[0;34m([0m[0mself[0m[0;34m,[0m [0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1013[0m [0;34m[0m[0m
+[1;32m   1014[0m             [0;32mfor[0m [0mhooked_module[0m[0;34m,[0m [0mhook[0m [0;32min[0m [0mreversed[0m[0;34m([0m[0mhooked_modules[0m[0;34m)[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py[0m in [0;36mforward[0;34m(self, hidden_states, cache_params, attention_mask, **kwargs)[0m
+[1;32m    572[0m         [0;32melse[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    573[0m             [0;32mif[0m [0mcache_params[0m [0;32mis[0m [0;32mnot[0m [0;32mNone[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 574[0;31m                 mixed_qkv = cache_params.update_conv_state(
+[0m[1;32m    575[0m                     [0mmixed_qkv[0m[0;34m,[0m [0mself[0m[0;34m.[0m[0mlayer_idx[0m[0;34m,[0m [0mconv_kernel_size[0m[0;34m=[0m[0mself[0m[0;34m.[0m[0mconv_kernel_size[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    576[0m                 )
+
+[0;32m/usr/local/lib/python3.13/dist-packages/transformers/cache_utils.py[0m in [0;36mupdate_conv_state[0;34m(self, conv_states, layer_idx, state_idx, **kwargs)[0m
+[1;32m   1574[0m         [0;32mif[0m [0;32mnot[0m [0misinstance[0m[0;34m([0m[0mself[0m[0;34m.[0m[0mlayers[0m[0;34m[[0m[0mlayer_idx[0m[0;34m][0m[0;34m,[0m [0mLinearAttentionCacheLayerMixin[0m[0;34m)[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1575[0m             [0;32mraise[0m [0mValueError[0m[0;34m([0m[0;34m"Cannot call `update_conv_state` on a non-LinearAttention layer!"[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1576[0;31m         [0mconv_states[0m [0;34m=[0m [0mself[0m[0;34m.[0m[0mlayers[0m[0;34m[[0m[0mlayer_idx[0m[0;34m][0m[0;34m.[0m[0mupdate_conv_state[0m[0;34m([0m[0mconv_states[0m[0;34m,[0m [0mstate_idx[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1577[0m         [0;32mreturn[0m [0mconv_states[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1578[0m [0;34m[0m[0m
+
+[0;32m/usr/local/lib/python3.13/dist-packages/transformers/cache_utils.py[0m in [0;36mupdate_conv_state[0;34m(self, conv_states, state_idx, conv_kernel_size, **kwargs)[0m
+[1;32m   1222[0m         [0;32mif[0m [0;32mnot[0m [0mself[0m[0;34m.[0m[0mrecord_past[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1223[0m             [0;31m# Copy instead of assigning to keep the static address[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1224[0;31m             [0mself[0m[0;34m.[0m[0mconv_states[0m[0;34m[[0m[0mstate_idx[0m[0;34m][0m[0;34m.[0m[0mcopy_[0m[0;34m([0m[0mfull_conv_states[0m[0;34m[[0m[0;34m...[0m[0;34m,[0m [0;34m-[0m[0mself[0m[0;34m.[0m[0mconv_kernel_size[0m[0;34m[[0m[0mstate_idx[0m[0;34m][0m [0;34m:[0m[0;34m][0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1225[0m         [0;31m# If we need to record the past, keep the full states for now to be able to rollback later[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1226[0m         [0;32melse[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+
+[0;31mTypeError[0m: bad operand type for unary -: 'NoneType'

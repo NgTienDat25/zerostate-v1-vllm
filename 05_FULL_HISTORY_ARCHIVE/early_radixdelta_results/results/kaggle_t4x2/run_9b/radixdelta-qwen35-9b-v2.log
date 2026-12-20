@@ -1,0 +1,56 @@
+[{"stream_name":"stderr","time":7.992364996,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.992422818,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.992429816,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.992433974,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.60544886,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.605476132,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.605480786,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.605486155,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.091968483,"data":"============================================================================================\n"}
+,{"stream_name":"stdout","time":16.092001494,"data":"RADIXDELTA GATE-1 REAL-WEIGHT VERIFICATION | PyTorch=2.11.0+cu130 | CUDA=True | GPUs=2\n"}
+,{"stream_name":"stdout","time":16.092007117,"data":"  GPU0: Tesla T4 (14.56 GB, SM75)\n"}
+,{"stream_name":"stdout","time":16.092011215,"data":"  GPU1: Tesla T4 (14.56 GB, SM75)\n"}
+,{"stream_name":"stdout","time":16.092015361,"data":"============================================================================================\n"}
+,{"stream_name":"stdout","time":17.511002883,"data":"[GPU Self-Check PASSED] RootA=2.07e-07 | RootB=2.07e-07 | 8-Branch Cascade=2.59e-07 | BF16-T_b=9.44x vs FP32-T_b=0.0272\n"}
+,{"stream_name":"stdout","time":42.689386732,"data":"\n"}
+,{"stream_name":"stdout","time":42.689438158,"data":"============================================================================================\n"}
+,{"stream_name":"stdout","time":42.689444118,"data":"LOADING REAL PRETRAINED HYBRID MODEL: Qwen/Qwen3.5-9B\n"}
+,{"stream_name":"stdout","time":42.689448515,"data":"============================================================================================\n"}
+,{"stream_name":"stderr","time":42.92719056,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":42.927227357,"data":"\n"}
+,{"stream_name":"stderr","time":42.927232747,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":189.762604625,"data":"[VRAM | Loaded Qwen/Qwen3.5-9B] GPU0: 8.40GB/8.41GB | GPU1: 9.14GB/9.15GB\n"}
+,{"stream_name":"stderr","time":194.196776052,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":194.196814081,"data":"\n"}
+,{"stream_name":"stderr","time":194.196832936,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":194.197808997,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":194.197848805,"data":"\n"}
+,{"stream_name":"stderr","time":194.197859164,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":197.209552959,"data":"[Qwen/Qwen3.5-9B | Exp1 Telemetry] 768 V-heads: median_horizon=260.9 toks | slow(\u003e256)=388/768 | native_state_err(FP16=0.00013, FP8=0.0177) | RealSink(beta=1.99): BF16-T_b=0.47x vs FP32-T_b=0.1317!\n"}
+,{"stream_name":"stderr","time":199.461605308,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":199.461660398,"data":"\n"}
+,{"stream_name":"stderr","time":199.46166648,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":199.470949377,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":199.470970529,"data":"\n"}
+,{"stream_name":"stderr","time":199.470975028,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":1621.269190184,"data":"[Qwen/Qwen3.5-9B | Exp2 Fidelity] Tree Top-1: AdjFP16=100.0% (KL=2.44e-05, 2.14x smaller) | AdjFP8=100.0% (3.83x smaller) | RegTrack Acc: Eager=100.0% vs AdjFP8=100.0% vs SufW32=18.75% | GSM8K Acc: Eager=95.0% vs AdjFP16=95.0% vs AdjFP8=95.0% vs SufW32=75.0%\n"}
+,{"stream_name":"stdout","time":1685.110781307,"data":"[Qwen/Qwen3.5-9B | Exp3 CacheBlend RAG] Layer-0 Splice Err: RD-Adjoint=1.64e-04 vs RD-Direct=0.7078 (4321.8x better!) | E2E Permuted RAG Acc: Oracle=87.5% | Adj(0% recomp)=31.25% (KL=1.0189) | Adj+1Page(13.11% recomp)=12.5% (KL=1.7909) | Direct+1Page=12.5% (KL=1.9020)\n"}
+,{"stream_name":"stdout","time":1747.670597964,"data":"[Qwen/Qwen3.5-9B | Exp5 4K VLM Case Study] MicroStrip-ViT (9216 patches): 2592.0MB -\u003e 72.0MB (36.0x smaller, rel_err=1.27e-02) | ChartQA Acc: Eager=81.25% | AdjFP16=81.25% | AdjFP8=81.25% | SufW32=87.5%\n"}
+,{"stream_name":"stdout","time":1747.763864197,"data":"\n"}
+,{"stream_name":"stdout","time":1747.763897784,"data":"[UNLOADING Qwen/Qwen3.5-9B] Completed in 1705.0s. Releasing VRAM...\n"}
+,{"stream_name":"stdout","time":1748.665101479,"data":"[VRAM | After unloading Qwen/Qwen3.5-9B] GPU0: 0.01GB/0.02GB | GPU1: 0.01GB/0.04GB\n"}
+,{"stream_name":"stdout","time":1748.66866724,"data":"\n"}
+,{"stream_name":"stdout","time":1749.48823329,"data":"============================================================================================\n"}
+,{"stream_name":"stdout","time":1749.488281153,"data":"ALL RADIXDELTA KAGGLE T4x2 EXPERIMENTS (Qwen3.5-9B Full Exp1-5) COMPLETED IN 28.43 MIN!\n"}
+,{"stream_name":"stdout","time":1749.488287168,"data":"Saved JSON -\u003e /kaggle/working/radixdelta_t4x2_9b_results.json\n"}
+,{"stream_name":"stdout","time":1749.488292892,"data":"Saved MD   -\u003e /kaggle/working/radixdelta_9b_summary.md\n"}
+,{"stream_name":"stdout","time":1749.488297865,"data":"============================================================================================\n"}
+,{"stream_name":"stderr","time":1754.392240766,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1754.392269161,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1754.577221205,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1754.577246421,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1755.394204179,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1755.521192281,"data":"[NbConvertApp] Writing 576507 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1758.006666488,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1759.160380991,"data":"[NbConvertApp] Writing 1286141 bytes to __results__.html\n"}
+]

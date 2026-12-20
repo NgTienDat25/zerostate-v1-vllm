@@ -1,0 +1,913 @@
+{
+  "step0_vllm_env": {
+    "tmp_pkg_dir": "/tmp/vllm_v1_pkg",
+    "torch_before": "2.11.0+cu130",
+    "transformers_before": "5.27.1",
+    "installed_deps": [
+      "pybase64",
+      "cbor2",
+      "msgspec",
+      "py-cpuinfo",
+      "partial-json-parser",
+      "pyzmq",
+      "python-json-logger",
+      "ijson",
+      "setproctitle",
+      "compressed-tensors",
+      "depyf",
+      "llguidance",
+      "outlines-core",
+      "xgrammar",
+      "apache-tvm-ffi",
+      "loguru",
+      "gguf",
+      "mistral-common",
+      "prometheus-fastapi-instrumentator",
+      "model-hosting-container-standards",
+      "oss-harmony",
+      "opentelemetry-api",
+      "opentelemetry-sdk",
+      "opentelemetry-exporter-otlp",
+      "opentelemetry-semantic-conventions-ai",
+      "protobuf",
+      "outlines_core",
+      "mistral_common",
+      "pyyaml",
+      "anthropic",
+      "mcp"
+    ],
+    "auto_healed_deps": [],
+    "vllm_version": "0.35.0",
+    "imported_modules": {
+      "vllm": true,
+      "vllm.v1.kv_cache_interface": true,
+      "vllm.v1.core.block_pool": true,
+      "vllm.v1.core.kv_cache_utils": true,
+      "vllm.v1.core.kv_cache_coordinator": true,
+      "vllm.v1.core.kv_cache_manager": true,
+      "vllm.entrypoints.llm": true,
+      "compressed_tensors": true
+    },
+    "all_core_imported": true,
+    "error": null,
+    "torch_after": "2.11.0+cu130",
+    "transformers_after": "5.27.1",
+    "kv_cache_interface_exports": [
+      "AttentionSpec",
+      "Fraction",
+      "HiSparseHotPageSpec",
+      "HiSparsePageSpec",
+      "HiddenStateCacheSpec",
+      "IntEnum",
+      "KVCacheConfig",
+      "KVCacheGroup",
+      "KVCacheGroupRole",
+      "KVCacheLayerConfig",
+      "KVCacheLayout",
+      "KVCacheSpec",
+      "KVCacheSpecKind",
+      "KVCacheStage",
+      "KVCacheTensor",
+      "KVQuantMode",
+      "MLAAttentionSpec",
+      "MambaAttentionBackendEnum",
+      "MambaSpec",
+      "ManagerConfig",
+      "Mapping",
+      "PrefixLookupGroup",
+      "Sequence",
+      "SparseCacheRole",
+      "StrEnum",
+      "cached_property"
+    ],
+    "kv_cache_utils_hybrid_fns": [
+      "generate_scheduler_kv_cache_config",
+      "get_max_concurrency_for_kv_cache_config",
+      "is_mamba_group",
+      "is_mamba_prefix_caching_group",
+      "resolve_cache_hit_alignment_tokens"
+    ],
+    "block_pool_touch_sig": "(self, blocks: collections.abc.Sequence[vllm.v1.core.kv_cache_utils.KVCacheBlock]) -> None",
+    "qwen_gdn_linear_attn_imported": true
+  },
+  "proof1_real_upstream_vllm_v1_blockpool": {
+    "granite_fp32_mamba": {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "kv_pool_budget_mib": 7737.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 1040,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 952,
+            "max_logical_blocks": 95,
+            "effective_kv_tokens": 98800,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 72.9,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 53.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 37.9,
+              "fragmentation_waste_pct": 27.2,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 1.02,
+              "fragmentation_waste_pct": 19.67,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 955,
+            "max_logical_blocks": 95,
+            "effective_kv_tokens": 1520,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 72.9,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 5.64,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 497,
+              "max_concurrent_seqs": 4
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 1.11,
+              "fragmentation_waste_pct": 0.82,
+              "preemptions": 500,
+              "max_concurrent_seqs": 3
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 9.47,
+              "fragmentation_waste_pct": 0.4,
+              "preemptions": 500,
+              "max_concurrent_seqs": 1
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 57115,
+            "max_logical_blocks": 57115,
+            "effective_kv_tokens": 913840,
+            "scratchpad_mib": 583.17,
+            "centroid_reserved_mib": 14.38,
+            "mamba_page_mib_all_layers": 72.9,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 9.25,
+      "capacity_gain_zerostate_vs_all_x": 601.21
+    },
+    "granite_fp16_mamba": {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "kv_pool_budget_mib": 7737.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 528,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 1875,
+            "max_logical_blocks": 187,
+            "effective_kv_tokens": 98736,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 36.9,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 31.85,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 38.88,
+              "fragmentation_waste_pct": 16.83,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 6.25,
+              "fragmentation_waste_pct": 11.31,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 1887,
+            "max_logical_blocks": 188,
+            "effective_kv_tokens": 3008,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 36.9,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 16.45,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 401,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 6.39,
+              "fragmentation_waste_pct": 0.58,
+              "preemptions": 499,
+              "max_concurrent_seqs": 7
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 7.05,
+              "fragmentation_waste_pct": 0.35,
+              "preemptions": 499,
+              "max_concurrent_seqs": 2
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 59414,
+            "max_logical_blocks": 59414,
+            "effective_kv_tokens": 950624,
+            "scratchpad_mib": 295.17,
+            "centroid_reserved_mib": 14.96,
+            "mamba_page_mib_all_layers": 36.9,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 9.63,
+      "capacity_gain_zerostate_vs_all_x": 316.03
+    },
+    "qwen35_fp32_gdn": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "kv_pool_budget_mib": 5166.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 528,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 313,
+            "max_logical_blocks": 78,
+            "effective_kv_tokens": 41184,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 49.12,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 31.85,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 4.53,
+              "fragmentation_waste_pct": 16.83,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 4.24,
+              "fragmentation_waste_pct": 11.31,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 315,
+            "max_logical_blocks": 78,
+            "effective_kv_tokens": 1248,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 49.12,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 2.28,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 498,
+              "max_concurrent_seqs": 3
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.77,
+              "fragmentation_waste_pct": 0.98,
+              "preemptions": 500,
+              "max_concurrent_seqs": 3
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 9.84,
+              "fragmentation_waste_pct": 0.32,
+              "preemptions": 500,
+              "max_concurrent_seqs": 1
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 9517,
+            "max_logical_blocks": 9517,
+            "effective_kv_tokens": 152272,
+            "scratchpad_mib": 393.0,
+            "centroid_reserved_mib": 14.09,
+            "mamba_page_mib_all_layers": 49.12,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 3.7,
+      "capacity_gain_zerostate_vs_all_x": 122.01
+    },
+    "ref_51250_784tok": {
+      "model_id": "Qwen/Qwen3.5-MoE-Ref51250",
+      "kv_pool_budget_mib": 5166.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 784,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 210,
+            "max_logical_blocks": 52,
+            "effective_kv_tokens": 40768,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 73.12,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 38.95,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 1.77,
+              "fragmentation_waste_pct": 22.44,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 1.0,
+              "fragmentation_waste_pct": 16.02,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 211,
+            "max_logical_blocks": 52,
+            "effective_kv_tokens": 832,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 73.12,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 499,
+              "max_concurrent_seqs": 2
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 1.26,
+              "preemptions": 500,
+              "max_concurrent_seqs": 1
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 0.0,
+              "preemptions": 500,
+              "max_concurrent_seqs": 0
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 9134,
+            "max_logical_blocks": 9134,
+            "effective_kv_tokens": 146144,
+            "scratchpad_mib": 585.0,
+            "centroid_reserved_mib": 13.52,
+            "mamba_page_mib_all_layers": 73.12,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 3.58,
+      "capacity_gain_zerostate_vs_all_x": 175.65
+    }
+  },
+  "proof2_live_tier1_llm_boot_t4": {
+    "granite": {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "booted": false,
+      "attempts": [
+        {
+          "model_id": "ibm-granite/granite-4.0-h-micro",
+          "backend": "AUTO",
+          "gpu_id": 0,
+          "returncode": 1,
+          "elapsed_sec": 70.5,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [
+            "(MainProcess pid=142) INFO 12-14 18:34:49 [utils.py:415]   attention |    36 | MAMBA2_ATTN             | model.layers.[0-39 (36)].mamba",
+            "(MainProcess pid=142) INFO 12-14 18:34:49 [utils.py:415]   linear    |   198 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-39 (36)].mamba.{conv1d,in_proj,out_proj}, model.layers.[0-39].shared_mlp.{input_linear,output_linear}, model.layers.[5-35 (4)].self_attn.{qkv_proj,o_proj}, lm_head",
+            "[rank0]: ModuleNotFoundError: No module named 'flashinfer'"
+          ],
+          "stderr_tail": "ne/core_client.py\", line 150, in make_client\n[rank0]:     return InprocClient(vllm_config, executor_class, collect_stats)\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core_client.py\", line 419, in __init__\n[rank0]:     self.engine_core = EngineCore(\n[rank0]:                        ~~~~~~~~~~^\n[rank0]:         vllm_config,\n[rank0]:         ^^^^^^^^^^^^\n[rank0]:     ...<2 lines>...\n[rank0]:         executor_fail_callback=executor_fail_callback,\n[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:     )\n[rank0]:     ^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core.py\", line 167, in __init__\n[rank0]:     self.model_executor = executor_class(vllm_config)\n[rank0]:                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/abstract.py\", line 123, in __init__\n[rank0]:     self._init_executor()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/uniproc_executor.py\", line 74, in _init_executor\n[rank0]:     self.driver_worker.load_model()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu_worker.py\", line 664, in load_model\n[rank0]:     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/model_runner.py\", line 540, in load_model\n[rank0]:     self.sampler = Sampler(**sampler_kwargs)\n[rank0]:                    ~~~~~~~^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/sample/sampler.py\", line 92, in __init__\n[rank0]:     not return_sampling_mask and flashinfer_sampler_supported()\n[rank0]:                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/sample/ops/topk_topp_sampler.py\", line 94, in flashinfer_sampler_supported\n[rank0]:     from vllm.v1.attention.backends.flashinfer import FlashInferBackend\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/attention/backends/flashinfer.py\", line 13, in <module>\n[rank0]:     from flashinfer import (\n[rank0]:     ...<7 lines>...\n[rank0]:     )\n[rank0]: ModuleNotFoundError: No module named 'flashinfer'\n[rank0]:[W1214 18:34:49.324350741 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())",
+          "auto_healed_during_boot": []
+        },
+        {
+          "model_id": "ibm-granite/granite-4.0-h-micro",
+          "backend": "TRITON_ATTN",
+          "gpu_id": 0,
+          "returncode": 1,
+          "elapsed_sec": 23.1,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [
+            "(MainProcess pid=288) INFO 12-14 18:35:13 [utils.py:415]   attention |    36 | MAMBA2_ATTN             | model.layers.[0-39 (36)].mamba",
+            "(MainProcess pid=288) INFO 12-14 18:35:13 [utils.py:415]   linear    |   198 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-39 (36)].mamba.{conv1d,in_proj,out_proj}, model.layers.[0-39].shared_mlp.{input_linear,output_linear}, model.layers.[5-35 (4)].self_attn.{qkv_proj,o_proj}, lm_head",
+            "[rank0]: ModuleNotFoundError: No module named 'flashinfer'"
+          ],
+          "stderr_tail": "ne/core_client.py\", line 150, in make_client\n[rank0]:     return InprocClient(vllm_config, executor_class, collect_stats)\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core_client.py\", line 419, in __init__\n[rank0]:     self.engine_core = EngineCore(\n[rank0]:                        ~~~~~~~~~~^\n[rank0]:         vllm_config,\n[rank0]:         ^^^^^^^^^^^^\n[rank0]:     ...<2 lines>...\n[rank0]:         executor_fail_callback=executor_fail_callback,\n[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:     )\n[rank0]:     ^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core.py\", line 167, in __init__\n[rank0]:     self.model_executor = executor_class(vllm_config)\n[rank0]:                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/abstract.py\", line 123, in __init__\n[rank0]:     self._init_executor()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/uniproc_executor.py\", line 74, in _init_executor\n[rank0]:     self.driver_worker.load_model()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu_worker.py\", line 664, in load_model\n[rank0]:     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/model_runner.py\", line 540, in load_model\n[rank0]:     self.sampler = Sampler(**sampler_kwargs)\n[rank0]:                    ~~~~~~~^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/sample/sampler.py\", line 92, in __init__\n[rank0]:     not return_sampling_mask and flashinfer_sampler_supported()\n[rank0]:                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/sample/ops/topk_topp_sampler.py\", line 94, in flashinfer_sampler_supported\n[rank0]:     from vllm.v1.attention.backends.flashinfer import FlashInferBackend\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/attention/backends/flashinfer.py\", line 13, in <module>\n[rank0]:     from flashinfer import (\n[rank0]:     ...<7 lines>...\n[rank0]:     )\n[rank0]: ModuleNotFoundError: No module named 'flashinfer'\n[rank0]:[W1214 18:35:13.206318552 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())",
+          "auto_healed_during_boot": []
+        },
+        {
+          "model_id": "ibm-granite/granite-4.0-h-micro",
+          "backend": "FLEX_ATTENTION",
+          "gpu_id": 0,
+          "returncode": 1,
+          "elapsed_sec": 22.6,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [
+            "(MainProcess pid=381) INFO 12-14 18:35:36 [utils.py:415]   attention |    36 | MAMBA2_ATTN             | model.layers.[0-39 (36)].mamba",
+            "(MainProcess pid=381) INFO 12-14 18:35:36 [utils.py:415]   linear    |   198 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-39 (36)].mamba.{conv1d,in_proj,out_proj}, model.layers.[0-39].shared_mlp.{input_linear,output_linear}, model.layers.[5-35 (4)].self_attn.{qkv_proj,o_proj}, lm_head",
+            "[rank0]: ModuleNotFoundError: No module named 'flashinfer'"
+          ],
+          "stderr_tail": "ne/core_client.py\", line 150, in make_client\n[rank0]:     return InprocClient(vllm_config, executor_class, collect_stats)\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core_client.py\", line 419, in __init__\n[rank0]:     self.engine_core = EngineCore(\n[rank0]:                        ~~~~~~~~~~^\n[rank0]:         vllm_config,\n[rank0]:         ^^^^^^^^^^^^\n[rank0]:     ...<2 lines>...\n[rank0]:         executor_fail_callback=executor_fail_callback,\n[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:     )\n[rank0]:     ^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core.py\", line 167, in __init__\n[rank0]:     self.model_executor = executor_class(vllm_config)\n[rank0]:                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/abstract.py\", line 123, in __init__\n[rank0]:     self._init_executor()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/uniproc_executor.py\", line 74, in _init_executor\n[rank0]:     self.driver_worker.load_model()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu_worker.py\", line 664, in load_model\n[rank0]:     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/model_runner.py\", line 540, in load_model\n[rank0]:     self.sampler = Sampler(**sampler_kwargs)\n[rank0]:                    ~~~~~~~^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/sample/sampler.py\", line 92, in __init__\n[rank0]:     not return_sampling_mask and flashinfer_sampler_supported()\n[rank0]:                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/sample/ops/topk_topp_sampler.py\", line 94, in flashinfer_sampler_supported\n[rank0]:     from vllm.v1.attention.backends.flashinfer import FlashInferBackend\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/attention/backends/flashinfer.py\", line 13, in <module>\n[rank0]:     from flashinfer import (\n[rank0]:     ...<7 lines>...\n[rank0]:     )\n[rank0]: ModuleNotFoundError: No module named 'flashinfer'\n[rank0]:[W1214 18:35:37.366680107 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())",
+          "auto_healed_during_boot": []
+        }
+      ]
+    },
+    "qwen35": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "booted": false,
+      "attempts": [
+        {
+          "model_id": "Qwen/Qwen3.5-4B",
+          "backend": "AUTO",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 94.2,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [
+            "[rank0]: ModuleNotFoundError: No module named 'flashinfer'"
+          ],
+          "stderr_tail": "ne/core_client.py\", line 150, in make_client\n[rank0]:     return InprocClient(vllm_config, executor_class, collect_stats)\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core_client.py\", line 419, in __init__\n[rank0]:     self.engine_core = EngineCore(\n[rank0]:                        ~~~~~~~~~~^\n[rank0]:         vllm_config,\n[rank0]:         ^^^^^^^^^^^^\n[rank0]:     ...<2 lines>...\n[rank0]:         executor_fail_callback=executor_fail_callback,\n[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:     )\n[rank0]:     ^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core.py\", line 167, in __init__\n[rank0]:     self.model_executor = executor_class(vllm_config)\n[rank0]:                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/abstract.py\", line 123, in __init__\n[rank0]:     self._init_executor()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/uniproc_executor.py\", line 74, in _init_executor\n[rank0]:     self.driver_worker.load_model()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu_worker.py\", line 664, in load_model\n[rank0]:     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/model_runner.py\", line 540, in load_model\n[rank0]:     self.sampler = Sampler(**sampler_kwargs)\n[rank0]:                    ~~~~~~~^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/sample/sampler.py\", line 92, in __init__\n[rank0]:     not return_sampling_mask and flashinfer_sampler_supported()\n[rank0]:                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/sample/ops/topk_topp_sampler.py\", line 94, in flashinfer_sampler_supported\n[rank0]:     from vllm.v1.attention.backends.flashinfer import FlashInferBackend\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/attention/backends/flashinfer.py\", line 13, in <module>\n[rank0]:     from flashinfer import (\n[rank0]:     ...<7 lines>...\n[rank0]:     )\n[rank0]: ModuleNotFoundError: No module named 'flashinfer'\n[rank0]:[W1214 18:38:13.185959829 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())",
+          "auto_healed_during_boot": [
+            "pycountry",
+            "pydantic-extra-types"
+          ]
+        },
+        {
+          "model_id": "Qwen/Qwen3.5-4B",
+          "backend": "TRITON_ATTN",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 32.1,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [
+            "[rank0]: ModuleNotFoundError: No module named 'flashinfer'"
+          ],
+          "stderr_tail": "ne/core_client.py\", line 150, in make_client\n[rank0]:     return InprocClient(vllm_config, executor_class, collect_stats)\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core_client.py\", line 419, in __init__\n[rank0]:     self.engine_core = EngineCore(\n[rank0]:                        ~~~~~~~~~~^\n[rank0]:         vllm_config,\n[rank0]:         ^^^^^^^^^^^^\n[rank0]:     ...<2 lines>...\n[rank0]:         executor_fail_callback=executor_fail_callback,\n[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:     )\n[rank0]:     ^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core.py\", line 167, in __init__\n[rank0]:     self.model_executor = executor_class(vllm_config)\n[rank0]:                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/abstract.py\", line 123, in __init__\n[rank0]:     self._init_executor()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/uniproc_executor.py\", line 74, in _init_executor\n[rank0]:     self.driver_worker.load_model()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu_worker.py\", line 664, in load_model\n[rank0]:     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/model_runner.py\", line 540, in load_model\n[rank0]:     self.sampler = Sampler(**sampler_kwargs)\n[rank0]:                    ~~~~~~~^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/sample/sampler.py\", line 92, in __init__\n[rank0]:     not return_sampling_mask and flashinfer_sampler_supported()\n[rank0]:                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/sample/ops/topk_topp_sampler.py\", line 94, in flashinfer_sampler_supported\n[rank0]:     from vllm.v1.attention.backends.flashinfer import FlashInferBackend\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/attention/backends/flashinfer.py\", line 13, in <module>\n[rank0]:     from flashinfer import (\n[rank0]:     ...<7 lines>...\n[rank0]:     )\n[rank0]: ModuleNotFoundError: No module named 'flashinfer'\n[rank0]:[W1214 18:38:46.903533703 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())",
+          "auto_healed_during_boot": []
+        },
+        {
+          "model_id": "Qwen/Qwen3.5-4B",
+          "backend": "FLEX_ATTENTION",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 32.0,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [
+            "[rank0]: ModuleNotFoundError: No module named 'flashinfer'"
+          ],
+          "stderr_tail": "ne/core_client.py\", line 150, in make_client\n[rank0]:     return InprocClient(vllm_config, executor_class, collect_stats)\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core_client.py\", line 419, in __init__\n[rank0]:     self.engine_core = EngineCore(\n[rank0]:                        ~~~~~~~~~~^\n[rank0]:         vllm_config,\n[rank0]:         ^^^^^^^^^^^^\n[rank0]:     ...<2 lines>...\n[rank0]:         executor_fail_callback=executor_fail_callback,\n[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:     )\n[rank0]:     ^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core.py\", line 167, in __init__\n[rank0]:     self.model_executor = executor_class(vllm_config)\n[rank0]:                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/abstract.py\", line 123, in __init__\n[rank0]:     self._init_executor()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/uniproc_executor.py\", line 74, in _init_executor\n[rank0]:     self.driver_worker.load_model()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu_worker.py\", line 664, in load_model\n[rank0]:     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/model_runner.py\", line 540, in load_model\n[rank0]:     self.sampler = Sampler(**sampler_kwargs)\n[rank0]:                    ~~~~~~~^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/sample/sampler.py\", line 92, in __init__\n[rank0]:     not return_sampling_mask and flashinfer_sampler_supported()\n[rank0]:                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/sample/ops/topk_topp_sampler.py\", line 94, in flashinfer_sampler_supported\n[rank0]:     from vllm.v1.attention.backends.flashinfer import FlashInferBackend\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/attention/backends/flashinfer.py\", line 13, in <module>\n[rank0]:     from flashinfer import (\n[rank0]:     ...<7 lines>...\n[rank0]:     )\n[rank0]: ModuleNotFoundError: No module named 'flashinfer'\n[rank0]:[W1214 18:39:19.381407348 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())",
+          "auto_healed_during_boot": []
+        }
+      ]
+    },
+    "granite_1b_extra": {
+      "model_id": "ibm-granite/granite-4.0-h-1b",
+      "booted": false,
+      "attempts": [
+        {
+          "model_id": "ibm-granite/granite-4.0-h-1b",
+          "backend": "AUTO",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 39.6,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [
+            "(MainProcess pid=917) INFO 12-14 18:39:58 [utils.py:415]   attention |    36 | MAMBA2_ATTN             | model.layers.[0-39 (36)].mamba",
+            "(MainProcess pid=917) INFO 12-14 18:39:58 [utils.py:415]   linear    |   198 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-39 (36)].mamba.{conv1d,in_proj,out_proj}, model.layers.[0-39].shared_mlp.{input_linear,output_linear}, model.layers.[5-35 (4)].self_attn.{qkv_proj,o_proj}, lm_head",
+            "[rank0]: ModuleNotFoundError: No module named 'flashinfer'"
+          ],
+          "stderr_tail": "ne/core_client.py\", line 150, in make_client\n[rank0]:     return InprocClient(vllm_config, executor_class, collect_stats)\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core_client.py\", line 419, in __init__\n[rank0]:     self.engine_core = EngineCore(\n[rank0]:                        ~~~~~~~~~~^\n[rank0]:         vllm_config,\n[rank0]:         ^^^^^^^^^^^^\n[rank0]:     ...<2 lines>...\n[rank0]:         executor_fail_callback=executor_fail_callback,\n[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:     )\n[rank0]:     ^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core.py\", line 167, in __init__\n[rank0]:     self.model_executor = executor_class(vllm_config)\n[rank0]:                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/abstract.py\", line 123, in __init__\n[rank0]:     self._init_executor()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/uniproc_executor.py\", line 74, in _init_executor\n[rank0]:     self.driver_worker.load_model()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu_worker.py\", line 664, in load_model\n[rank0]:     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/model_runner.py\", line 540, in load_model\n[rank0]:     self.sampler = Sampler(**sampler_kwargs)\n[rank0]:                    ~~~~~~~^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/sample/sampler.py\", line 92, in __init__\n[rank0]:     not return_sampling_mask and flashinfer_sampler_supported()\n[rank0]:                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/sample/ops/topk_topp_sampler.py\", line 94, in flashinfer_sampler_supported\n[rank0]:     from vllm.v1.attention.backends.flashinfer import FlashInferBackend\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/attention/backends/flashinfer.py\", line 13, in <module>\n[rank0]:     from flashinfer import (\n[rank0]:     ...<7 lines>...\n[rank0]:     )\n[rank0]: ModuleNotFoundError: No module named 'flashinfer'\n[rank0]:[W1214 18:39:59.534282231 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())",
+          "auto_healed_during_boot": []
+        },
+        {
+          "model_id": "ibm-granite/granite-4.0-h-1b",
+          "backend": "TRITON_ATTN",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 19.3,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [
+            "(MainProcess pid=1032) INFO 12-14 18:40:18 [utils.py:415]   attention |    36 | MAMBA2_ATTN             | model.layers.[0-39 (36)].mamba",
+            "(MainProcess pid=1032) INFO 12-14 18:40:18 [utils.py:415]   linear    |   198 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-39 (36)].mamba.{conv1d,in_proj,out_proj}, model.layers.[0-39].shared_mlp.{input_linear,output_linear}, model.layers.[5-35 (4)].self_attn.{qkv_proj,o_proj}, lm_head",
+            "[rank0]: ModuleNotFoundError: No module named 'flashinfer'"
+          ],
+          "stderr_tail": "ne/core_client.py\", line 150, in make_client\n[rank0]:     return InprocClient(vllm_config, executor_class, collect_stats)\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core_client.py\", line 419, in __init__\n[rank0]:     self.engine_core = EngineCore(\n[rank0]:                        ~~~~~~~~~~^\n[rank0]:         vllm_config,\n[rank0]:         ^^^^^^^^^^^^\n[rank0]:     ...<2 lines>...\n[rank0]:         executor_fail_callback=executor_fail_callback,\n[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:     )\n[rank0]:     ^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core.py\", line 167, in __init__\n[rank0]:     self.model_executor = executor_class(vllm_config)\n[rank0]:                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/abstract.py\", line 123, in __init__\n[rank0]:     self._init_executor()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/uniproc_executor.py\", line 74, in _init_executor\n[rank0]:     self.driver_worker.load_model()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu_worker.py\", line 664, in load_model\n[rank0]:     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/model_runner.py\", line 540, in load_model\n[rank0]:     self.sampler = Sampler(**sampler_kwargs)\n[rank0]:                    ~~~~~~~^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/sample/sampler.py\", line 92, in __init__\n[rank0]:     not return_sampling_mask and flashinfer_sampler_supported()\n[rank0]:                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/sample/ops/topk_topp_sampler.py\", line 94, in flashinfer_sampler_supported\n[rank0]:     from vllm.v1.attention.backends.flashinfer import FlashInferBackend\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/attention/backends/flashinfer.py\", line 13, in <module>\n[rank0]:     from flashinfer import (\n[rank0]:     ...<7 lines>...\n[rank0]:     )\n[rank0]: ModuleNotFoundError: No module named 'flashinfer'\n[rank0]:[W1214 18:40:18.339486423 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())",
+          "auto_healed_during_boot": []
+        },
+        {
+          "model_id": "ibm-granite/granite-4.0-h-1b",
+          "backend": "FLEX_ATTENTION",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 19.6,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [
+            "(MainProcess pid=1121) INFO 12-14 18:40:38 [utils.py:415]   attention |    36 | MAMBA2_ATTN             | model.layers.[0-39 (36)].mamba",
+            "(MainProcess pid=1121) INFO 12-14 18:40:38 [utils.py:415]   linear    |   198 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-39 (36)].mamba.{conv1d,in_proj,out_proj}, model.layers.[0-39].shared_mlp.{input_linear,output_linear}, model.layers.[5-35 (4)].self_attn.{qkv_proj,o_proj}, lm_head",
+            "[rank0]: ModuleNotFoundError: No module named 'flashinfer'"
+          ],
+          "stderr_tail": "ne/core_client.py\", line 150, in make_client\n[rank0]:     return InprocClient(vllm_config, executor_class, collect_stats)\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core_client.py\", line 419, in __init__\n[rank0]:     self.engine_core = EngineCore(\n[rank0]:                        ~~~~~~~~~~^\n[rank0]:         vllm_config,\n[rank0]:         ^^^^^^^^^^^^\n[rank0]:     ...<2 lines>...\n[rank0]:         executor_fail_callback=executor_fail_callback,\n[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:     )\n[rank0]:     ^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core.py\", line 167, in __init__\n[rank0]:     self.model_executor = executor_class(vllm_config)\n[rank0]:                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/abstract.py\", line 123, in __init__\n[rank0]:     self._init_executor()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/executor/uniproc_executor.py\", line 74, in _init_executor\n[rank0]:     self.driver_worker.load_model()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu_worker.py\", line 664, in load_model\n[rank0]:     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/model_runner.py\", line 540, in load_model\n[rank0]:     self.sampler = Sampler(**sampler_kwargs)\n[rank0]:                    ~~~~~~~^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/worker/gpu/sample/sampler.py\", line 92, in __init__\n[rank0]:     not return_sampling_mask and flashinfer_sampler_supported()\n[rank0]:                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/sample/ops/topk_topp_sampler.py\", line 94, in flashinfer_sampler_supported\n[rank0]:     from vllm.v1.attention.backends.flashinfer import FlashInferBackend\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/attention/backends/flashinfer.py\", line 13, in <module>\n[rank0]:     from flashinfer import (\n[rank0]:     ...<7 lines>...\n[rank0]:     )\n[rank0]: ModuleNotFoundError: No module named 'flashinfer'\n[rank0]:[W1214 18:40:39.533621136 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())",
+          "auto_healed_during_boot": []
+        }
+      ]
+    }
+  },
+  "elapsed_sec": 501.9
+}

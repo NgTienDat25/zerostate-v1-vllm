@@ -1,0 +1,53 @@
+{
+  "audits": {
+    "qwen35_d128_fp8_weyl": {
+      "d": 128,
+      "unclamped_norm": 1.55324,
+      "clamped_norm": 1.0,
+      "rho_scale": 0.643815,
+      "K16_unclamped_norm": 1147.68,
+      "K16_clamped_norm": 1.0
+    },
+    "anisotropic_long_L_inversion": {
+      "L": 512,
+      "d": 128,
+      "lb_jensen_fro2": 111.928,
+      "emp_fro2": 111.918,
+      "ub_superop_fro2": 127.943,
+      "mean_rank_Phi_HIGH": 112.0,
+      "mean_rank_Phi_minus_I_LOW": 16.0
+    },
+    "exact_dynamic_lp_competitive": {
+      "static_lp_integrality_gap_max": 1.0,
+      "n_dynamic_pruning_trees": 30,
+      "radix_promote_tree_pp": {
+        "mean_ratio": 1.1069,
+        "max_ratio": 1.2136
+      },
+      "radix_promote_tree_v1_dinkelbach": {
+        "mean_ratio": 1.1392,
+        "max_ratio": 1.2366
+      },
+      "single_node_parallel_greedy": {
+        "mean_ratio": 1.1398,
+        "max_ratio": 1.2238
+      }
+    },
+    "yao_model1_omega_log_d": {
+      "exact_det_f_D": {
+        "4": 2,
+        "8": 3,
+        "16": 4,
+        "32": 5
+      },
+      "log2_D_plus_1": {
+        "4": 2.322,
+        "8": 3.17,
+        "16": 4.087,
+        "32": 5.044
+      }
+    }
+  },
+  "elapsed_sec": 1.05,
+  "all_passed": true
+}

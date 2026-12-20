@@ -1,0 +1,68 @@
+{
+  "griffiths_phase_rms_susceptibility": {
+    "t_16": {
+      "rms_chi_conservative": 0.6571,
+      "rms_chi_heavy_tail": 0.6635,
+      "frac_pruned_1e3_conservative": 0.0482,
+      "frac_pruned_1e3_heavy_tail": 0.0482
+    },
+    "t_64": {
+      "rms_chi_conservative": 0.4564,
+      "rms_chi_heavy_tail": 0.486,
+      "frac_pruned_1e3_conservative": 0.3242,
+      "frac_pruned_1e3_heavy_tail": 0.3242
+    },
+    "t_128": {
+      "rms_chi_conservative": 0.325,
+      "rms_chi_heavy_tail": 0.387,
+      "frac_pruned_1e3_conservative": 0.3789,
+      "frac_pruned_1e3_heavy_tail": 0.3789
+    },
+    "t_256": {
+      "rms_chi_conservative": 0.1844,
+      "rms_chi_heavy_tail": 0.3034,
+      "frac_pruned_1e3_conservative": 0.5091,
+      "frac_pruned_1e3_heavy_tail": 0.5091
+    },
+    "t_512": {
+      "rms_chi_conservative": 0.0679,
+      "rms_chi_heavy_tail": 0.2531,
+      "frac_pruned_1e3_conservative": 0.5872,
+      "frac_pruned_1e3_heavy_tail": 0.5872
+    },
+    "t_1024": {
+      "rms_chi_conservative": 0.0104,
+      "rms_chi_heavy_tail": 0.2263,
+      "frac_pruned_1e3_conservative": 0.75,
+      "frac_pruned_1e3_heavy_tail": 0.75
+    },
+    "t_2048": {
+      "rms_chi_conservative": 0.0003,
+      "rms_chi_heavy_tail": 0.2106,
+      "frac_pruned_1e3_conservative": 1.0,
+      "frac_pruned_1e3_heavy_tail": 0.8997
+    },
+    "t_4096": {
+      "rms_chi_conservative": 0.0,
+      "rms_chi_heavy_tail": 0.1967,
+      "frac_pruned_1e3_conservative": 1.0,
+      "frac_pruned_1e3_heavy_tail": 0.9089
+    }
+  },
+  "layer3_psys_virtual_sink_stripping": {
+    "raw_standalone_mean_cross_mass_gamma": 0.5366,
+    "psys_stripped_bulk_mean_gamma": 0.1008,
+    "psys_stripped_coref_mean_gamma": 0.2097,
+    "bulk_mass_reduction_x": 5.32,
+    "coref_recall_top10pct_by_sum_gamma": 0.24,
+    "coref_recall_top10pct_by_peak_cross_attn": 0.96
+  },
+  "k4_chained_monoid_precision_ultraslow": {
+    "fp32": 0.0,
+    "fp16": 0.000208,
+    "bf16": 0.001729,
+    "fp8_clamped": 0.0254694,
+    "fp8_unclamped": 0.0254694
+  },
+  "elapsed_sec": 0.3
+}

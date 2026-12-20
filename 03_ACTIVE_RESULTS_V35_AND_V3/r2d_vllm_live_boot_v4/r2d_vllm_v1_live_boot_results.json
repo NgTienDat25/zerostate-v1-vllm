@@ -1,0 +1,1003 @@
+{
+  "step0_vllm_env": {
+    "tmp_pkg_dir": "/tmp/vllm_v1_pkg",
+    "torch_before": "2.11.0+cu130",
+    "transformers_before": "5.27.1",
+    "installed_deps": [
+      "pybase64",
+      "cbor2",
+      "msgspec",
+      "py-cpuinfo",
+      "partial-json-parser",
+      "pyzmq",
+      "python-json-logger",
+      "ijson",
+      "setproctitle",
+      "compressed-tensors",
+      "depyf",
+      "llguidance",
+      "outlines-core",
+      "xgrammar",
+      "apache-tvm-ffi",
+      "loguru",
+      "gguf",
+      "pycountry",
+      "pydantic-extra-types",
+      "mistral-common",
+      "prometheus-fastapi-instrumentator",
+      "model-hosting-container-standards",
+      "oss-harmony",
+      "opentelemetry-api",
+      "opentelemetry-sdk",
+      "opentelemetry-exporter-otlp",
+      "opentelemetry-semantic-conventions-ai",
+      "protobuf",
+      "outlines_core",
+      "mistral_common",
+      "pyyaml",
+      "anthropic",
+      "mcp"
+    ],
+    "auto_healed_deps": [],
+    "vllm_version": "0.35.0",
+    "imported_modules": {
+      "vllm": true,
+      "vllm.v1.kv_cache_interface": true,
+      "vllm.v1.core.block_pool": true,
+      "vllm.v1.core.kv_cache_utils": true,
+      "vllm.v1.core.kv_cache_coordinator": true,
+      "vllm.v1.core.kv_cache_manager": true,
+      "vllm.entrypoints.llm": true,
+      "compressed_tensors": true
+    },
+    "all_core_imported": true,
+    "error": null,
+    "torch_after": "2.11.0+cu130",
+    "transformers_after": "5.27.1",
+    "kv_cache_interface_exports": [
+      "AttentionSpec",
+      "Fraction",
+      "HiSparseHotPageSpec",
+      "HiSparsePageSpec",
+      "HiddenStateCacheSpec",
+      "IntEnum",
+      "KVCacheConfig",
+      "KVCacheGroup",
+      "KVCacheGroupRole",
+      "KVCacheLayerConfig",
+      "KVCacheLayout",
+      "KVCacheSpec",
+      "KVCacheSpecKind",
+      "KVCacheStage",
+      "KVCacheTensor",
+      "KVQuantMode",
+      "MLAAttentionSpec",
+      "MambaAttentionBackendEnum",
+      "MambaSpec",
+      "ManagerConfig",
+      "Mapping",
+      "PrefixLookupGroup",
+      "Sequence",
+      "SparseCacheRole",
+      "StrEnum",
+      "cached_property"
+    ],
+    "kv_cache_utils_hybrid_fns": [
+      "generate_scheduler_kv_cache_config",
+      "get_max_concurrency_for_kv_cache_config",
+      "is_mamba_group",
+      "is_mamba_prefix_caching_group",
+      "resolve_cache_hit_alignment_tokens"
+    ],
+    "block_pool_touch_sig": "(self, blocks: collections.abc.Sequence[vllm.v1.core.kv_cache_utils.KVCacheBlock]) -> None",
+    "qwen_gdn_linear_attn_imported": true
+  },
+  "proof1_real_upstream_vllm_v1_blockpool": {
+    "granite_fp32_mamba": {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "kv_pool_budget_mib": 7737.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 1040,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 952,
+            "max_logical_blocks": 95,
+            "effective_kv_tokens": 98800,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 72.9,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 53.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 37.9,
+              "fragmentation_waste_pct": 27.2,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 1.02,
+              "fragmentation_waste_pct": 19.67,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 955,
+            "max_logical_blocks": 95,
+            "effective_kv_tokens": 1520,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 72.9,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 5.64,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 497,
+              "max_concurrent_seqs": 4
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 1.11,
+              "fragmentation_waste_pct": 0.82,
+              "preemptions": 500,
+              "max_concurrent_seqs": 3
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 9.47,
+              "fragmentation_waste_pct": 0.4,
+              "preemptions": 500,
+              "max_concurrent_seqs": 1
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 57115,
+            "max_logical_blocks": 57115,
+            "effective_kv_tokens": 913840,
+            "scratchpad_mib": 583.17,
+            "centroid_reserved_mib": 14.38,
+            "mamba_page_mib_all_layers": 72.9,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 9.25,
+      "capacity_gain_zerostate_vs_all_x": 601.21
+    },
+    "granite_fp16_mamba": {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "kv_pool_budget_mib": 7737.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 528,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 1875,
+            "max_logical_blocks": 187,
+            "effective_kv_tokens": 98736,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 36.9,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 31.85,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 38.88,
+              "fragmentation_waste_pct": 16.83,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 6.25,
+              "fragmentation_waste_pct": 11.31,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 10,
+            "num_gpu_blocks": 1887,
+            "max_logical_blocks": 188,
+            "effective_kv_tokens": 3008,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 36.9,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 16.45,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 401,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 6.39,
+              "fragmentation_waste_pct": 0.58,
+              "preemptions": 499,
+              "max_concurrent_seqs": 7
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 7.05,
+              "fragmentation_waste_pct": 0.35,
+              "preemptions": 499,
+              "max_concurrent_seqs": 2
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 59414,
+            "max_logical_blocks": 59414,
+            "effective_kv_tokens": 950624,
+            "scratchpad_mib": 295.17,
+            "centroid_reserved_mib": 14.96,
+            "mamba_page_mib_all_layers": 36.9,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 9.63,
+      "capacity_gain_zerostate_vs_all_x": 316.03
+    },
+    "qwen35_fp32_gdn": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "kv_pool_budget_mib": 5166.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 528,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 313,
+            "max_logical_blocks": 78,
+            "effective_kv_tokens": 41184,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 49.12,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 31.85,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 4.53,
+              "fragmentation_waste_pct": 16.83,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 4.24,
+              "fragmentation_waste_pct": 11.31,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 315,
+            "max_logical_blocks": 78,
+            "effective_kv_tokens": 1248,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 49.12,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 2.28,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 498,
+              "max_concurrent_seqs": 3
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.77,
+              "fragmentation_waste_pct": 0.98,
+              "preemptions": 500,
+              "max_concurrent_seqs": 3
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 9.84,
+              "fragmentation_waste_pct": 0.32,
+              "preemptions": 500,
+              "max_concurrent_seqs": 1
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 9517,
+            "max_logical_blocks": 9517,
+            "effective_kv_tokens": 152272,
+            "scratchpad_mib": 393.0,
+            "centroid_reserved_mib": 14.09,
+            "mamba_page_mib_all_layers": 49.12,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 3.7,
+      "capacity_gain_zerostate_vs_all_x": 122.01
+    },
+    "ref_51250_784tok": {
+      "model_id": "Qwen/Qwen3.5-MoE-Ref51250",
+      "kv_pool_budget_mib": 5166.0,
+      "modes": {
+        "align": {
+          "layout": {
+            "mode": "align",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 784,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 210,
+            "max_logical_blocks": 52,
+            "effective_kv_tokens": 40768,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 73.12,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 38.95,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 1.77,
+              "fragmentation_waste_pct": 22.44,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 1.0,
+              "fragmentation_waste_pct": 16.02,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        },
+        "all": {
+          "layout": {
+            "mode": "all",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 4,
+            "num_gpu_blocks": 211,
+            "max_logical_blocks": 52,
+            "effective_kv_tokens": 832,
+            "scratchpad_mib": 0.0,
+            "centroid_reserved_mib": 0.0,
+            "mamba_page_mib_all_layers": 73.12,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 1.54,
+              "preemptions": 499,
+              "max_concurrent_seqs": 2
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 1.26,
+              "preemptions": 500,
+              "max_concurrent_seqs": 1
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 0.0,
+              "fragmentation_waste_pct": 0.0,
+              "preemptions": 500,
+              "max_concurrent_seqs": 0
+            }
+          }
+        },
+        "zero_state": {
+          "layout": {
+            "mode": "zero_state",
+            "upstream_mamba_spec_verified": true,
+            "upstream_attn_spec_verified": true,
+            "upstream_planner_called": false,
+            "upstream_planner_fn": null,
+            "upstream_kv_cache_config_verified": false,
+            "upstream_kv_cache_config_blocks": null,
+            "upstream_kv_cache_config_groups": null,
+            "upstream_verify_error": "TypeError: KVCacheGroup.__init__() missing 3 required positional arguments: 'kv_cache_specs', 'manager_config', and 'block_size'",
+            "block_size": 16,
+            "groups_per_logical_block": 1,
+            "num_gpu_blocks": 9134,
+            "max_logical_blocks": 9134,
+            "effective_kv_tokens": 146144,
+            "scratchpad_mib": 585.0,
+            "centroid_reserved_mib": 13.52,
+            "mamba_page_mib_all_layers": 73.12,
+            "upstream_mamba_spec_cls": "MambaSpec",
+            "upstream_attn_spec_cls": "AttentionSpec"
+          },
+          "workloads": {
+            "short_prefix_agent_51250": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 64.49,
+              "fragmentation_waste_pct": 2.93,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "shifted_multiturn_45238": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 79.85,
+              "fragmentation_waste_pct": 2.98,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            },
+            "reordered_rag_longbench": {
+              "trace_engine": "real_upstream_vllm_v1_block_pool",
+              "upstream_eviction_verified": true,
+              "upstream_pool_error": null,
+              "hit_rate_pct": 92.56,
+              "fragmentation_waste_pct": 0.91,
+              "preemptions": 0,
+              "max_concurrent_seqs": 8
+            }
+          }
+        }
+      },
+      "capacity_gain_zerostate_vs_align_x": 3.58,
+      "capacity_gain_zerostate_vs_all_x": 175.65
+    }
+  },
+  "proof2_live_tier1_llm_boot_t4": {
+    "granite": {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "booted": true,
+      "attempts": [
+        {
+          "model_id": "ibm-granite/granite-4.0-h-micro",
+          "backend": "AUTO",
+          "gpu_id": 0,
+          "returncode": -9,
+          "elapsed_sec": 300.0,
+          "status": "timeout_300s",
+          "result": null,
+          "stderr_tail": "attention |    36 | MAMBA2_ATTN             | model.layers.[0-39 (36)].mamba\\r\\n(MainProcess pid=140) INFO 12-14 18:58:51 [utils.py:415]   attention |     4 | TRITON_ATTN             | model.layers.[5-35 (4)].self_attn.attn\\r\\n(MainProcess pid=140) INFO 12-14 18:58:51 [utils.py:415]   linear    |   198 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-39 (36)].mamba.{conv1d,in_proj,out_proj}, model.layers.[0-39].shared_mlp.{input_linear,output_linear}, model.layers.[5-35 (4)].self_attn.{qkv_proj,o_proj}, lm_head\\n(MainProcess pid=140) INFO 12-14 18:58:51 [model_runner.py:461] Model loading took 5.97 GiB memory and 39.192385 seconds\\n(MainProcess pid=140) INFO 12-14 18:58:51 [topk_topp_sampler.py:89] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.\\n(MainProcess pid=140) INFO 12-14 18:58:51 [torch_utils.py:302] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.\\n(MainProcess pid=140) INFO 12-14 18:58:51 [interface.py:1206] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.\\n(MainProcess pid=140) INFO 12-14 18:58:51 [interface.py:1233] Padding mamba page size by 9.77% to ensure that mamba page size and attention page size are exactly equal.\\n(MainProcess pid=140) INFO 12-14 18:58:51 [utils.py:428] Using LBNHC KV cache layout.\\n(MainProcess pid=140) INFO 12-14 18:58:51 [mamba_mixer2.py:664] Warming up Mamba2 SSD Triton kernels...\\n\"",
+          "auto_healed_during_boot": []
+        },
+        {
+          "model_id": "ibm-granite/granite-4.0-h-micro",
+          "backend": "TRITON_ATTN",
+          "gpu_id": 0,
+          "returncode": -9,
+          "elapsed_sec": 300.0,
+          "status": "timeout_300s",
+          "result": null,
+          "stderr_tail": " attention |    36 | MAMBA2_ATTN             | model.layers.[0-39 (36)].mamba\\r\\n(MainProcess pid=345) INFO 12-14 19:03:06 [utils.py:415]   attention |     4 | TRITON_ATTN             | model.layers.[5-35 (4)].self_attn.attn\\r\\n(MainProcess pid=345) INFO 12-14 19:03:06 [utils.py:415]   linear    |   198 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-39 (36)].mamba.{conv1d,in_proj,out_proj}, model.layers.[0-39].shared_mlp.{input_linear,output_linear}, model.layers.[5-35 (4)].self_attn.{qkv_proj,o_proj}, lm_head\\n(MainProcess pid=345) INFO 12-14 19:03:06 [model_runner.py:461] Model loading took 5.97 GiB memory and 7.001765 seconds\\n(MainProcess pid=345) INFO 12-14 19:03:06 [topk_topp_sampler.py:89] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.\\n(MainProcess pid=345) INFO 12-14 19:03:06 [torch_utils.py:302] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.\\n(MainProcess pid=345) INFO 12-14 19:03:06 [interface.py:1206] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.\\n(MainProcess pid=345) INFO 12-14 19:03:06 [interface.py:1233] Padding mamba page size by 9.77% to ensure that mamba page size and attention page size are exactly equal.\\n(MainProcess pid=345) INFO 12-14 19:03:06 [utils.py:428] Using LBNHC KV cache layout.\\n(MainProcess pid=345) INFO 12-14 19:03:06 [mamba_mixer2.py:664] Warming up Mamba2 SSD Triton kernels...\\n\"",
+          "auto_healed_during_boot": []
+        },
+        {
+          "model_id": "ibm-granite/granite-4.0-h-micro",
+          "backend": "FLEX_ATTENTION",
+          "gpu_id": 0,
+          "returncode": 0,
+          "elapsed_sec": 194.5,
+          "status": "boot_ok",
+          "result": {
+            "stock_cache_config": {
+              "vllm_version": "0.35.0",
+              "device_name": "Tesla T4",
+              "boot_sec": 164.57,
+              "block_size": 576,
+              "mamba_block_size": 576,
+              "effective_attention_block_size": 576,
+              "num_gpu_blocks": 881,
+              "kv_cache_size_tokens": 103102,
+              "kv_cache_max_concurrency": 25.17142857142857,
+              "hash_block_size": 576,
+              "cache_hit_alignment_tokens": 576,
+              "prefix_cache_retention_interval": 0,
+              "mamba_cache_mode": null,
+              "mamba_cache_dtype": "auto",
+              "mamba_ssm_cache_dtype": "auto"
+            },
+            "gen_texts": [
+              " Paris. Paris is located in the northern part of the country, on the River",
+              " The answer is 4."
+            ],
+            "gen_valid_no_nan": true,
+            "live_short_prefix_stats": null,
+            "live_zerostate_comparison": {
+              "computed": true,
+              "total_kv_bytes_source": "kv_cache_tensors_sum",
+              "live_total_kv_pool_mib": 39645.0,
+              "live_n_attn_layers": 4,
+              "live_n_mamba_layers": 36,
+              "live_n_kv_groups_stock": 10,
+              "live_stock_attn_block_size": 576,
+              "live_stock_mamba_page_bytes_per_layer": 1179648,
+              "live_stock_num_blocks": 881,
+              "live_stock_kv_tokens": 103102,
+              "live_zerostate_block_size": 16,
+              "live_zerostate_scratchpad_mib": 324.0,
+              "live_zerostate_num_blocks": 313935,
+              "live_zerostate_kv_tokens": 5022960,
+              "live_capacity_gain_x": 48.72,
+              "group_spec_classes": [
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "AttentionSpec"
+              ]
+            }
+          },
+          "key_vllm_log_lines": [
+            "(MainProcess pid=473) INFO 12-14 19:08:04 [utils.py:415]   attention |    36 | MAMBA2_ATTN             | model.layers.[0-39 (36)].mamba",
+            "(MainProcess pid=473) INFO 12-14 19:08:04 [utils.py:415]   linear    |   198 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-39 (36)].mamba.{conv1d,in_proj,out_proj}, model.layers.[0-39].shared_mlp.{input_linear,output_linear}, model.layers.[5-35 (4)].self_attn.{qkv_proj,o_proj}, lm_head",
+            "(MainProcess pid=473) INFO 12-14 19:08:05 [interface.py:1206] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.",
+            "(MainProcess pid=473) INFO 12-14 19:08:05 [interface.py:1233] Padding mamba page size by 9.77% to ensure that mamba page size and attention page size are exactly equal.",
+            "(MainProcess pid=473) INFO 12-14 19:08:05 [utils.py:428] Using LBNHC KV cache layout.",
+            "(MainProcess pid=473) INFO 12-14 19:08:05 [mamba_mixer2.py:664] Warming up Mamba2 SSD Triton kernels...",
+            "(MainProcess pid=473) INFO 12-14 19:10:32 [gpu_worker.py:866] Available KV cache memory: 3.87 GiB",
+            "(MainProcess pid=473) INFO 12-14 19:10:32 [kv_cache_utils.py:1218] GPU KV cache size: 103,102 tokens, Maximum concurrency for 4,096 tokens per request: 25.17x",
+            "(MainProcess pid=473) INFO 12-14 19:10:32 [kv_cache_utils.py:908] kv cache group sizes (576, 576, 576, 576, 576, 576, 576, 576, 576, 576)",
+            "(MainProcess pid=473) INFO 12-14 19:10:32 [kv_cache_utils.py:909] kv lcm block sizes 576",
+            "(MainProcess pid=473) INFO 12-14 19:10:32 [ssu_dispatch.py:519] Using triton Mamba SSU backend.",
+            "(MainProcess pid=473) INFO 12-14 19:10:33 [gpu_worker.py:1237] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.8, 11.65 GiB). Actual usage is 7.3 GiB for consumed memory (weights + non-torch), 0.48 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=4000154010` (3.73 GiB) to fit into requested memory, or `--kv-cache-memory=6964963328` (6.49 GiB) to fully utilize gpu memory. Current kv cache memory in use is 3.87 GiB.",
+            "(MainProcess pid=473) WARNING 12-14 19:10:34 [mamba_ssm.py:103] Using default Mamba SSU config. Performance might be sub-optimal! Config file not found at /tmp/vllm_v1_pkg/vllm/model_executor/layers/mamba/ops/configs/selective_state_update/headdim=64,dstate=128,device_name=Tesla_T4,cache_dtype=float16.json",
+            "(MainProcess pid=473) INFO 12-14 19:10:39 [core.py:452] init engine (profile, create kv cache, warmup model) took 154.75 s",
+            "R2D_BOOT_JSON:{\"stock_cache_config\": {\"vllm_version\": \"0.35.0\", \"device_name\": \"Tesla T4\", \"boot_sec\": 164.57, \"block_size\": 576, \"mamba_block_size\": 576, \"effective_attention_block_size\": 576, \"num_gpu_blocks\": 881, \"kv_cache_size_tokens\": 103102, \"kv_cache_max_concurrency\": 25.17142857142857, \"hash_block_size\": 576, \"cache_hit_alignment_tokens\": 576, \"prefix_cache_retention_interval\": 0, \"mamba_cache_mode\": null, \"mamba_cache_dtype\": \"auto\", \"mamba_ssm_cache_dtype\": \"auto\"}, \"gen_texts\": [\" Paris. Paris is located in the northern part of the country, on the River\", \" The answer is 4.\"], \"gen_valid_no_nan\": true, \"live_short_prefix_stats\": null, \"live_zerostate_comparison\": {\"computed\": true, \"total_kv_bytes_source\": \"kv_cache_tensors_sum\", \"live_total_kv_pool_mib\": 39645.0, \"live_n_attn_layers\": 4, \"live_n_mamba_layers\": 36, \"live_n_kv_groups_stock\": 10, \"live_stock_attn_block_size\": 576, \"live_stock_mamba_page_bytes_per_layer\": 1179648, \"live_stock_num_blocks\": 881, \"live_stock_kv_tokens\": 103102, \"live_zerostate_block_size\": 16, \"live_zerostate_scratchpad_mib\": 324.0, \"live_zerostate_num_blocks\": 313935, \"live_zerostate_kv_tokens\": 5022960, \"live_capacity_gain_x\": 48.72, \"group_spec_classes\": [\"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"AttentionSpec\"]}}"
+          ],
+          "stderr_tail": "",
+          "auto_healed_during_boot": []
+        }
+      ]
+    },
+    "qwen35": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "booted": false,
+      "attempts": [
+        {
+          "model_id": "Qwen/Qwen3.5-4B",
+          "backend": "AUTO",
+          "gpu_id": 1,
+          "returncode": -9,
+          "elapsed_sec": 300.0,
+          "status": "timeout_300s",
+          "result": null,
+          "stderr_tail": "el.layers.[0-31].mlp.{gate_up_proj,down_proj}, language_model.model.layers.[3-31 (8)].self_attn.{qkv_proj,o_proj}\\n(MainProcess pid=775) INFO 12-14 19:12:30 [model_runner.py:461] Model loading took 8.54 GiB memory and 59.808318 seconds\\n(MainProcess pid=775) INFO 12-14 19:12:30 [topk_topp_sampler.py:89] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.\\n(MainProcess pid=775) INFO 12-14 19:12:30 [torch_utils.py:302] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.\\n(MainProcess pid=775) INFO 12-14 19:12:30 [interface.py:1206] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.\\n(MainProcess pid=775) INFO 12-14 19:12:30 [interface.py:1233] Padding mamba page size by 9.92% to ensure that mamba page size and attention page size are exactly equal.\\n(MainProcess pid=775) INFO 12-14 19:12:30 [utils.py:428] Using LBNHC KV cache layout.\\n(MainProcess pid=775) WARNING 12-14 19:12:30 [encoder_cache_manager.py:456] Raising encoder_cache_size from 4096 to 16384 tokens so one image item fits.\\n(MainProcess pid=775) INFO 12-14 19:12:31 [encoder_runner.py:133] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 1 image items of the maximum feature size.\\n(MainProcess pid=775) INFO 12-14 19:13:09 [encoder_runner.py:176] Encoder cache can hold 16384 tokens of image embeddings across requests (0.08 GiB, taken from the KV cache).\\n\"",
+          "auto_healed_during_boot": []
+        },
+        {
+          "model_id": "Qwen/Qwen3.5-4B",
+          "backend": "TRITON_ATTN",
+          "gpu_id": 1,
+          "returncode": -9,
+          "elapsed_sec": 300.0,
+          "status": "timeout_300s",
+          "result": null,
+          "stderr_tail": "s.[0-31].mlp.{gate_up_proj,down_proj}, language_model.model.layers.[3-31 (8)].self_attn.{qkv_proj,o_proj}\\n(MainProcess pid=1036) INFO 12-14 19:16:29 [model_runner.py:461] Model loading took 8.54 GiB memory and 8.180010 seconds\\n(MainProcess pid=1036) INFO 12-14 19:16:29 [topk_topp_sampler.py:89] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.\\n(MainProcess pid=1036) INFO 12-14 19:16:29 [torch_utils.py:302] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.\\n(MainProcess pid=1036) INFO 12-14 19:16:29 [interface.py:1206] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.\\n(MainProcess pid=1036) INFO 12-14 19:16:29 [interface.py:1233] Padding mamba page size by 9.92% to ensure that mamba page size and attention page size are exactly equal.\\n(MainProcess pid=1036) INFO 12-14 19:16:29 [utils.py:428] Using LBNHC KV cache layout.\\n(MainProcess pid=1036) WARNING 12-14 19:16:29 [encoder_cache_manager.py:456] Raising encoder_cache_size from 4096 to 16384 tokens so one image item fits.\\n(MainProcess pid=1036) INFO 12-14 19:16:30 [encoder_runner.py:133] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 1 image items of the maximum feature size.\\n(MainProcess pid=1036) INFO 12-14 19:17:10 [encoder_runner.py:176] Encoder cache can hold 16384 tokens of image embeddings across requests (0.08 GiB, taken from the KV cache).\\n\"",
+          "auto_healed_during_boot": []
+        },
+        {
+          "model_id": "Qwen/Qwen3.5-4B",
+          "backend": "FLEX_ATTENTION",
+          "gpu_id": 1,
+          "returncode": 1,
+          "elapsed_sec": 211.0,
+          "status": "boot_failed",
+          "result": null,
+          "key_vllm_log_lines": [
+            "(MainProcess pid=1170) INFO 12-14 19:21:28 [interface.py:1206] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.",
+            "(MainProcess pid=1170) INFO 12-14 19:21:28 [interface.py:1233] Padding mamba page size by 9.92% to ensure that mamba page size and attention page size are exactly equal.",
+            "(MainProcess pid=1170) INFO 12-14 19:21:28 [utils.py:428] Using LBNHC KV cache layout.",
+            "(MainProcess pid=1170) INFO 12-14 19:22:12 [encoder_runner.py:176] Encoder cache can hold 16384 tokens of image embeddings across requests (0.08 GiB, taken from the KV cache).",
+            "(MainProcess pid=1170) INFO 12-14 19:24:14 [gpu_worker.py:866] Available KV cache memory: 0.49 GiB",
+            "(MainProcess pid=1170) INFO 12-14 19:24:14 [kv_cache_utils.py:1218] GPU KV cache size: 6,505 tokens, Maximum concurrency for 4,096 tokens per request: 1.59x",
+            "(MainProcess pid=1170) INFO 12-14 19:24:14 [kv_cache_utils.py:908] kv cache group sizes (576, 576, 576, 576)",
+            "(MainProcess pid=1170) INFO 12-14 19:24:14 [kv_cache_utils.py:909] kv lcm block sizes 576",
+            "(MainProcess pid=1170) INFO 12-14 19:24:18 [gpu_worker.py:1237] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.8, 11.65 GiB). Actual usage is 10.1 GiB for consumed memory (weights + non-torch), 1.06 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=364240794` (0.34 GiB) to fit into requested memory, or `--kv-cache-memory=3329050112` (3.1 GiB) to fully utilize gpu memory. Current kv cache memory in use is 0.49 GiB.",
+            "[rank0]: torch._inductor.exc.InductorError: RuntimeError: No valid triton configs. OutOfMemoryError: out of resource: triton_tem_fused_flex_attention_0 Required: 81920 Hardware limit:65536 Reducing block sizes or `num_stages` may help."
+          ],
+          "stderr_tail": "     mod = PyCodeCache.load_by_key_path(\n[rank0]:         key,\n[rank0]:     ...<6 lines>...\n[rank0]:         },\n[rank0]:     )\n[rank0]:   File \"/usr/local/lib/python3.13/dist-packages/torch/_inductor/codecache.py\", line 3764, in load_by_key_path\n[rank0]:     mod = _reload_python_module(key, path, set_sys_modules=in_toplevel)\n[rank0]:   File \"/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/compile_tasks.py\", line 35, in _reload_python_module\n[rank0]:     exec(code, mod.__dict__, mod.__dict__)\n[rank0]:     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/torchinductor_root/u5/cu5fjicb7sh7sko4pkwsty4mzicnfij3gt7z5s5yrocfetn24q2d.py\", line 59, in <module>\n[rank0]:     triton_tem_fused_flex_attention_0 = async_compile.triton('triton_tem_fused_flex_attention_0', '''\n[rank0]:     import triton\n[rank0]:     ...<552 lines>...\n[rank0]:         return acc, l_i, m_i\n[rank0]:     ''', device_str='cuda')\n[rank0]:   File \"/usr/local/lib/python3.13/dist-packages/torch/_inductor/async_compile.py\", line 483, in triton\n[rank0]:     kernel.precompile(\n[rank0]:     ~~~~~~~~~~~~~~~~~^\n[rank0]:         warm_cache_only=False,\n[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:         static_triton_bundle_key=CompiledTritonKernels.key(source_code),\n[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:     )\n[rank0]:     ^\n[rank0]:   File \"/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py\", line 503, in precompile\n[rank0]:     self._make_launchers()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py\", line 664, in _make_launchers\n[rank0]:     raise RuntimeError(f\"No valid triton configs. {type(exc).__name__}: {exc}\")\n[rank0]: torch._inductor.exc.InductorError: RuntimeError: No valid triton configs. OutOfMemoryError: out of resource: triton_tem_fused_flex_attention_0 Required: 81920 Hardware limit:65536 Reducing block sizes or `num_stages` may help.\n\n[rank0]: Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n\n[rank0]:[W1214 19:24:29.167370287 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())",
+          "auto_healed_during_boot": []
+        }
+      ]
+    },
+    "granite_1b_extra": {
+      "model_id": "ibm-granite/granite-4.0-h-1b",
+      "booted": true,
+      "attempts": [
+        {
+          "model_id": "ibm-granite/granite-4.0-h-1b",
+          "backend": "AUTO",
+          "gpu_id": 1,
+          "returncode": 0,
+          "elapsed_sec": 64.7,
+          "status": "boot_ok",
+          "result": {
+            "stock_cache_config": {
+              "vllm_version": "0.35.0",
+              "device_name": "Tesla T4",
+              "boot_sec": 37.66,
+              "block_size": 448,
+              "mamba_block_size": 448,
+              "effective_attention_block_size": 448,
+              "num_gpu_blocks": 2438,
+              "kv_cache_size_tokens": 269893,
+              "kv_cache_max_concurrency": 65.89189189189189,
+              "hash_block_size": 448,
+              "cache_hit_alignment_tokens": 448,
+              "prefix_cache_retention_interval": 0,
+              "mamba_cache_mode": null,
+              "mamba_cache_dtype": "auto",
+              "mamba_ssm_cache_dtype": "auto"
+            },
+            "gen_texts": [
+              " Paris.",
+              ""
+            ],
+            "gen_valid_no_nan": false,
+            "live_short_prefix_stats": null,
+            "live_zerostate_comparison": {
+              "computed": true,
+              "total_kv_bytes_source": "kv_cache_tensors_sum",
+              "live_total_kv_pool_mib": 85330.0,
+              "live_n_attn_layers": 4,
+              "live_n_mamba_layers": 36,
+              "live_n_kv_groups_stock": 10,
+              "live_stock_attn_block_size": 448,
+              "live_stock_mamba_page_bytes_per_layer": 917504,
+              "live_stock_num_blocks": 2438,
+              "live_stock_kv_tokens": 269893,
+              "live_zerostate_block_size": 16,
+              "live_zerostate_scratchpad_mib": 252.0,
+              "live_zerostate_num_blocks": 679255,
+              "live_zerostate_kv_tokens": 10868080,
+              "live_capacity_gain_x": 40.27,
+              "group_spec_classes": [
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "MambaSpec",
+                "AttentionSpec"
+              ]
+            }
+          },
+          "key_vllm_log_lines": [
+            "(MainProcess pid=1345) INFO 12-14 19:25:06 [utils.py:415]   attention |    36 | MAMBA2_ATTN             | model.layers.[0-39 (36)].mamba",
+            "(MainProcess pid=1345) INFO 12-14 19:25:06 [utils.py:415]   linear    |   198 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-39 (36)].mamba.{conv1d,in_proj,out_proj}, model.layers.[0-39].shared_mlp.{input_linear,output_linear}, model.layers.[5-35 (4)].self_attn.{qkv_proj,o_proj}, lm_head",
+            "(MainProcess pid=1345) INFO 12-14 19:25:06 [interface.py:1206] Setting attention block size to 448 tokens to ensure that attention page size is >= mamba page size.",
+            "(MainProcess pid=1345) INFO 12-14 19:25:06 [interface.py:1233] Padding mamba page size by 13.78% to ensure that mamba page size and attention page size are exactly equal.",
+            "(MainProcess pid=1345) INFO 12-14 19:25:06 [utils.py:428] Using LBNHC KV cache layout.",
+            "(MainProcess pid=1345) INFO 12-14 19:25:06 [mamba_mixer2.py:664] Warming up Mamba2 SSD Triton kernels...",
+            "(MainProcess pid=1345) INFO 12-14 19:25:16 [gpu_worker.py:866] Available KV cache memory: 8.33 GiB",
+            "(MainProcess pid=1345) INFO 12-14 19:25:16 [kv_cache_utils.py:1218] GPU KV cache size: 269,893 tokens, Maximum concurrency for 4,096 tokens per request: 65.89x",
+            "(MainProcess pid=1345) INFO 12-14 19:25:16 [kv_cache_utils.py:908] kv cache group sizes (448, 448, 448, 448, 448, 448, 448, 448, 448, 448)",
+            "(MainProcess pid=1345) INFO 12-14 19:25:16 [kv_cache_utils.py:909] kv lcm block sizes 448",
+            "(MainProcess pid=1345) INFO 12-14 19:25:16 [ssu_dispatch.py:519] Using triton Mamba SSU backend.",
+            "(MainProcess pid=1345) INFO 12-14 19:25:16 [gpu_worker.py:1237] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.8, 11.65 GiB). Actual usage is 2.93 GiB for consumed memory (weights + non-torch), 0.38 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=8792015258` (8.19 GiB) to fit into requested memory, or `--kv-cache-memory=11756824576` (10.95 GiB) to fully utilize gpu memory. Current kv cache memory in use is 8.33 GiB.",
+            "(MainProcess pid=1345) WARNING 12-14 19:25:17 [mamba_ssm.py:103] Using default Mamba SSU config. Performance might be sub-optimal! Config file not found at /tmp/vllm_v1_pkg/vllm/model_executor/layers/mamba/ops/configs/selective_state_update/headdim=64,dstate=128,device_name=Tesla_T4,cache_dtype=float16.json",
+            "(MainProcess pid=1345) INFO 12-14 19:25:19 [core.py:452] init engine (profile, create kv cache, warmup model) took 13.01 s",
+            "R2D_BOOT_JSON:{\"stock_cache_config\": {\"vllm_version\": \"0.35.0\", \"device_name\": \"Tesla T4\", \"boot_sec\": 37.66, \"block_size\": 448, \"mamba_block_size\": 448, \"effective_attention_block_size\": 448, \"num_gpu_blocks\": 2438, \"kv_cache_size_tokens\": 269893, \"kv_cache_max_concurrency\": 65.89189189189189, \"hash_block_size\": 448, \"cache_hit_alignment_tokens\": 448, \"prefix_cache_retention_interval\": 0, \"mamba_cache_mode\": null, \"mamba_cache_dtype\": \"auto\", \"mamba_ssm_cache_dtype\": \"auto\"}, \"gen_texts\": [\" Paris.\", \"\"], \"gen_valid_no_nan\": false, \"live_short_prefix_stats\": null, \"live_zerostate_comparison\": {\"computed\": true, \"total_kv_bytes_source\": \"kv_cache_tensors_sum\", \"live_total_kv_pool_mib\": 85330.0, \"live_n_attn_layers\": 4, \"live_n_mamba_layers\": 36, \"live_n_kv_groups_stock\": 10, \"live_stock_attn_block_size\": 448, \"live_stock_mamba_page_bytes_per_layer\": 917504, \"live_stock_num_blocks\": 2438, \"live_stock_kv_tokens\": 269893, \"live_zerostate_block_size\": 16, \"live_zerostate_scratchpad_mib\": 252.0, \"live_zerostate_num_blocks\": 679255, \"live_zerostate_kv_tokens\": 10868080, \"live_capacity_gain_x\": 40.27, \"group_spec_classes\": [\"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"MambaSpec\", \"AttentionSpec\"]}}"
+          ],
+          "stderr_tail": "",
+          "auto_healed_during_boot": []
+        }
+      ]
+    }
+  },
+  "elapsed_sec": 1738.8
+}

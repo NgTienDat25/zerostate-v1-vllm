@@ -1,0 +1,132 @@
+[{"stream_name":"stderr","time":7.841029894,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.84110845,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.841114588,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.841118492,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.422471603,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.422506807,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.422510761,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.422513477,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.687278841,"data":"2xT4 VERIFIED: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":40.904144975,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":40.904174195,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":40.904179927,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":40.904183915,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":40.904187481,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":41.108883274,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":41.108914346,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":41.108918956,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":41.108921804,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":41.108924447,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":41.108927696,"data":"\n"}
+,{"stream_name":"stderr","time":41.108944744,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":41.10894932,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":41.10895431,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":41.108958436,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":41.108972624,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":42.900761699,"data":"[R2D] Starting Live Upstream vLLM V1 (0.35.x) Gate G2-2 Proof on 2xT4...\n"}
+,{"stream_name":"stdout","time":43.10316753,"data":"[R2D] Starting Live Upstream vLLM V1 (0.35.x) Gate G2-2 Proof on 2xT4...\n"}
+,{"stream_name":"stdout","time":43.919289137,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":44.121700593,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":62.050893762,"data":"[Step 0] Installing 28 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":62.253449543,"data":"[Step 0] Installing 28 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stderr","time":71.837483667,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":72.041251155,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":72.041278403,"data":"\n"}
+,{"stream_name":"stderr","time":72.04128394,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stdout","time":88.545686383,"data":"[Step 0] Auto-healing missing dep `tvm_ffi` -\u003e pip install --no-deps tvm-ffi\n"}
+,{"stream_name":"stdout","time":88.748050535,"data":"[Step 0] Auto-healing missing dep `tvm_ffi` -\u003e pip install --no-deps tvm-ffi\n"}
+,{"stream_name":"stderr","time":89.043108908,"data":"ERROR: Ignored the following yanked versions: 0.1\n"}
+,{"stream_name":"stderr","time":89.043424826,"data":"ERROR: Could not find a version that satisfies the requirement tvm-ffi (from versions: none)\n"}
+,{"stream_name":"stderr","time":89.043649296,"data":"ERROR: No matching distribution found for tvm-ffi\n"}
+,{"stream_name":"stderr","time":89.245940663,"data":"ERROR: Ignored the following yanked versions: 0.1\n"}
+,{"stream_name":"stderr","time":89.245966846,"data":"ERROR: Could not find a version that satisfies the requirement tvm-ffi (from versions: none)\n"}
+,{"stream_name":"stderr","time":89.245972475,"data":"ERROR: No matching distribution found for tvm-ffi\n"}
+,{"stream_name":"stderr","time":89.245976809,"data":"\n"}
+,{"stream_name":"stderr","time":89.245980837,"data":"ERROR: Ignored the following yanked versions: 0.1\n"}
+,{"stream_name":"stderr","time":89.245985093,"data":"ERROR: Could not find a version that satisfies the requirement tvm-ffi (from versions: none)\n"}
+,{"stream_name":"stderr","time":89.245989612,"data":"ERROR: No matching distribution found for tvm-ffi\n"}
+,{"stream_name":"stdout","time":94.059117928,"data":"[Step 0] Env Info: {\n"}
+,{"stream_name":"stdout","time":94.059145408,"data":"  \"tmp_pkg_dir\": \"/tmp/vllm_v1_pkg\",\n"}
+,{"stream_name":"stdout","time":94.059152044,"data":"  \"torch_before\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":94.05915798,"data":"  \"transformers_before\": \"5.27.1\",\n"}
+,{"stream_name":"stdout","time":94.059163343,"data":"  \"auto_healed_deps\": [\n"}
+,{"stream_name":"stdout","time":94.05916839,"data":"    \"tvm-ffi\"\n"}
+,{"stream_name":"stdout","time":94.059173674,"data":"  ],\n"}
+,{"stream_name":"stdout","time":94.059178509,"data":"  \"vllm_version\": \"0.35.0\",\n"}
+,{"stream_name":"stdout","time":94.05918304,"data":"  \"imported_modules\": {\n"}
+,{"stream_name":"stdout","time":94.059197272,"data":"    \"vllm\": true,\n"}
+,{"stream_name":"stdout","time":94.059201228,"data":"    \"vllm.v1.kv_cache_interface\": true,\n"}
+,{"stream_name":"stdout","time":94.059204726,"data":"    \"vllm.v1.core.block_pool\": true,\n"}
+,{"stream_name":"stdout","time":94.059208332,"data":"    \"vllm.v1.core.kv_cache_utils\": true,\n"}
+,{"stream_name":"stdout","time":94.059211952,"data":"    \"vllm.v1.core.kv_cache_coordinator\": true,\n"}
+,{"stream_name":"stdout","time":94.059215821,"data":"    \"vllm.v1.core.kv_cache_manager\": true,\n"}
+,{"stream_name":"stdout","time":94.059219312,"data":"    \"vllm.entrypoints.llm\": false\n"}
+,{"stream_name":"stdout","time":94.059223182,"data":"  },\n"}
+,{"stream_name":"stdout","time":94.059226857,"data":"  \"all_core_imported\": false,\n"}
+,{"stream_name":"stdout","time":94.059230468,"data":"  \"error\": \"Cannot auto-heal tvm_ffi (-\u003e tvm-ffi): ModuleNotFoundError: No module named 'tvm_ffi'\",\n"}
+,{"stream_name":"stdout","time":94.059234475,"data":"  \"torch_after\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":94.059237901,"data":"  \"transformers_after\": \"5.27.1\"\n"}
+,{"stream_name":"stdout","time":94.059241265,"data":"}\n"}
+,{"stream_name":"stdout","time":94.261283278,"data":"[Step 0] Env Info: {\n"}
+,{"stream_name":"stdout","time":94.261304073,"data":"  \"tmp_pkg_dir\": \"/tmp/vllm_v1_pkg\",\n"}
+,{"stream_name":"stdout","time":94.261330335,"data":"  \"torch_before\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":94.261335336,"data":"  \"transformers_before\": \"5.27.1\",\n"}
+,{"stream_name":"stdout","time":94.261339789,"data":"  \"auto_healed_deps\": [\n"}
+,{"stream_name":"stdout","time":94.261344352,"data":"    \"tvm-ffi\"\n"}
+,{"stream_name":"stdout","time":94.2613486,"data":"  ],\n"}
+,{"stream_name":"stdout","time":94.261352596,"data":"  \"vllm_version\": \"0.35.0\",\n"}
+,{"stream_name":"stdout","time":94.261356606,"data":"  \"imported_modules\": {\n"}
+,{"stream_name":"stdout","time":94.261360798,"data":"    \"vllm\": true,\n"}
+,{"stream_name":"stdout","time":94.261364914,"data":"    \"vllm.v1.kv_cache_interface\": true,\n"}
+,{"stream_name":"stdout","time":94.261382353,"data":"    \"vllm.v1.core.block_pool\": true,\n"}
+,{"stream_name":"stdout","time":94.261388792,"data":"    \"vllm.v1.core.kv_cache_utils\": true,\n"}
+,{"stream_name":"stdout","time":94.261398239,"data":"    \"vllm.v1.core.kv_cache_coordinator\": true,\n"}
+,{"stream_name":"stdout","time":94.261400941,"data":"    \"vllm.v1.core.kv_cache_manager\": true,\n"}
+,{"stream_name":"stdout","time":94.261403814,"data":"    \"vllm.entrypoints.llm\": false\n"}
+,{"stream_name":"stdout","time":94.261406222,"data":"  },\n"}
+,{"stream_name":"stdout","time":94.261408533,"data":"  \"all_core_imported\": false,\n"}
+,{"stream_name":"stdout","time":94.26141102,"data":"  \"error\": \"Cannot auto-heal tvm_ffi (-\u003e tvm-ffi): ModuleNotFoundError: No module named 'tvm_ffi'\",\n"}
+,{"stream_name":"stdout","time":94.26141405,"data":"  \"torch_after\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":94.261416513,"data":"  \"transformers_after\": \"5.27.1\"\n"}
+,{"stream_name":"stdout","time":94.261418999,"data":"}\n"}
+,{"stream_name":"stderr","time":94.349752477,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":94.55216515,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":94.552195925,"data":"\n"}
+,{"stream_name":"stderr","time":94.552216015,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":100.467175233,"data":"[Proof 1] Upstream Spec \u0026 BlockPool Summary: {'granite_fp32_mamba': {'gain_vs_align': 9.25, 'mamba_spec_ok': False, 'attn_spec_ok': False, 'trace_engine': 'fallback_after_error(AttributeError)'}, 'granite_fp16_mamba': {'gain_vs_align': 9.63, 'mamba_spec_ok': False, 'attn_spec_ok': False, 'trace_engine': 'fallback_after_error(AttributeError)'}, 'qwen35_fp32_gdn': {'gain_vs_align': 3.7, 'mamba_spec_ok': False, 'attn_spec_ok': False, 'trace_engine': 'fallback_after_error(AttributeError)'}, 'ref_51250_784tok': {'gain_vs_align': 3.58, 'mamba_spec_ok': False, 'attn_spec_ok': False, 'trace_engine': 'fallback_after_error(AttributeError)'}}\n"}
+,{"stream_name":"stdout","time":100.669931191,"data":"[Proof 1] Upstream Spec \u0026 BlockPool Summary: {'granite_fp32_mamba': {'gain_vs_align': 9.25, 'mamba_spec_ok': False, 'attn_spec_ok': False, 'trace_engine': 'fallback_after_error(AttributeError)'}, 'granite_fp16_mamba': {'gain_vs_align': 9.63, 'mamba_spec_ok': False, 'attn_spec_ok': False, 'trace_engine': 'fallback_after_error(AttributeError)'}, 'qwen35_fp32_gdn': {'gain_vs_align': 3.7, 'mamba_spec_ok': False, 'attn_spec_ok': False, 'trace_engine': 'fallback_after_error(AttributeError)'}, 'ref_51250_784tok': {'gain_vs_align': 3.58, 'mamba_spec_ok': False, 'attn_spec_ok': False, 'trace_engine': 'fallback_after_error(AttributeError)'}}\n"}
+,{"stream_name":"stdout","time":112.777217603,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (AUTO) -\u003e boot_failed (12.3s)\n"}
+,{"stream_name":"stdout","time":112.980657773,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (AUTO) -\u003e boot_failed (12.3s)\n"}
+,{"stream_name":"stdout","time":122.775548767,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (TRITON_ATTN) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":122.978348342,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (TRITON_ATTN) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":132.984824038,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (XFORMERS) -\u003e boot_failed (10.2s)\n"}
+,{"stream_name":"stdout","time":133.187548165,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (XFORMERS) -\u003e boot_failed (10.2s)\n"}
+,{"stream_name":"stdout","time":142.987248746,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (FLEX_ATTENTION) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":143.191696076,"data":"[Proof 2 GPU0] ibm-granite/granite-4.0-h-micro (FLEX_ATTENTION) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":152.969894459,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (AUTO) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":153.172813453,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (AUTO) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":163.024262497,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (TRITON_ATTN) -\u003e boot_failed (10.1s)\n"}
+,{"stream_name":"stdout","time":163.226712213,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (TRITON_ATTN) -\u003e boot_failed (10.1s)\n"}
+,{"stream_name":"stdout","time":173.002915202,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (XFORMERS) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":173.209260817,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (XFORMERS) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":183.25061792,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (FLEX_ATTENTION) -\u003e boot_failed (10.2s)\n"}
+,{"stream_name":"stdout","time":183.453092691,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (FLEX_ATTENTION) -\u003e boot_failed (10.2s)\n"}
+,{"stream_name":"stdout","time":193.293759077,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (TORCH_SDPA) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":193.496039354,"data":"[Proof 2 GPU1] Qwen/Qwen3.5-4B (TORCH_SDPA) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":203.256689898,"data":"[Proof 2 GPU1] ibm-granite/granite-4.0-h-1b (AUTO) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":203.461488885,"data":"[Proof 2 GPU1] ibm-granite/granite-4.0-h-1b (AUTO) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":213.278438133,"data":"[Proof 2 GPU1] ibm-granite/granite-4.0-h-1b (TRITON_ATTN) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":213.481386319,"data":"[Proof 2 GPU1] ibm-granite/granite-4.0-h-1b (TRITON_ATTN) -\u003e boot_failed (10.0s)\n"}
+,{"stream_name":"stdout","time":223.224269439,"data":"[Proof 2 GPU1] ibm-granite/granite-4.0-h-1b (XFORMERS) -\u003e boot_failed (9.9s)\n"}
+,{"stream_name":"stdout","time":223.225032524,"data":"[R2D] COMPLETE in 180.3s -\u003e /kaggle/working/r2d_vllm_v1_live_boot_results.json\n"}
+,{"stream_name":"stdout","time":223.426855146,"data":"[Proof 2 GPU1] ibm-granite/granite-4.0-h-1b (XFORMERS) -\u003e boot_failed (9.9s)\n"}
+,{"stream_name":"stdout","time":223.42688968,"data":"[R2D] COMPLETE in 180.3s -\u003e /kaggle/working/r2d_vllm_v1_live_boot_results.json\n"}
+,{"stream_name":"stderr","time":228.326113717,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":228.326145392,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":228.465281871,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":228.465309347,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":229.219878479,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":229.295959383,"data":"[NbConvertApp] Writing 69172 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":231.954595396,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":232.459166643,"data":"[NbConvertApp] Writing 399405 bytes to __results__.html\n"}
+]

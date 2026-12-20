@@ -1,0 +1,396 @@
+{
+  "elapsed_s": 938.2,
+  "patch_info": {
+    "patched_files": [
+      "/tmp/vllm_v1_pkg/vllm/v1/core/zerostate_v1_block16.py",
+      "/tmp/vllm_v1_pkg/vllm/__init__.py"
+    ],
+    "patch_module_loc": 242,
+    "init_hook_loc": 5,
+    "total_loc": 247,
+    "loc_limit": 250,
+    "within_loc_budget": true,
+    "env_toggle": "VLLM_ZERO_STATE=1"
+  },
+  "results": {
+    "1b_W0": {
+      "tag": "1b_W0",
+      "rc": 1,
+      "elapsed_s": 830.8,
+      "data": {
+        "model_id": "ibm-granite/granite-4.0-h-1b",
+        "warm_tail": "0",
+        "sources": {
+          "BaseMambaAttentionMetadataBuilder.update_block_table": "    def update_block_table(\n        self,\n        metadata: M,\n        blk_table: torch.Tensor,\n        slot_mapping: torch.Tensor,\n    ) -> M:\n        state_indices_tensor = getattr(self, \"mamba_aligned_state_indices\", None)\n        if state_indices_tensor is None:\n            state_indices_tensor = mamba_get_block_table_tensor(\n                blk_table,\n                metadata.seq_lens,\n                self.kv_cache_spec,\n                self.vllm_config.cache_config.enable_prefix_caching,\n                self.num_speculative_blocks,\n            )\n        if state_indices_tensor.dim() == 1:\n            state_indices_tensor = state_indices_tensor.unsqueeze(-1)\n\n        assert (\n            metadata.num_prefills + metadata.num_decodes\n            == state_indices_tensor.shape[0]\n        ), (\n            \"Mismatch in number of requests when updating block table.\"\n            f\" Expected {metadata.num_prefills + metadata.num_decodes}, \"\n            f\"got {state_indices_tensor.shape[0]}.\"\n        )\n\n        state_indices_tensor_d, state_indices_tensor_p = torch.split(\n            state_indices_tensor,\n            [metadata.num_decodes, metadata.num_prefills],\n            dim=0,\n        )\n        state_indices_tensor_d = state_indices_tensor_d[:, : 1 + self.num_spec_tokens]\n        state_indices_tensor_p = state_indices_tensor_p[:, 0]\n\n        new_metadata = replace(\n            metadata,\n            state_indices_tensor_d=state_indices_tensor_d,\n            state_indices_tensor_p=state_indices_tensor_p,\n        )\n\n        return self._update_metadata_for_cudagraph_capture(new_metadata)\n",
+          "BaseMambaAttentionMetadataBuilder._compute_common_metadata": "    def _compute_common_metadata(\n        self,\n        common_attn_metadata: CommonAttentionMetadata,\n        *,\n        num_accepted_tokens: torch.Tensor | None = None,\n        num_decode_draft_tokens_cpu: torch.Tensor | None = None,\n    ) -> M:\n        \"\"\"Compute metadata common to all Mamba-like backends.\"\"\"\n        num_reqs = common_attn_metadata.num_reqs\n\n        # Treat multi-token queries as decode requests when\n        # speculative decoding is enabled. Otherwise, use the\n        # default decode threshold to prevent misclassification\n        # of prefill queries as decode requests.\n        decode_threshold = (\n            self.reorder_batch_threshold if num_accepted_tokens is not None else 1\n        )\n\n        # FULL-CG dispatch is shape-based, so one-token prefills with\n        # prior Mamba state can replay a decode graph while `is_prefilling`\n        # is still true. Treat them as decode/update rows. This is required\n        # for NIXL disagg's h(N-1)->N recompute path and for sporadic\n        # final single-token prefill chunks that land in a `uniform` FULL-CG\n        # batch. Relies on `reorder` putting short extends before pure prefills.\n        is_prefilling = common_attn_metadata.is_prefilling\n        assert is_prefilling is not None\n        seq_lens_cpu = common_attn_metadata.seq_lens_cpu_upper_bound\n        assert seq_lens_cpu is not None\n        query_lens_cpu = torch.diff(common_attn_metadata.query_start_loc_cpu)\n\n        # First prompt chunks have no prior Mamba state and must stay prefills.\n        has_prior_state = seq_lens_cpu > query_lens_cpu\n        stateful_prefill_rows = is_prefilling & has_prior_state\n\n        # One-token prefills with prior state can use the decode/update path.\n        prefill_to_decode = stateful_prefill_rows & (query_lens_cpu == 1)\n\n        # The scheduler may pad a one-token remote prompt tail with placeholder\n        # drafts to retain the uniform K+1 decode graph. This is a speculative\n        # decode transaction even though the real token is still in the prompt:\n        # the decode kernels keep h(N) in the running slot and h(N+i) in scratch\n        # slots, so normal acceptance rollback remains valid. The prefill kernels\n        # only return h(N+K) and cannot roll the placeholders back.\n        if num_decode_draft_tokens_cpu is not None:\n            padded_prompt_tail_rows = (\n                stateful_prefill_rows\n                & (num_decode_draft_tokens_cpu >= 0)\n                & (query_lens_cpu == num_decode_draft_tokens_cpu + 1)\n            )\n            prefill_to_decode |= padded_prompt_tail_rows\n\n        if torch.any(prefill_to_decode).item():\n            # ReplaySSM appends these rows to the ring left empty by the\n            # previous prefill chunk, like any other decode step.\n            is_prefilling = is_prefilling.clone()\n            is_prefilling[prefill_to_decode] = False\n            common_attn_metadata = common_attn_metadata.replace(\n                is_prefilling=is_prefilling\n            )\n\n        num_decodes, num_prefills, num_decode_tokens, num_prefill_tokens = (\n            split_decodes_and_prefills(\n                common_attn_metadata,\n                decode_threshold=decode_threshold,\n                treat_short_extends_as_decodes=False,\n            )\n        )\n\n        # Need flags to indicate if there are initial states\n        has_initial_states_p = None\n        query_start_loc_p = None\n        query_start_loc_d = None\n\n        # for causal_conv1d\n        nums_dict, batch_ptr, token_chunk_offset_ptr = None, None, None\n        write_pos_d = None\n        is_flush_d = None\n        replayssm_scratch = None\n\n        state_indices_tensor = getattr(self, \"mamba_aligned_state_indices\", None)\n        if state_indices_tensor is None:\n            state_indices_tensor = mamba_get_block_table_tensor(\n                common_attn_metadata.block_table_tensor,\n                common_attn_metadata.seq_lens,\n                self.kv_cache_spec,\n             ",
+          "mm2.mamba_mixer2": "@eager_break_during_capture\ndef mamba_mixer2(\n    projected_states: torch.Tensor,\n    output: torch.Tensor,\n    layer_name: LayerNameType,\n) -> None:\n    layer_name = _resolve_layer_name(layer_name)\n    forward_context: ForwardContext = get_forward_context()\n    self = forward_context.no_compile_layers[layer_name]\n    self.conv_ssm_forward(projected_states=projected_states, output=output)\n",
+          "MambaMixer2.forward": "    def forward(\n        self,\n        hidden_states: torch.Tensor,\n        mup_vector: torch.Tensor | None = None,\n    ):\n        # 1. Gated MLP's linear projection\n        projected_states, _ = self.in_proj(hidden_states)\n        if mup_vector is not None:\n            projected_states = projected_states * mup_vector\n\n        # 2. Prepare inputs for conv + SSM\n        ssm_output = torch.empty(\n            [\n                hidden_states.shape[0],\n                (self.num_heads // self.tp_size) * self.head_dim,\n            ],\n            dtype=hidden_states.dtype,\n            device=hidden_states.device,\n        )\n\n        # 3. conv + SSM\n        # (split `projected_states` into hidden_states_B_C, dt in the custom op to\n        # ensure it is not treated as an intermediate tensor by torch compile)\n        torch.ops.vllm.mamba_mixer2(\n            projected_states,\n            ssm_output,\n            _encode_layer_name(self.prefix),\n        )\n\n        # 4. gated MLP\n        # GatedRMSNorm internally applying SiLU to the gate\n        # SiLU is applied internally before normalization, unlike standard\n        # norm usage\n        gate = projected_states[..., : self.tped_intermediate_size]\n        hidden_states = self.norm(ssm_output, gate)\n\n        # 5. Final linear projection\n        output, _ = self.out_proj(hidden_states)\n\n        return output\n"
+        },
+        "layout_audit": {},
+        "step_logs": [],
+        "mamba_meta_log": [
+          {
+            "call": 1,
+            "np": 0,
+            "nd": 16,
+            "npt": 0,
+            "ndt": 16,
+            "sp": null,
+            "sd": [
+              0,
+              0,
+              [
+                16,
+                1
+              ],
+              [
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            ],
+            "bt": [
+              0,
+              0,
+              [
+                16,
+                1
+              ],
+              [
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            ],
+            "hp": null,
+            "prep": false,
+            "has_ckpt_meta": false,
+            "ckpt_chunk_idx": "None",
+            "use_replayssm": false
+          }
+        ],
+        "error": "AttributeError: 'EngineCore' object has no attribute 'kv_cache_config'\nTraceback (most recent call last):\n  File \"/tmp/diag_worker.py\", line 122, in <module>\n    kcfg = ec.kv_cache_config\n           ^^^^^^^^^^^^^^^^^^\nAttributeError: 'EngineCore' object has no attribute 'kv_cache_config'\n",
+        "zerostate_telemetry": {
+          "patched_symbols": [
+            "Platform._align_hybrid_block_size",
+            "Platform.update_block_size_for_backend",
+            "Platform.check_and_update_config",
+            "MambaBase.get_kv_cache_config",
+            "kv_cache_planning.get_kv_cache_groups",
+            "kcp.validate_kv_cache_layout",
+            "kcp._pool_bytes_per_block_from_builder",
+            "kv_cache_planning.get_kv_cache_configs(arity=4)",
+            "kv_cache_interface.create_kv_cache_views",
+            "KVCacheConfig.num_blocks_of",
+            "kcu.is_mamba_prefix_caching_group",
+            "kcu.resolve_cache_hit_alignment_tokens",
+            "kcu.resolve_dcp_kv_block_size",
+            "kcu.get_max_concurrency_for_kv_cache_config",
+            "MambaManager.ephemeral",
+            "HybridKVCacheCoordinator.find_longest_cache_hit(arity=3)",
+            "vllm.v1.attention.backends.mamba2_attn.Mamba2AttentionMetadataBuilder.build"
+          ],
+          "hook_errors": [],
+          "zs_slots": 18,
+          "cold_guard_triggers": 0,
+          "live_hook_invoked": true,
+          "zs_config_built": true,
+          "zs_num_blocks": 54734,
+          "zs_native_mamba_tensor": true,
+          "zs_attn_page_bytes": 32768,
+          "zs_mamba_page_bytes": 806400,
+          "zs_attn_kv_mib": 6841.75,
+          "zs_scratchpad_mib": 498.34,
+          "zs_total_kv_plus_scratch_mib": 7340.09,
+          "zs_kv_cache_size_tokens": 875744,
+          "zs_t_attn_offset": 0,
+          "zs_t_mamba_offset": 7174094848,
+          "zs_layer_outer": true
+        }
+      },
+      "stdout_tail": "sor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=ibm-granite/granite-4.0-h-1b, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)\n(MainProcess pid=119) INFO 12-15 08:53:21 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_94024468b6c742f48656d07b737b3835 backend=nccl\n(MainProcess pid=119) INFO 12-15 08:53:21 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A\n(MainProcess pid=119) INFO 12-15 08:53:22 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML\n(MainProcess pid=119) INFO 12-15 08:53:22 [model_runner.py:421] Loading model from scratch...\n(MainProcess pid=119) WARNING 12-15 08:53:22 [fa_utils.py:190] FlashAttention 2 is not supported (FA2 is only supported on devices with compute capability >= 8); it will not be used.\n(MainProcess pid=119) INFO 12-15 08:53:22 [base_loader.py:149] Initializing model took 0.473535 seconds\n(MainProcess pid=119) INFO 12-15 08:54:09 [weight_utils.py:505] Time spent downloading weights for ibm-granite/granite-4.0-h-1b: 46.750660 seconds\n(MainProcess pid=119) INFO 12-15 08:54:09 [weight_utils.py:1090] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 2.72 GiB. Available RAM: 6.27 GiB.\n(MainProcess pid=119) INFO 12-15 08:54:09 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.\n(MainProcess pid=119) INFO 12-15 08:54:12 [default_loader.py:572] Loading weights took 2.88 seconds\n(MainProcess pid=119) INFO 12-15 08:54:12 [utils.py:415] Backends selected for GraniteMoeHybridForCausalLM (ibm-granite/granite-4.0-h-1b):\n(MainProcess pid=119) INFO 12-15 08:54:12 [utils.py:415]   layer     | count | backend                 | modules\n(MainProcess pid=119) INFO 12-15 08:54:12 [utils.py:415]   attention |    36 | MAMBA2_ATTN             | model.layers.[0-39 (36)].mamba\n(MainProcess pid=119) INFO 12-15 08:54:12 [utils.py:415]   attention |     4 | TRITON_ATTN             | model.layers.[5-35 (4)].self_attn.attn\n(MainProcess pid=119) INFO 12-15 08:54:12 [utils.py:415]   linear    |   198 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-39 (36)].mamba.{conv1d,in_proj,out_proj}, model.layers.[0-39].shared_mlp.{input_linear,output_linear}, model.layers.[5-35 (4)].self_attn.{qkv_proj,o_proj}, lm_head\n(MainProcess pid=119) INFO 12-15 08:54:12 [model_runner.py:461] Model loading took 2.72 GiB memory and 50.470729 seconds\n(MainProcess pid=119) INFO 12-15 08:54:14 [topk_topp_sampler.py:89] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.\n(MainProcess pid=119) INFO 12-15 08:54:14 [torch_utils.py:302] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.\n(MainProcess pid=119) INFO 12-15 08:54:14 [utils.py:428] Using LBNHC KV cache layout.\n(MainProcess pid=119) INFO 12-15 08:54:14 [mamba_mixer2.py:664] Warming up Mamba2 SSD Triton kernels...\n(MainProcess pid=119) INFO 12-15 09:06:22 [gpu_worker.py:866] Available KV cache memory: 7.17 GiB\n(MainProcess pid=119) INFO 12-15 09:06:22 [kv_cache_utils.py:1218] GPU KV cache size: 875,744 tokens, Maximum concurrency for 4,096 tokens per request: 213.80x\n(MainProcess pid=119) INFO 12-15 09:06:22 [kv_cache_utils.py:908] kv cache group sizes (16, 16)\n(MainProcess pid=119) INFO 12-15 09:06:22 [kv_cache_utils.py:909] kv lcm block sizes 16\n(MainProcess pid=119) INFO 12-15 09:06:22 [ssu_dispatch.py:519] Using triton Mamba SSU backend.\n(MainProcess pid=119) INFO 12-15 09:06:22 [gpu_worker.py:1237] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.8, 11.65 GiB). Actual usage is 4.05 GiB for consumed memory (weights + non-torch), 0.43 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=7539363738` (7.02 GiB) to fit into requested memory, or `--kv-cache-memory=10504107520` (9.78 GiB) to fully utilize gpu memory. Current kv cache memory in use is 7.17 GiB.\n[MAMBA_META] {\"call\": 1, \"np\": 0, \"nd\": 16, \"npt\": 0, \"ndt\": 16, \"sp\": null, \"sd\": [0, 0, [16, 1], [[0], [0], [0], [0], [0], [0], [0], [0]]], \"bt\": [0, 0, [16, 1], [[0], [0], [0], [0]]], \"hp\": null, \"prep\": false, \"has_ckpt_meta\": false, \"ckpt_chunk_idx\": \"None\", \"use_replayssm\": false}\n(MainProcess pid=119) WARNING 12-15 09:06:24 [mamba_ssm.py:103] Using default Mamba SSU config. Performance might be sub-optimal! Config file not found at /tmp/vllm_v1_pkg/vllm/model_executor/layers/mamba/ops/configs/selective_state_update/headdim=64,dstate=128,device_name=Tesla_T4,cache_dtype=float16.json\n(MainProcess pid=119) INFO 12-15 09:06:28 [core.py:452] init engine (profile, create kv cache, warmup model) took 734.01 s\n(MainProcess pid=119) INFO 12-15 09:06:29 [hf.py:762] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.\n[DIAG] Booted in 809.5s\n[DIAG CRASH]\nTraceback (most recent call last):\n  File \"/tmp/diag_worker.py\", line 122, in <module>\n    kcfg = ec.kv_cache_config\n           ^^^^^^^^^^^^^^^^^^\nAttributeError: 'EngineCore' object has no attribute 'kv_cache_config'\n\n",
+      "stderr_tail": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\nFetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]\nFetching 9 files:  22%|\u2588\u2588\u258f       | 2/9 [00:00<00:00, 16.66it/s]\nFetching 9 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 9/9 [00:00<00:00, 40.83it/s]\n\nLoading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]\n\nLoading safetensors checkpoint shards: 100% Completed | 1/1 [00:02<00:00,  2.83s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 1/1 [00:02<00:00,  2.83s/it]\n\n[rank0]: Traceback (most recent call last):\n[rank0]:   File \"/usr/lib/python3.13/weakref.py\", line 666, in _exitfunc\n[rank0]:     f()\n[rank0]:     ~^^\n[rank0]:   File \"/usr/lib/python3.13/weakref.py\", line 590, in __call__\n[rank0]:     return info.func(*info.args, **(info.kwargs or {}))\n[rank0]:            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core.py\", line 928, in shutdown\n[rank0]:     cleanup_dist_env_and_memory()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/distributed/parallel_state.py\", line 2666, in cleanup_dist_env_and_memory\n[rank0]:     torch.accelerator.empty_host_cache()\n[rank0]:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]: AttributeError: module 'torch.accelerator' has no attribute 'empty_host_cache'. Did you mean: 'empty_cache'?\n"
+    },
+    "micro_W0": {
+      "tag": "micro_W0",
+      "rc": 1,
+      "elapsed_s": 832.5,
+      "data": {
+        "model_id": "ibm-granite/granite-4.0-h-micro",
+        "warm_tail": "0",
+        "sources": {
+          "BaseMambaAttentionMetadataBuilder.update_block_table": "    def update_block_table(\n        self,\n        metadata: M,\n        blk_table: torch.Tensor,\n        slot_mapping: torch.Tensor,\n    ) -> M:\n        state_indices_tensor = getattr(self, \"mamba_aligned_state_indices\", None)\n        if state_indices_tensor is None:\n            state_indices_tensor = mamba_get_block_table_tensor(\n                blk_table,\n                metadata.seq_lens,\n                self.kv_cache_spec,\n                self.vllm_config.cache_config.enable_prefix_caching,\n                self.num_speculative_blocks,\n            )\n        if state_indices_tensor.dim() == 1:\n            state_indices_tensor = state_indices_tensor.unsqueeze(-1)\n\n        assert (\n            metadata.num_prefills + metadata.num_decodes\n            == state_indices_tensor.shape[0]\n        ), (\n            \"Mismatch in number of requests when updating block table.\"\n            f\" Expected {metadata.num_prefills + metadata.num_decodes}, \"\n            f\"got {state_indices_tensor.shape[0]}.\"\n        )\n\n        state_indices_tensor_d, state_indices_tensor_p = torch.split(\n            state_indices_tensor,\n            [metadata.num_decodes, metadata.num_prefills],\n            dim=0,\n        )\n        state_indices_tensor_d = state_indices_tensor_d[:, : 1 + self.num_spec_tokens]\n        state_indices_tensor_p = state_indices_tensor_p[:, 0]\n\n        new_metadata = replace(\n            metadata,\n            state_indices_tensor_d=state_indices_tensor_d,\n            state_indices_tensor_p=state_indices_tensor_p,\n        )\n\n        return self._update_metadata_for_cudagraph_capture(new_metadata)\n",
+          "BaseMambaAttentionMetadataBuilder._compute_common_metadata": "    def _compute_common_metadata(\n        self,\n        common_attn_metadata: CommonAttentionMetadata,\n        *,\n        num_accepted_tokens: torch.Tensor | None = None,\n        num_decode_draft_tokens_cpu: torch.Tensor | None = None,\n    ) -> M:\n        \"\"\"Compute metadata common to all Mamba-like backends.\"\"\"\n        num_reqs = common_attn_metadata.num_reqs\n\n        # Treat multi-token queries as decode requests when\n        # speculative decoding is enabled. Otherwise, use the\n        # default decode threshold to prevent misclassification\n        # of prefill queries as decode requests.\n        decode_threshold = (\n            self.reorder_batch_threshold if num_accepted_tokens is not None else 1\n        )\n\n        # FULL-CG dispatch is shape-based, so one-token prefills with\n        # prior Mamba state can replay a decode graph while `is_prefilling`\n        # is still true. Treat them as decode/update rows. This is required\n        # for NIXL disagg's h(N-1)->N recompute path and for sporadic\n        # final single-token prefill chunks that land in a `uniform` FULL-CG\n        # batch. Relies on `reorder` putting short extends before pure prefills.\n        is_prefilling = common_attn_metadata.is_prefilling\n        assert is_prefilling is not None\n        seq_lens_cpu = common_attn_metadata.seq_lens_cpu_upper_bound\n        assert seq_lens_cpu is not None\n        query_lens_cpu = torch.diff(common_attn_metadata.query_start_loc_cpu)\n\n        # First prompt chunks have no prior Mamba state and must stay prefills.\n        has_prior_state = seq_lens_cpu > query_lens_cpu\n        stateful_prefill_rows = is_prefilling & has_prior_state\n\n        # One-token prefills with prior state can use the decode/update path.\n        prefill_to_decode = stateful_prefill_rows & (query_lens_cpu == 1)\n\n        # The scheduler may pad a one-token remote prompt tail with placeholder\n        # drafts to retain the uniform K+1 decode graph. This is a speculative\n        # decode transaction even though the real token is still in the prompt:\n        # the decode kernels keep h(N) in the running slot and h(N+i) in scratch\n        # slots, so normal acceptance rollback remains valid. The prefill kernels\n        # only return h(N+K) and cannot roll the placeholders back.\n        if num_decode_draft_tokens_cpu is not None:\n            padded_prompt_tail_rows = (\n                stateful_prefill_rows\n                & (num_decode_draft_tokens_cpu >= 0)\n                & (query_lens_cpu == num_decode_draft_tokens_cpu + 1)\n            )\n            prefill_to_decode |= padded_prompt_tail_rows\n\n        if torch.any(prefill_to_decode).item():\n            # ReplaySSM appends these rows to the ring left empty by the\n            # previous prefill chunk, like any other decode step.\n            is_prefilling = is_prefilling.clone()\n            is_prefilling[prefill_to_decode] = False\n            common_attn_metadata = common_attn_metadata.replace(\n                is_prefilling=is_prefilling\n            )\n\n        num_decodes, num_prefills, num_decode_tokens, num_prefill_tokens = (\n            split_decodes_and_prefills(\n                common_attn_metadata,\n                decode_threshold=decode_threshold,\n                treat_short_extends_as_decodes=False,\n            )\n        )\n\n        # Need flags to indicate if there are initial states\n        has_initial_states_p = None\n        query_start_loc_p = None\n        query_start_loc_d = None\n\n        # for causal_conv1d\n        nums_dict, batch_ptr, token_chunk_offset_ptr = None, None, None\n        write_pos_d = None\n        is_flush_d = None\n        replayssm_scratch = None\n\n        state_indices_tensor = getattr(self, \"mamba_aligned_state_indices\", None)\n        if state_indices_tensor is None:\n            state_indices_tensor = mamba_get_block_table_tensor(\n                common_attn_metadata.block_table_tensor,\n                common_attn_metadata.seq_lens,\n                self.kv_cache_spec,\n             ",
+          "mm2.mamba_mixer2": "@eager_break_during_capture\ndef mamba_mixer2(\n    projected_states: torch.Tensor,\n    output: torch.Tensor,\n    layer_name: LayerNameType,\n) -> None:\n    layer_name = _resolve_layer_name(layer_name)\n    forward_context: ForwardContext = get_forward_context()\n    self = forward_context.no_compile_layers[layer_name]\n    self.conv_ssm_forward(projected_states=projected_states, output=output)\n",
+          "MambaMixer2.forward": "    def forward(\n        self,\n        hidden_states: torch.Tensor,\n        mup_vector: torch.Tensor | None = None,\n    ):\n        # 1. Gated MLP's linear projection\n        projected_states, _ = self.in_proj(hidden_states)\n        if mup_vector is not None:\n            projected_states = projected_states * mup_vector\n\n        # 2. Prepare inputs for conv + SSM\n        ssm_output = torch.empty(\n            [\n                hidden_states.shape[0],\n                (self.num_heads // self.tp_size) * self.head_dim,\n            ],\n            dtype=hidden_states.dtype,\n            device=hidden_states.device,\n        )\n\n        # 3. conv + SSM\n        # (split `projected_states` into hidden_states_B_C, dt in the custom op to\n        # ensure it is not treated as an intermediate tensor by torch compile)\n        torch.ops.vllm.mamba_mixer2(\n            projected_states,\n            ssm_output,\n            _encode_layer_name(self.prefix),\n        )\n\n        # 4. gated MLP\n        # GatedRMSNorm internally applying SiLU to the gate\n        # SiLU is applied internally before normalization, unlike standard\n        # norm usage\n        gate = projected_states[..., : self.tped_intermediate_size]\n        hidden_states = self.norm(ssm_output, gate)\n\n        # 5. Final linear projection\n        output, _ = self.out_proj(hidden_states)\n\n        return output\n"
+        },
+        "layout_audit": {},
+        "step_logs": [],
+        "mamba_meta_log": [
+          {
+            "call": 1,
+            "np": 0,
+            "nd": 16,
+            "npt": 0,
+            "ndt": 16,
+            "sp": null,
+            "sd": [
+              0,
+              0,
+              [
+                16,
+                1
+              ],
+              [
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            ],
+            "bt": [
+              0,
+              0,
+              [
+                16,
+                1
+              ],
+              [
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            ],
+            "hp": null,
+            "prep": false,
+            "has_ckpt_meta": false,
+            "ckpt_chunk_idx": "None",
+            "use_replayssm": false
+          }
+        ],
+        "error": "AttributeError: 'EngineCore' object has no attribute 'kv_cache_config'\nTraceback (most recent call last):\n  File \"/tmp/diag_worker.py\", line 122, in <module>\n    kcfg = ec.kv_cache_config\n           ^^^^^^^^^^^^^^^^^^\nAttributeError: 'EngineCore' object has no attribute 'kv_cache_config'\n",
+        "zerostate_telemetry": {
+          "patched_symbols": [
+            "Platform._align_hybrid_block_size",
+            "Platform.update_block_size_for_backend",
+            "Platform.check_and_update_config",
+            "MambaBase.get_kv_cache_config",
+            "kv_cache_planning.get_kv_cache_groups",
+            "kcp.validate_kv_cache_layout",
+            "kcp._pool_bytes_per_block_from_builder",
+            "kv_cache_planning.get_kv_cache_configs(arity=4)",
+            "kv_cache_interface.create_kv_cache_views",
+            "KVCacheConfig.num_blocks_of",
+            "kcu.is_mamba_prefix_caching_group",
+            "kcu.resolve_cache_hit_alignment_tokens",
+            "kcu.resolve_dcp_kv_block_size",
+            "kcu.get_max_concurrency_for_kv_cache_config",
+            "MambaManager.ephemeral",
+            "HybridKVCacheCoordinator.find_longest_cache_hit(arity=3)",
+            "vllm.v1.attention.backends.mamba2_attn.Mamba2AttentionMetadataBuilder.build"
+          ],
+          "hook_errors": [],
+          "zs_slots": 18,
+          "cold_guard_triggers": 0,
+          "live_hook_invoked": true,
+          "zs_config_built": true,
+          "zs_num_blocks": 27014,
+          "zs_native_mamba_tensor": true,
+          "zs_attn_page_bytes": 32768,
+          "zs_mamba_page_bytes": 1074688,
+          "zs_attn_kv_mib": 3376.75,
+          "zs_scratchpad_mib": 664.14,
+          "zs_total_kv_plus_scratch_mib": 4040.89,
+          "zs_kv_cache_size_tokens": 432224,
+          "zs_t_attn_offset": 0,
+          "zs_t_mamba_offset": 3540779008,
+          "zs_layer_outer": true
+        }
+      },
+      "stdout_tail": "kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=ibm-granite/granite-4.0-h-micro, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)\n(MainProcess pid=120) INFO 12-15 08:53:21 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_f17211ae17514227955c5407ec0213c3 backend=nccl\n(MainProcess pid=120) INFO 12-15 08:53:21 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A\n(MainProcess pid=120) INFO 12-15 08:53:22 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML\n(MainProcess pid=120) INFO 12-15 08:53:22 [model_runner.py:421] Loading model from scratch...\n(MainProcess pid=120) INFO 12-15 08:53:22 [base_loader.py:149] Initializing model took 0.392203 seconds\n(MainProcess pid=120) INFO 12-15 08:54:09 [weight_utils.py:505] Time spent downloading weights for ibm-granite/granite-4.0-h-micro: 46.814018 seconds\n(MainProcess pid=120) INFO 12-15 08:54:09 [weight_utils.py:1090] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 5.94 GiB. Available RAM: 6.27 GiB.\n(MainProcess pid=120) INFO 12-15 08:54:09 [weight_utils.py:1120] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre) and the checkpoint size (5.94 GiB) exceeds 90% of available RAM (6.27 GiB).\n(MainProcess pid=120) INFO 12-15 08:54:17 [default_loader.py:572] Loading weights took 7.33 seconds\n(MainProcess pid=120) INFO 12-15 08:54:17 [utils.py:415] Backends selected for GraniteMoeHybridForCausalLM (ibm-granite/granite-4.0-h-micro):\n(MainProcess pid=120) INFO 12-15 08:54:17 [utils.py:415]   layer     | count | backend                 | modules\n(MainProcess pid=120) INFO 12-15 08:54:17 [utils.py:415]   attention |    36 | MAMBA2_ATTN             | model.layers.[0-39 (36)].mamba\n(MainProcess pid=120) INFO 12-15 08:54:17 [utils.py:415]   attention |     4 | FLEX_ATTENTION          | model.layers.[5-35 (4)].self_attn.attn\n(MainProcess pid=120) INFO 12-15 08:54:17 [utils.py:415]   linear    |   198 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-39 (36)].mamba.{conv1d,in_proj,out_proj}, model.layers.[0-39].shared_mlp.{input_linear,output_linear}, model.layers.[5-35 (4)].self_attn.{qkv_proj,o_proj}, lm_head\n(MainProcess pid=120) INFO 12-15 08:54:17 [model_runner.py:461] Model loading took 5.97 GiB memory and 54.961576 seconds\n(MainProcess pid=120) INFO 12-15 08:54:17 [topk_topp_sampler.py:89] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.\n(MainProcess pid=120) INFO 12-15 08:54:17 [torch_utils.py:302] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.\n(MainProcess pid=120) INFO 12-15 08:54:17 [utils.py:428] Using LBNHC KV cache layout.\n(MainProcess pid=120) INFO 12-15 08:54:17 [mamba_mixer2.py:664] Warming up Mamba2 SSD Triton kernels...\n(MainProcess pid=120) INFO 12-15 09:06:22 [gpu_worker.py:866] Available KV cache memory: 3.95 GiB\n(MainProcess pid=120) INFO 12-15 09:06:22 [kv_cache_utils.py:1218] GPU KV cache size: 432,224 tokens, Maximum concurrency for 4,096 tokens per request: 105.52x\n(MainProcess pid=120) INFO 12-15 09:06:22 [kv_cache_utils.py:908] kv cache group sizes (16, 16)\n(MainProcess pid=120) INFO 12-15 09:06:22 [kv_cache_utils.py:909] kv lcm block sizes 16\n(MainProcess pid=120) INFO 12-15 09:06:22 [ssu_dispatch.py:519] Using triton Mamba SSU backend.\n(MainProcess pid=120) INFO 12-15 09:06:22 [gpu_worker.py:1237] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.8, 11.65 GiB). Actual usage is 7.21 GiB for consumed memory (weights + non-torch), 0.49 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=4079980442` (3.8 GiB) to fit into requested memory, or `--kv-cache-memory=7044789760` (6.56 GiB) to fully utilize gpu memory. Current kv cache memory in use is 3.95 GiB.\n[MAMBA_META] {\"call\": 1, \"np\": 0, \"nd\": 16, \"npt\": 0, \"ndt\": 16, \"sp\": null, \"sd\": [0, 0, [16, 1], [[0], [0], [0], [0], [0], [0], [0], [0]]], \"bt\": [0, 0, [16, 1], [[0], [0], [0], [0]]], \"hp\": null, \"prep\": false, \"has_ckpt_meta\": false, \"ckpt_chunk_idx\": \"None\", \"use_replayssm\": false}\n(MainProcess pid=120) WARNING 12-15 09:06:24 [mamba_ssm.py:103] Using default Mamba SSU config. Performance might be sub-optimal! Config file not found at /tmp/vllm_v1_pkg/vllm/model_executor/layers/mamba/ops/configs/selective_state_update/headdim=64,dstate=128,device_name=Tesla_T4,cache_dtype=float16.json\n(MainProcess pid=120) INFO 12-15 09:06:29 [core.py:452] init engine (profile, create kv cache, warmup model) took 732.43 s\n(MainProcess pid=120) INFO 12-15 09:06:31 [hf.py:762] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.\n[DIAG] Booted in 810.4s\n[DIAG CRASH]\nTraceback (most recent call last):\n  File \"/tmp/diag_worker.py\", line 122, in <module>\n    kcfg = ec.kv_cache_config\n           ^^^^^^^^^^^^^^^^^^\nAttributeError: 'EngineCore' object has no attribute 'kv_cache_config'\n\n",
+      "stderr_tail": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\nParse safetensors files:   0%|          | 0/2 [00:00<?, ?it/s]\nParse safetensors files:  50%|\u2588\u2588\u2588\u2588\u2588     | 1/2 [00:00<00:00,  1.86it/s]\nParse safetensors files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:00<00:00,  3.52it/s]\n\nFetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]\nFetching 12 files:  25%|\u2588\u2588\u258c       | 3/12 [00:00<00:00, 24.70it/s]\nFetching 12 files:  83%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e | 10/12 [00:00<00:00, 46.77it/s]\nFetching 12 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 12/12 [00:00<00:00, 44.89it/s]\n\nLoading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]\n\nLoading safetensors checkpoint shards:  50% Completed | 1/2 [00:05<00:05,  5.79s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 2/2 [00:07<00:00,  3.28s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 2/2 [00:07<00:00,  3.66s/it]\n\n[rank0]: Traceback (most recent call last):\n[rank0]:   File \"/usr/lib/python3.13/weakref.py\", line 666, in _exitfunc\n[rank0]:     f()\n[rank0]:     ~^^\n[rank0]:   File \"/usr/lib/python3.13/weakref.py\", line 590, in __call__\n[rank0]:     return info.func(*info.args, **(info.kwargs or {}))\n[rank0]:            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core.py\", line 928, in shutdown\n[rank0]:     cleanup_dist_env_and_memory()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/distributed/parallel_state.py\", line 2666, in cleanup_dist_env_and_memory\n[rank0]:     torch.accelerator.empty_host_cache()\n[rank0]:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]: AttributeError: module 'torch.accelerator' has no attribute 'empty_host_cache'. Did you mean: 'empty_cache'?\n"
+    },
+    "1b_W64": {
+      "tag": "1b_W64",
+      "rc": 1,
+      "elapsed_s": 34.5,
+      "data": {
+        "model_id": "ibm-granite/granite-4.0-h-1b",
+        "warm_tail": "64",
+        "sources": {},
+        "layout_audit": {},
+        "step_logs": [],
+        "mamba_meta_log": [
+          {
+            "call": 1,
+            "np": 0,
+            "nd": 16,
+            "npt": 0,
+            "ndt": 16,
+            "sp": null,
+            "sd": [
+              0,
+              0,
+              [
+                16,
+                1
+              ],
+              [
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            ],
+            "bt": [
+              0,
+              0,
+              [
+                16,
+                1
+              ],
+              [
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            ],
+            "hp": null,
+            "prep": false,
+            "has_ckpt_meta": false,
+            "ckpt_chunk_idx": "None",
+            "use_replayssm": false
+          }
+        ],
+        "error": "AttributeError: 'EngineCore' object has no attribute 'kv_cache_config'\nTraceback (most recent call last):\n  File \"/tmp/diag_worker.py\", line 122, in <module>\n    kcfg = ec.kv_cache_config\n           ^^^^^^^^^^^^^^^^^^\nAttributeError: 'EngineCore' object has no attribute 'kv_cache_config'\n",
+        "zerostate_telemetry": {
+          "patched_symbols": [
+            "Platform._align_hybrid_block_size",
+            "Platform.update_block_size_for_backend",
+            "Platform.check_and_update_config",
+            "MambaBase.get_kv_cache_config",
+            "kv_cache_planning.get_kv_cache_groups",
+            "kcp.validate_kv_cache_layout",
+            "kcp._pool_bytes_per_block_from_builder",
+            "kv_cache_planning.get_kv_cache_configs(arity=4)",
+            "kv_cache_interface.create_kv_cache_views",
+            "KVCacheConfig.num_blocks_of",
+            "kcu.is_mamba_prefix_caching_group",
+            "kcu.resolve_cache_hit_alignment_tokens",
+            "kcu.resolve_dcp_kv_block_size",
+            "kcu.get_max_concurrency_for_kv_cache_config",
+            "MambaManager.ephemeral",
+            "HybridKVCacheCoordinator.find_longest_cache_hit(arity=3)",
+            "vllm.v1.attention.backends.mamba2_attn.Mamba2AttentionMetadataBuilder.build"
+          ],
+          "hook_errors": [],
+          "zs_slots": 18,
+          "cold_guard_triggers": 0,
+          "live_hook_invoked": true,
+          "zs_config_built": true,
+          "zs_num_blocks": 66542,
+          "zs_native_mamba_tensor": true,
+          "zs_attn_page_bytes": 32768,
+          "zs_mamba_page_bytes": 806400,
+          "zs_attn_kv_mib": 8317.75,
+          "zs_scratchpad_mib": 498.34,
+          "zs_total_kv_plus_scratch_mib": 8816.09,
+          "zs_kv_cache_size_tokens": 1064672,
+          "zs_t_attn_offset": 0,
+          "zs_t_mamba_offset": 8721793024,
+          "zs_layer_outer": true
+        }
+      },
+      "stdout_tail": "sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=ibm-granite/granite-4.0-h-1b, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)\n(MainProcess pid=825) INFO 12-15 09:06:56 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_db392adee1894eda860b3d1d602265cb backend=nccl\n(MainProcess pid=825) INFO 12-15 09:06:56 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A\n(MainProcess pid=825) INFO 12-15 09:06:57 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML\n(MainProcess pid=825) INFO 12-15 09:06:57 [model_runner.py:421] Loading model from scratch...\n(MainProcess pid=825) WARNING 12-15 09:06:57 [fa_utils.py:190] FlashAttention 2 is not supported (FA2 is only supported on devices with compute capability >= 8); it will not be used.\n(MainProcess pid=825) INFO 12-15 09:06:57 [base_loader.py:149] Initializing model took 0.265034 seconds\n(MainProcess pid=825) INFO 12-15 09:06:57 [weight_utils.py:1090] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 2.72 GiB. Available RAM: 8.50 GiB.\n(MainProcess pid=825) INFO 12-15 09:06:57 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.\n(MainProcess pid=825) INFO 12-15 09:06:59 [default_loader.py:572] Loading weights took 2.14 seconds\n(MainProcess pid=825) INFO 12-15 09:06:59 [utils.py:415] Backends selected for GraniteMoeHybridForCausalLM (ibm-granite/granite-4.0-h-1b):\n(MainProcess pid=825) INFO 12-15 09:06:59 [utils.py:415]   layer     | count | backend                 | modules\n(MainProcess pid=825) INFO 12-15 09:06:59 [utils.py:415]   attention |    36 | MAMBA2_ATTN             | model.layers.[0-39 (36)].mamba\n(MainProcess pid=825) INFO 12-15 09:06:59 [utils.py:415]   attention |     4 | TRITON_ATTN             | model.layers.[5-35 (4)].self_attn.attn\n(MainProcess pid=825) INFO 12-15 09:06:59 [utils.py:415]   linear    |   198 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-39 (36)].mamba.{conv1d,in_proj,out_proj}, model.layers.[0-39].shared_mlp.{input_linear,output_linear}, model.layers.[5-35 (4)].self_attn.{qkv_proj,o_proj}, lm_head\n(MainProcess pid=825) INFO 12-15 09:06:59 [model_runner.py:461] Model loading took 2.72 GiB memory and 2.723425 seconds\n(MainProcess pid=825) INFO 12-15 09:07:00 [topk_topp_sampler.py:89] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.\n(MainProcess pid=825) INFO 12-15 09:07:00 [torch_utils.py:302] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.\n(MainProcess pid=825) INFO 12-15 09:07:00 [utils.py:428] Using LBNHC KV cache layout.\n(MainProcess pid=825) INFO 12-15 09:07:00 [mamba_mixer2.py:664] Warming up Mamba2 SSD Triton kernels...\n(MainProcess pid=825) INFO 12-15 09:07:04 [gpu_worker.py:866] Available KV cache memory: 8.61 GiB\n(MainProcess pid=825) INFO 12-15 09:07:04 [kv_cache_utils.py:1218] GPU KV cache size: 1,064,672 tokens, Maximum concurrency for 4,096 tokens per request: 259.93x\n(MainProcess pid=825) INFO 12-15 09:07:04 [kv_cache_utils.py:908] kv cache group sizes (16, 16)\n(MainProcess pid=825) INFO 12-15 09:07:04 [kv_cache_utils.py:909] kv lcm block sizes 16\n(MainProcess pid=825) INFO 12-15 09:07:04 [ssu_dispatch.py:519] Using triton Mamba SSU backend.\n(MainProcess pid=825) INFO 12-15 09:07:04 [gpu_worker.py:1237] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.8, 11.65 GiB). Actual usage is 2.85 GiB for consumed memory (weights + non-torch), 0.19 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=9087061914` (8.46 GiB) to fit into requested memory, or `--kv-cache-memory=12051871232` (11.22 GiB) to fully utilize gpu memory. Current kv cache memory in use is 8.61 GiB.\n[MAMBA_META] {\"call\": 1, \"np\": 0, \"nd\": 16, \"npt\": 0, \"ndt\": 16, \"sp\": null, \"sd\": [0, 0, [16, 1], [[0], [0], [0], [0], [0], [0], [0], [0]]], \"bt\": [0, 0, [16, 1], [[0], [0], [0], [0]]], \"hp\": null, \"prep\": false, \"has_ckpt_meta\": false, \"ckpt_chunk_idx\": \"None\", \"use_replayssm\": false}\n(MainProcess pid=825) WARNING 12-15 09:07:04 [mamba_ssm.py:103] Using default Mamba SSU config. Performance might be sub-optimal! Config file not found at /tmp/vllm_v1_pkg/vllm/model_executor/layers/mamba/ops/configs/selective_state_update/headdim=64,dstate=128,device_name=Tesla_T4,cache_dtype=float16.json\n(MainProcess pid=825) INFO 12-15 09:07:05 [core.py:452] init engine (profile, create kv cache, warmup model) took 5.16 s\n(MainProcess pid=825) INFO 12-15 09:07:06 [hf.py:762] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.\n[DIAG] Booted in 13.3s\n[DIAG CRASH]\nTraceback (most recent call last):\n  File \"/tmp/diag_worker.py\", line 122, in <module>\n    kcfg = ec.kv_cache_config\n           ^^^^^^^^^^^^^^^^^^\nAttributeError: 'EngineCore' object has no attribute 'kv_cache_config'\n\n",
+      "stderr_tail": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\nFetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]\nFetching 9 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 9/9 [00:00<00:00, 1055.08it/s]\n\nLoading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]\n\nLoading safetensors checkpoint shards: 100% Completed | 1/1 [00:02<00:00,  2.12s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 1/1 [00:02<00:00,  2.12s/it]\n\n[rank0]: Traceback (most recent call last):\n[rank0]:   File \"/usr/lib/python3.13/weakref.py\", line 666, in _exitfunc\n[rank0]:     f()\n[rank0]:     ~^^\n[rank0]:   File \"/usr/lib/python3.13/weakref.py\", line 590, in __call__\n[rank0]:     return info.func(*info.args, **(info.kwargs or {}))\n[rank0]:            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/v1/engine/core.py\", line 928, in shutdown\n[rank0]:     cleanup_dist_env_and_memory()\n[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n[rank0]:   File \"/tmp/vllm_v1_pkg/vllm/distributed/parallel_state.py\", line 2666, in cleanup_dist_env_and_memory\n[rank0]:     torch.accelerator.empty_host_cache()\n[rank0]:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]: AttributeError: module 'torch.accelerator' has no attribute 'empty_host_cache'. Did you mean: 'empty_cache'?\n"
+    }
+  }
+}
