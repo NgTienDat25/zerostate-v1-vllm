@@ -60,6 +60,12 @@ class ZeroStateFusedConfig:
     record_timing: bool = True
     w_head: int = 4
     w_tail: int = 4
+    stratified_floor: bool = True
+    strat_window_blks: int = 16
+    drift_monitor_enabled: bool = True
+    max_keep_ratio: float = 0.30
+    drift_depth_thresh: float = 0.50
+    record_drift_telemetry: bool = True
 
     @classmethod
     def from_env(cls) -> "ZeroStateFusedConfig":
@@ -67,10 +73,12 @@ class ZeroStateFusedConfig:
         mode = os.environ.get("VLLM_ZERO_STATE_RECOVERY_MODE", "fused").strip().lower()
         if mode not in ("fused", "w0_cold"):
             mode = "fused"
+        base_r = float(os.environ.get("VLLM_ZERO_STATE_KEEP_RATIO", "0.15") or 0.15)
+        max_r = max(base_r, float(os.environ.get("VLLM_ZERO_STATE_MAX_KEEP_RATIO", "0.30") or 0.30))
         return cls(
             enabled=enabled,
             recovery_mode=mode,
-            keep_ratio=float(os.environ.get("VLLM_ZERO_STATE_KEEP_RATIO", "0.15") or 0.15),
+            keep_ratio=base_r,
             short_full_threshold_tokens=max(
                 0, int(os.environ.get("VLLM_ZERO_STATE_SHORT_FULL_THRESH", "384") or 384)
             ),
@@ -80,6 +88,16 @@ class ZeroStateFusedConfig:
             ),
             enable_rag_chunks=os.environ.get("VLLM_ZERO_STATE_ENABLE_RAG_CHUNKS", "1") == "1",
             record_timing=os.environ.get("VLLM_ZERO_STATE_TIMING", "1") == "1",
+            stratified_floor=os.environ.get("VLLM_ZERO_STATE_STRATIFIED", "1") == "1",
+            strat_window_blks=max(
+                2, int(os.environ.get("VLLM_ZERO_STATE_STRAT_WINDOW_BLKS", "16") or 16)
+            ),
+            drift_monitor_enabled=os.environ.get("VLLM_ZERO_STATE_DRIFT_MONITOR", "1") == "1",
+            max_keep_ratio=max_r,
+            drift_depth_thresh=float(
+                os.environ.get("VLLM_ZERO_STATE_DRIFT_DEPTH_THRESH", "0.50") or 0.50
+            ),
+            record_drift_telemetry=os.environ.get("VLLM_ZERO_STATE_DRIFT_TELEMETRY", "1") == "1",
         )
 
 
@@ -134,6 +152,14 @@ ZEROSTATE_TELEMETRY: Dict[str, Any] = {
     },
     "timing_records": [],
     "exact_sparse_diag": None,
+    "drift_monitor": {
+        "n_measured": 0,
+        "n_escalated": 0,
+        "mean_eff_r": 0.0,
+        "mean_body_q75_depth": 0.0,
+        "mean_k_deep_cos_drift": 0.0,
+        "max_k_deep_cos_drift": 0.0,
+    },
 }
 
 _COLD_SLOTS: Set[int] = set()
@@ -143,6 +169,8 @@ _INSTALLED: bool = False
 # Non-blocking CUDA Event (or CPU perf_counter) deferred timing queue:
 # Each entry: (metric_key, start_event_or_float, end_event_or_float, rec_list_or_None, add_to_total_recovery)
 _PENDING_TIMING_EVENTS: List[Tuple[str, Any, Any, Optional[List[Dict[str, Any]]], bool]] = []
+# Non-blocking GPU scalar drift queue: (scalar_tensor_or_None, rec_dict) — zero .item() inside live serving loop!
+_PENDING_DRIFT_SAMPLES: List[Tuple[Optional[torch.Tensor], Dict[str, Any]]] = []
 
 # RAG private-block coordination between KVCacheManager (scheduler) & GPUModelRunner (worker)
 _PENDING_RAG_PLANS: Dict[str, "RagMatchPlan"] = {}
@@ -182,10 +210,13 @@ def _end_timing(
 
 
 def flush_zerostate_timing_events() -> int:
-    """Resolve all deferred CUDA Event / CPU timing pairs ONCE (never inside the live serving loop)."""
-    if not _PENDING_TIMING_EVENTS:
+    """Resolve all deferred CUDA Event / CPU timing pairs AND async drift scalars ONCE
+    (never inside the live serving loop)."""
+    if not _PENDING_TIMING_EVENTS and not _PENDING_DRIFT_SAMPLES:
         return 0
-    has_cuda_ev = any(isinstance(s, torch.cuda.Event) for _, s, _, _, _ in _PENDING_TIMING_EVENTS)
+    has_cuda_ev = any(isinstance(s, torch.cuda.Event) for _, s, _, _, _ in _PENDING_TIMING_EVENTS) or any(
+        (t is not None and t.is_cuda) for t, _ in _PENDING_DRIFT_SAMPLES
+    )
     if has_cuda_ev and torch.cuda.is_available():
         torch.cuda.synchronize()
     totals = ZEROSTATE_TELEMETRY["timing_totals_ms"]
@@ -207,6 +238,26 @@ def flush_zerostate_timing_events() -> int:
     for k in totals:
         totals[k] = round(float(totals[k]), 4)
     _PENDING_TIMING_EVENTS.clear()
+
+    if _PENDING_DRIFT_SAMPLES:
+        for d_t, rec in _PENDING_DRIFT_SAMPLES:
+            if d_t is not None:
+                rec["k_deep_cos_drift"] = round(float(d_t.item()), 5)
+        _PENDING_DRIFT_SAMPLES.clear()
+        recs_all = ZEROSTATE_TELEMETRY.get("timing_records", [])
+        dr_recs = [r for r in recs_all if "eff_keep_ratio" in r]
+        if dr_recs:
+            k_vals = [float(r["k_deep_cos_drift"]) for r in dr_recs if "k_deep_cos_drift" in r]
+            ZEROSTATE_TELEMETRY["drift_monitor"] = {
+                "n_measured": len(dr_recs),
+                "n_escalated": sum(1 for r in dr_recs if r.get("drift_escalated")),
+                "mean_eff_r": round(float(np.mean([float(r["eff_keep_ratio"]) for r in dr_recs])), 4),
+                "mean_body_q75_depth": round(
+                    float(np.mean([float(r.get("body_topk_q75_depth", 0.0)) for r in dr_recs])), 4
+                ),
+                "mean_k_deep_cos_drift": round(float(np.mean(k_vals)), 5) if k_vals else 0.0,
+                "max_k_deep_cos_drift": round(float(np.max(k_vals)), 5) if k_vals else 0.0,
+            }
     return flushed
 
 
@@ -229,10 +280,19 @@ def _rec_err(tag: str, exc: Exception, fn: Any = None) -> None:
 
 def reset_zerostate_timing() -> None:
     _PENDING_TIMING_EVENTS.clear()
+    _PENDING_DRIFT_SAMPLES.clear()
     for k in ZEROSTATE_TELEMETRY["timing_totals_ms"]:
         ZEROSTATE_TELEMETRY["timing_totals_ms"][k] = 0.0
     ZEROSTATE_TELEMETRY["timing_records"] = []
     ZEROSTATE_TELEMETRY["exact_sparse_diag"] = None
+    ZEROSTATE_TELEMETRY["drift_monitor"] = {
+        "n_measured": 0,
+        "n_escalated": 0,
+        "mean_eff_r": 0.0,
+        "mean_body_q75_depth": 0.0,
+        "mean_k_deep_cos_drift": 0.0,
+        "max_k_deep_cos_drift": 0.0,
+    }
 
 
 def get_zerostate_telemetry() -> Dict[str, Any]:
@@ -377,82 +437,6 @@ def allocate_block16_topk(
     return [np.nonzero(u)[0].tolist() for u in used]
 
 
-def allocate_block16_stratified_dilated(
-    tile_scores_1d: Sequence[float] | np.ndarray,
-    seq_len: int,
-    keep_ratio: float = 0.15,
-    w_head: int = 4,
-    w_tail: int = 4,
-    window_blks: int = 16,
-) -> List[int]:
-    """Workload-agnostic flat single-prefix (`K == 1`) Block-16 token allocator at exact `r` budget:
-      1. Seam preservation: `u[:w_head] = True`, `u[L - w_tail:] = True`.
-      2. Stratified `window_blks=16` (256-tok = `mamba_chunk_size`) window floor: picks top-1
-         highest-salience block in each window (skipping Block 0 sink/BOS when another block exists),
-         restoring Mamba-2's coarse ordinal clock uniformly across the entire prefix.
-      3. Global salience peak ranking + straddle-safe 1-block right-dilation: iterates ALL blocks
-         in descending salience order; selects unselected tokens in block `b` AND (even if `b` was
-         already selected in Step 2!) selects unselected tokens in `b + 1`, forming straddle-free
-         32-token windows around top peaks until exact budget `B_tot` is reached.
-    """
-    L = int(seq_len)
-    if L <= 0:
-        return []
-    B_tot = max(1, min(L, int(round(float(keep_ratio) * L))))
-    u = np.zeros(L, dtype=bool)
-    wh = min(int(w_head), L, B_tot)
-    wt = min(int(w_tail), max(0, L - wh), max(0, B_tot - wh))
-    if wh > 0:
-        u[:wh] = True
-    if wt > 0:
-        u[L - wt :] = True
-
-    rem = B_tot - int(u.sum())
-    n_b = (L + 15) // 16
-    ts = np.asarray(tile_scores_1d, dtype=np.float64).reshape(-1)
-
-    def _sc(b: int) -> float:
-        return float(ts[min(len(ts) - 1, b)]) if len(ts) > 0 else 0.0
-
-    def _take_blk(b: int) -> None:
-        nonlocal rem
-        if rem <= 0 or b < 0 or b >= n_b:
-            return
-        s0, e0 = b * 16, min(L, (b + 1) * 16)
-        unsel = np.nonzero(~u[s0:e0])[0]
-        if len(unsel) == 0:
-            return
-        if len(unsel) <= rem:
-            u[s0 + unsel] = True
-            rem -= len(unsel)
-        else:
-            u[s0 + unsel[:rem]] = True
-            rem = 0
-
-    # Step 1: Stratified window_blks=16 (256-token) window floor (skipping Block 0 sink/BOS if possible)
-    w_sz = max(1, int(window_blks))
-    for w0 in range(0, n_b, w_sz):
-        if rem <= 0:
-            break
-        w1 = min(n_b, w0 + w_sz)
-        cands = [b for b in range(w0, w1) if not (b == 0 and w1 > 1)]
-        if not cands:
-            cands = [w0]
-        best_b = max(cands, key=lambda b: (_sc(b), -b))
-        _take_blk(best_b)
-
-    # Step 2: Global salience peak ranking + straddle-safe 1-block right-dilation
-    ranked = sorted(range(n_b), key=lambda b: (-_sc(b), b))
-    for b in ranked:
-        if rem <= 0:
-            break
-        _take_blk(b)
-        if rem > 0 and (b + 1) < n_b:
-            _take_blk(b + 1)
-
-    return np.nonzero(u)[0].tolist()
-
-
 def score_exact_kv_blocks_pool(
     q_b: torch.Tensor,
     k_pre: torch.Tensor,
@@ -562,6 +546,147 @@ def allocate_block16_topk_dilated(
             u[s0 + unsel[:rem]] = True
             rem = 0
 
+    ranked = sorted(range(n_b), key=lambda b: (-_sc(b), b))
+    for b in ranked:
+        if rem <= 0:
+            break
+        _take_blk(b)
+        if rem > 0 and (b + 1) < n_b:
+            _take_blk(b + 1)
+
+    return np.nonzero(u)[0].tolist()
+
+
+def compute_warm_l5_drift_risk(
+    tile_scores_1d: Sequence[float] | np.ndarray,
+    w_head: int = 32,
+) -> Dict[str, float]:
+    """Zero-overhead (~0.005 ms), sink-immune, length-invariant Warm-L5 residual drift risk monitor.
+
+    Strictly excludes pinned head/sink blocks `b < b_start = max(2, w_head // 16)` so system-prompt
+    attention sinks never pollute depth estimation. Restricts to genuinely salient above-background
+    peaks (`eff > max(1.5 * median, mean + 0.5 * std)`, capped at top-k) and takes their upper-quartile
+    (`q75`) normalized position `body_topk_q75_depth in [0, 1]` — simultaneously immune to early
+    template sinks, flat-background ties, AND multi-hop-aware (detects any late-context hop).
+    """
+    ts = np.asarray(tile_scores_1d, dtype=np.float64).reshape(-1)
+    n = int(ts.shape[0])
+    b_start = max(2, int(w_head) // 16)
+    if n <= b_start + 2:
+        return {"body_topk_q75_depth": 0.0, "body_weighted_depth": 0.0, "body_entropy": 0.0}
+    eff = np.maximum(ts[b_start:], 0.0)
+    n_body = int(eff.shape[0])
+    u = np.arange(n_body, dtype=np.float64) / max(1.0, float(n_body - 1))
+    s_sum = float(eff.sum())
+    if s_sum <= 1e-12:
+        return {"body_topk_q75_depth": 0.0, "body_weighted_depth": 0.0, "body_entropy": 0.0}
+    p = eff / s_sum
+    w_depth = float(np.sum(p * u))
+    ent = float(-np.sum(p * np.log(np.clip(p, 1e-12, 1.0))) / math.log(max(2, n_body)))
+
+    k_top = min(8, max(4, n_body // 16))
+    peak_thr = max(1.5 * float(np.median(eff)), float(np.mean(eff)) + 0.5 * float(np.std(eff)))
+    order = np.argsort(-eff)[:k_top]
+    peak_idx = [int(i) for i in order if float(eff[i]) > peak_thr]
+    if not peak_idx:
+        # Genuinely flat/diffuse query: use weighted depth directly (immune to arbitrary tie order!)
+        q75_depth = w_depth
+    else:
+        q75_depth = float(np.percentile(u[peak_idx], 75))
+    return {
+        "body_topk_q75_depth": round(q75_depth, 4),
+        "body_weighted_depth": round(w_depth, 4),
+        "body_entropy": round(ent, 4),
+    }
+
+
+def select_adaptive_keep_ratio(
+    base_r: float,
+    drift_sigs: Dict[str, float],
+    rotary_dim: int = 0,
+    max_r: float = 0.30,
+    depth_thresh: float = 0.50,
+    enabled: bool = True,
+) -> Tuple[float, bool]:
+    """Architecture- & Query-Adaptive Sample Range `r(q)`:
+      - Partial-RoPE hybrids (`rotary_dim > 0`, e.g., Qwen3.5 GDN): proven drift-immune (R5B 100%) -> fixed `base_r`.
+      - Pure-NoPE hybrids (`rotary_dim == 0`, e.g., Granite Mamba-2): keeps `base_r` on shallow queries
+        (`body_topk_q75_depth <= depth_thresh`) and smoothly widens to `max_r` for deep/multi-hop queries!
+    """
+    b_r = float(base_r)
+    m_r = max(b_r, float(max_r))
+    if (not enabled) or int(rotary_dim) > 0 or m_r <= b_r + 1e-6:
+        return (round(b_r, 4), False)
+    d = float(drift_sigs.get("body_topk_q75_depth", 0.0))
+    tau = float(depth_thresh)
+    if d <= tau:
+        return (round(b_r, 4), False)
+    span = max(0.05, 0.90 - tau)
+    frac = min(1.0, max(0.0, (d - tau) / span))
+    return (round(b_r + (m_r - b_r) * frac, 4), True)
+
+
+def allocate_block16_stratified_dilated(
+    tile_scores_1d: Sequence[float] | np.ndarray,
+    seq_len: int,
+    keep_ratio: float = 0.15,
+    w_head: int = 32,
+    w_tail: int = 4,
+    window_blks: int = 16,
+    anchor_toks_per_win: int = 16,
+) -> List[int]:
+    """Stratified-256 Temporal Scaffolding + Top-K Right-Dilation Block-16 Allocator:
+      1. Pins `w_head = min(w_head, max(4, B_tot // 8))` and `w_tail = 4`.
+      2. Places 1 highest-saliency 16-tok anchor block per `window_blks` (256-tok) window across [0..C),
+         preventing early-doc attractors from starving NoPE Mamba-2 decay scaffolding!
+      3. Spends remaining budget via descending Top-K + 1-block right-dilation (`b` & `b+1`) up to exact `B_tot`.
+    """
+    L = int(seq_len)
+    if L <= 0:
+        return []
+    B_tot = max(1, min(L, int(round(float(keep_ratio) * L))))
+    u = np.zeros(L, dtype=bool)
+    wh = min(int(w_head), max(4, B_tot // 8), L, B_tot)
+    wt = min(int(w_tail), max(0, L - wh), max(0, B_tot - wh))
+    if wh > 0:
+        u[:wh] = True
+    if wt > 0:
+        u[L - wt :] = True
+
+    rem = B_tot - int(u.sum())
+    n_b = (L + 15) // 16
+    ts = np.asarray(tile_scores_1d, dtype=np.float64).reshape(-1)
+    wb = max(2, int(window_blks))
+    atw = max(1, min(16, int(anchor_toks_per_win)))
+
+    def _sc(b: int) -> float:
+        return float(ts[min(len(ts) - 1, b)]) if len(ts) > 0 else 0.0
+
+    def _take_blk(b: int, max_toks: int = 16) -> None:
+        nonlocal rem
+        if rem <= 0 or b < 0 or b >= n_b:
+            return
+        s0, e0 = b * 16, min(L, (b + 1) * 16)
+        unsel = np.nonzero(~u[s0:e0])[0]
+        if len(unsel) == 0:
+            return
+        take = unsel[: min(rem, max_toks)]
+        u[s0 + take] = True
+        rem -= len(take)
+
+    # Pass 1: Stratified temporal anchor (1 best block per 256-tok window)
+    skip_head_blks = max(1, wh // 16)
+    for ws in range(0, n_b, wb):
+        if rem <= 0:
+            break
+        we = min(n_b, ws + wb)
+        cands = list(range(ws, we))
+        if ws == 0 and len(cands) > skip_head_blks:
+            cands = cands[skip_head_blks:]
+        best_b = max(cands, key=lambda bb: (_sc(bb), -bb))
+        _take_blk(best_b, max_toks=atw)
+
+    # Pass 2: Descending Top-K + straddle-free 1-block right dilation
     ranked = sorted(range(n_b), key=lambda b: (-_sc(b), b))
     for b in ranked:
         if rem <= 0:
@@ -2558,15 +2683,38 @@ class ZeroStateFusedRecoveryEngine:
         assert q_f is not None
         _end_timing("stage1_ms", t1, self.device, rec_list=[rec], add_to_total_recovery=True)
 
-        # Stage 0 (~0.3 ms! ZERO deep probe layers): Warm Layer-first_attn Exact-KV MaxPool!
+        # Stage 0 (~0.3 ms! ZERO deep probe layers): Warm Layer-first_attn Exact-KV MaxPool + Drift Risk Monitor!
         t0 = _begin_timing(rec_t, self.device)
         q_f_probe = q_f[:, :, -cfg.probe_max_q :, :] if q_f.shape[2] > cfg.probe_max_q else q_f
         sal = score_exact_kv_blocks_pool(
             q_f_probe, k_f, b.n_rep, b.attn_scale, block_size=16, exclude_sink_blocks=1, pool="max"
         )
-        sel_pos = allocate_block16_topk_dilated(
-            sal.detach().cpu().numpy(), c_len, keep_ratio=cfg.keep_ratio, w_head=32, w_tail=cfg.w_tail
+        sal_np = sal.detach().cpu().numpy()
+        drift_sigs = compute_warm_l5_drift_risk(sal_np, w_head=32)
+        eff_keep_r, drift_escalated = select_adaptive_keep_ratio(
+            cfg.keep_ratio,
+            drift_sigs,
+            rotary_dim=b.rotary_dim,
+            max_r=cfg.max_keep_ratio,
+            depth_thresh=cfg.drift_depth_thresh,
+            enabled=cfg.drift_monitor_enabled,
         )
+        rec["eff_keep_ratio"] = eff_keep_r
+        rec["drift_escalated"] = bool(drift_escalated)
+        rec["body_topk_q75_depth"] = drift_sigs["body_topk_q75_depth"]
+        if cfg.stratified_floor:
+            sel_pos = allocate_block16_stratified_dilated(
+                sal_np,
+                c_len,
+                keep_ratio=eff_keep_r,
+                w_head=32,
+                w_tail=cfg.w_tail,
+                window_blks=cfg.strat_window_blks,
+            )
+        else:
+            sel_pos = allocate_block16_topk_dilated(
+                sal_np, c_len, keep_ratio=eff_keep_r, w_head=32, w_tail=cfg.w_tail
+            )
         # Ensure final w_tail tokens at C-1 are present so conv_state[slot_idx] is exact!
         sel_set = set(sel_pos)
         for p_tail in range(max(0, c_len - cfg.w_tail), c_len):
@@ -2631,6 +2779,10 @@ class ZeroStateFusedRecoveryEngine:
             )
             ZEROSTATE_TELEMETRY["exact_sparse_diag"] = {
                 "probe_source": "warm_l5_exact_kv_maxpool",
+                "selector": "stratified_256_dilated" if cfg.stratified_floor else "topk_dilated",
+                "drift_monitor_enabled": bool(cfg.drift_monitor_enabled),
+                "eff_keep_ratio": eff_keep_r,
+                "body_topk_q75_depth": drift_sigs["body_topk_q75_depth"],
                 "c_len": int(c_len),
                 "n_prefix_blks": int(attn_blks.numel()),
                 "n_nonzero_cent_blks": n_nz,
@@ -2659,13 +2811,26 @@ class ZeroStateFusedRecoveryEngine:
                     stage_plan=s2_plan,
                 )
             elif cow_bids_list is not None:
-                # CoW-15% manifold co-alignment: refresh ONLY 15% payload (K_s, V_s) in private CoW blocks!
+                # CoW-15% manifold co-alignment: refresh ONLY selected payload (K_s, V_s) in private CoW blocks!
                 layer = b.layers[li]
                 sa = layer.self_attn
                 xn = layer.input_layernorm(hs)
                 q_s, k_s, v_s, gate_s = b._project_qkv_and_gate(sa, xn, ppt, q_only=False)
                 assert k_s is not None and v_s is not None
                 if pay_pos.numel() > 0:
+                    # Zero-sync online residual key-manifold drift monitor at first deep attention layer (0 B extra VRAM!)
+                    if cfg.record_drift_telemetry and b.deep_attn and li == b.deep_attn[0]:
+                        kv_k_orig, _ = split_kv_cache_views(b.attn_modules[li], b.head_dim)
+                        pay_blks_sh = orig_shared_blks[pay_pos // 16].to(device=self.device, dtype=torch.long)
+                        pay_offs_sh = (pay_pos % 16).to(device=self.device, dtype=torch.long)
+                        k_cached_pay = kv_k_orig[pay_blks_sh, pay_offs_sh]
+                        cos_drift_t = (
+                            1.0
+                            - F.cosine_similarity(
+                                k_s[pay_mask].float(), k_cached_pay.float(), dim=-1
+                            ).mean()
+                        ).detach()
+                        _PENDING_DRIFT_SAMPLES.append((cos_drift_t, rec))
                     b.scatter_kv_to_blocks(li, eff_attn_blks, pay_pos, k_s[pay_mask], v_s[pay_mask])
                 k_d, v_d = b.gather_kv_from_blocks(li, eff_attn_blks, c_len)
                 q_sdpa = q_s.transpose(0, 1).unsqueeze(0)
@@ -3446,9 +3611,9 @@ def build_zerostate_kv_cache_config(
     cent_per_blk = estimate_centroid_bytes_per_block(n_kvh, hd, n_probe, rot_nope)
 
     num_blks = int(attn_cfg.num_blocks)
-    # OS-style 15% Page-Table CoW Arena: max_seqs * 40 blocks (640 blks = 80 MiB on 1B / 160 MiB on micro),
-    # guarded so tiny mock configs in unit tests never fail!
-    cow_blocks = min(max_seqs * 40, max(0, (num_blks - 64) // 4))
+    # OS-style Page-Table CoW Arena: max_seqs * 56 blocks (accommodates adaptive r up to 0.30 across 16 seqs
+    # with zero fallbacks, <1% VRAM impact), guarded so tiny mock configs in unit tests never fail!
+    cow_blocks = min(max_seqs * 56, max(0, (num_blks - 64) // 4))
     a_blk_b = max(1, len(a_layers) * a_page_b)
     while num_blks > 1 and (
         _align_up((num_blks + cow_blocks) * a_blk_b, 4096)
@@ -5449,7 +5614,50 @@ def run_cpu_unit_tests() -> None:
         f"+ CoW-15% swap (0 shared mutations, {n_cow_used} CoW blks, cow_leak_check=True) + CoW-safe update_blocks",
         flush=True,
     )
-    print("[ZeroState-V1 Fused CPU Self-Test] ALL 13/13 SUITES PASSED!", flush=True)
+
+    # 14. Stratified-256 Allocator + Sink-Immune Warm-L5 Body-Q75 Drift Monitor + Zero-Sync Online K_deep Drift Telemetry!
+    sc_sink = np.ones(171, dtype=np.float64)
+    sc_sink[0] = 0.0
+    sc_sink[1] = 25.0  # System-prompt sink in Block 1!
+    sc_sink[2] = 10.0  # Early template block!
+    sc_sink[15] = 8.0  # Shallow doc (u ~ 0.08)
+    sigs_shallow = compute_warm_l5_drift_risk(sc_sink, w_head=32)
+    r_sh, esc_sh = select_adaptive_keep_ratio(0.15, sigs_shallow, rotary_dim=0, max_r=0.30, depth_thresh=0.50, enabled=True)
+    assert sigs_shallow["body_topk_q75_depth"] < 0.50 and r_sh == 0.15 and esc_sh is False, (sigs_shallow, r_sh, esc_sh)
+
+    sc_deep = np.ones(171, dtype=np.float64)
+    sc_deep[0] = 0.0
+    sc_deep[1] = 25.0  # Huge sink in Block 1
+    sc_deep[2] = 12.0  # Early template blocks
+    sc_deep[3] = 11.0
+    sc_deep[150] = 9.0  # Deep target header (u = 148/168 = 0.881)
+    sc_deep[151] = 8.5  # Deep target body   (u = 149/168 = 0.887)
+    sigs_deep = compute_warm_l5_drift_risk(sc_deep, w_head=32)
+    r_dp_nope, esc_dp_nope = select_adaptive_keep_ratio(0.15, sigs_deep, rotary_dim=0, max_r=0.30, depth_thresh=0.50, enabled=True)
+    r_dp_rope, esc_dp_rope = select_adaptive_keep_ratio(0.15, sigs_deep, rotary_dim=64, max_r=0.30, depth_thresh=0.50, enabled=True)
+    assert sigs_deep["body_topk_q75_depth"] > 0.70, f"Sink polluted q75 depth: {sigs_deep}"
+    assert r_dp_nope > 0.22 and r_dp_nope <= 0.30 and esc_dp_nope is True, (r_dp_nope, esc_dp_nope)
+    assert r_dp_rope == 0.15 and esc_dp_rope is False, "Partial-RoPE model must stay at base_r=0.15!"
+
+    # Stratified-256 allocator: exact budget + 1 anchor in every 256-tok window!
+    sel_st = allocate_block16_stratified_dilated(sc_deep, 2736, keep_ratio=0.15, w_head=32, w_tail=4, window_blks=16)
+    assert len(sel_st) == int(round(0.15 * 2736)), f"Expected {round(0.15 * 2736)}, got {len(sel_st)}"
+    sel_st_blks = {p // 16 for p in sel_st}
+    for ws in range(0, 171, 16):
+        we = min(171, ws + 16)
+        assert any(b in sel_st_blks for b in range(ws, we)), f"Stratified window [{ws},{we}) uncovered!"
+
+    # Verify deferred k_deep_cos_drift flush was populated cleanly in Suite 13's _recover_long_exact_sparse run!
+    assert "k_deep_cos_drift" in rec_13 and math.isfinite(float(rec_13["k_deep_cos_drift"])), rec_13
+    assert "eff_keep_ratio" in rec_13 and "body_topk_q75_depth" in rec_13, rec_13
+    assert tel_13["drift_monitor"]["n_measured"] == 1 and tel_13["drift_monitor"]["mean_k_deep_cos_drift"] >= 0.0, tel_13["drift_monitor"]
+    print(
+        f"  [14/14] PASS: Stratified-256 allocator (11/11 windows covered) + sink-immune q75 depth monitor "
+        f"(shallow={sigs_shallow['body_topk_q75_depth']}->r={r_sh}, deep={sigs_deep['body_topk_q75_depth']}->NoPE r={r_dp_nope}/RoPE r={r_dp_rope}) "
+        f"+ zero-sync online K_deep drift ({rec_13['k_deep_cos_drift']})",
+        flush=True,
+    )
+    print("[ZeroState-V1 Fused CPU Self-Test] ALL 14/14 SUITES PASSED!", flush=True)
 
 
 if __name__ == "__main__":

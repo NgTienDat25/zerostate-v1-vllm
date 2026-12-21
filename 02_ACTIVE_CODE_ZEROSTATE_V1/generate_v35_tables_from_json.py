@@ -200,7 +200,7 @@ def build_tables_markdown(r4: Dict[str, Any], dry: Dict[str, Any] | None = None)
             )
     lines.append("")
 
-    # ---- Exact Sparse Diag (if present) ----
+    # ---- Exact Sparse Diag + Runtime Drift Telemetry (if present) ----
     diags = []
     for m in models:
         bk = (
@@ -210,16 +210,22 @@ def build_tables_markdown(r4: Dict[str, Any], dry: Dict[str, Any] | None = None)
             .get("fused_breakdown", {})
         )
         if bk.get("exact_sparse_diag"):
-            diags.append((m, bk["exact_sparse_diag"]))
+            diags.append((m, bk["exact_sparse_diag"], bk))
     if diags:
-        lines.append("### Telemetry Chẩn Đoán `long_exact_sparse` (`exact_sparse_diag` & `CoW-15%`)")
+        lines.append("### Telemetry Chẩn Đoán `long_exact_sparse` (`Stratified-256 + CoW` & Online Drift Monitor)")
         lines.append("")
-        lines.append("| Model | Probe Source | `c_len` | `n_prefix_blks` | `n_nonzero_cent_blks` | `n_sel_tokens` | `cow_blocks_used` | `sel_blk_q25_q50_q75` |")
-        lines.append("|---|---|---:|---:|---:|---:|---:|:---:|")
-        for m, dg in diags:
+        lines.append(
+            "| Model | Selector | `c_len` | `cow_blks` (mean) | Mean `eff_r` | Escalated% | Mean `q75_depth` | Online `k_deep_cos_drift` | `sel_blk_q25_q50_q75` |"
+        )
+        lines.append("|---|---|---:|---:|---:|---:|---:|---:|:---:|")
+        for m, dg, bk in diags:
             lines.append(
-                f"| {MODEL_LABELS.get(m, m)} | `{dg.get('probe_source', 'int8_centroid')}` | {dg.get('c_len')} | {dg.get('n_prefix_blks')} | "
-                f"{dg.get('n_nonzero_cent_blks')} | {dg.get('n_sel_tokens')} | {dg.get('cow_blocks_used', 0)} | `{dg.get('sel_blk_q25_q50_q75')}` |"
+                f"| {MODEL_LABELS.get(m, m)} | `{dg.get('selector', 'topk_dilated')}` | {dg.get('c_len')} | "
+                f"{_fmt(bk.get('mean_cow_blocks_used', dg.get('cow_blocks_used')), 1)} | "
+                f"{_fmt(bk.get('mean_eff_keep_ratio', dg.get('eff_keep_ratio')), 4)} | "
+                f"{_fmt(bk.get('drift_escalated_pct'), 1, '%')} | "
+                f"{_fmt(bk.get('mean_body_q75_depth', dg.get('body_topk_q75_depth')), 4)} | "
+                f"{_fmt(bk.get('mean_k_deep_cos_drift'), 5)} | `{dg.get('sel_blk_q25_q50_q75')}` |"
             )
         lines.append("")
 
@@ -258,15 +264,165 @@ def build_tables_markdown(r4: Dict[str, Any], dry: Dict[str, Any] | None = None)
     return "\n".join(lines)
 
 
+def build_r5_tables_markdown(
+    r5a: Dict[str, Any] | None = None,
+    r5b: Dict[str, Any] | None = None,
+    r5c: Dict[str, Any] | None = None,
+) -> str:
+    lines: List[str] = []
+    if r5a:
+        lines.append("### Bảng F5A — `r`-Sweep (`0.10..0.50`) & `Stratified-256` trên `NoPE` Granite (`R5A`, `long_exact_2.7k` & `4k`)")
+        lines.append("")
+        lines.append(
+            "| Model | Arm | `2.7K` Acc (Hits) | `2.7K` E / L | `2.7K` `h14_drift` | `4K` Acc (Hits) | `4K` E / L | `4K` `h14_drift` |"
+        )
+        lines.append("|---|---|---:|:---:|---:|---:|:---:|---:|")
+        arm_order = [
+            "Full_Dense_r100",
+            "ReadOnly_TopK_r15",
+            "CoW_TopK_r10",
+            "CoW_TopK_r15",
+            "CoW_TopK_r20",
+            "CoW_TopK_r25",
+            "CoW_TopK_r30",
+            "CoW_TopK_r40",
+            "CoW_TopK_r50",
+            "CoW_Strat256_r15",
+            "CoW_Strat256_r20",
+            "CoW_Strat256_r25",
+        ]
+        for mid, lbl in (
+            ("ibm-granite/granite-4.0-h-micro", "granite-micro (`hd=64` NoPE)"),
+            ("ibm-granite/granite-4.0-h-1b", "granite-1b (`hd=128` NoPE)"),
+        ):
+            if mid not in r5a.get("models", {}):
+                continue
+            bm = r5a["models"][mid]["benchmarks"]
+            a27 = bm["long_exact_2.7k"]["arms"]
+            a4k = bm["long_exact_4k"]["arms"]
+            for ak in arm_order:
+                if ak not in a27 or ak not in a4k:
+                    continue
+                x, y = a27[ak], a4k[ak]
+                lines.append(
+                    f"| {lbl} | `{ak}` | **{x['overall_acc_pct']:.2f}%** ({x['overall_hits']}/{x['n_reqs']}) | "
+                    f"`{x['early_hits']}` / `{x['late_hits']}` | {_fmt(x.get('mean_h_ssm_drift_L14'), 4)} | "
+                    f"**{y['overall_acc_pct']:.2f}%** ({y['overall_hits']}/{y['n_reqs']}) | "
+                    f"`{y['early_hits']}` / `{y['late_hits']}` | {_fmt(y.get('mean_h_ssm_drift_L14'), 4)} |"
+                )
+        lines.append("")
+
+    if r5b and "qwen35_4b_gdn" in r5b.get("results", {}):
+        qw = r5b["results"]["qwen35_4b_gdn"]
+        lines.append(
+            f"### Bảng F5B — Cross-Architecture Proof: `Qwen/Qwen3.5-4B` (`Partial-RoPE 64 + NoPE 192`, GDN, `KL={qw['hf_equiv_kl_128']}`)"
+        )
+        lines.append("")
+        lines.append(
+            "| Arm | `2.7K` Acc | `4K` Acc | `4K` `k_drift_all` | `4K` `k_drift_nope` | `4K` `k_drift_rope` |"
+        )
+        lines.append("|---|---:|---:|---:|---:|---:|")
+        b27 = qw["benchmarks"]["long_exact_2.7k"]["arms"]
+        b4k = qw["benchmarks"]["long_exact_4k"]["arms"]
+        for ak in (
+            "Full_Dense_r100",
+            "ReadOnly_TopK_r15",
+            "ReadOnly_TopK_r25",
+            "CoW_TopK_r15",
+            "CoW_TopK_r20",
+            "CoW_TopK_r25",
+            "CoW_TopK_r30",
+            "CoW_Strat256_r15",
+            "CoW_Strat256_r20",
+        ):
+            if ak not in b27 or ak not in b4k:
+                continue
+            x, y = b27[ak], b4k[ak]
+            lines.append(
+                f"| `{ak}` | **{x['overall_acc_pct']:.1f}%** ({x['overall_hits']}/{x['n_reqs']}) | "
+                f"**{y['overall_acc_pct']:.1f}%** ({y['overall_hits']}/{y['n_reqs']}) | "
+                f"{_fmt(y.get('mean_k_deep_cos_drift_all'), 5)} | {_fmt(y.get('mean_k_deep_cos_drift_nope'), 5)} | "
+                f"{_fmt(y.get('mean_k_deep_cos_drift_rope'), 5)} |"
+            )
+        lines.append("")
+
+    if r5c:
+        lines.append("### Bảng F5C — Official `THUDM/LongBench` Cân Bằng (`N=60`: `20 2Wiki + 20 Hotpot + 20 MuSiQue`, `R5C`)")
+        lines.append("")
+        lines.append(
+            "| Model | Arm | Macro F1 (`n=60`) | % of Full | `2Wiki` | `Hotpot` | `MuSiQue` | Mean `r` | `k15_cos_drift` | `h14_drift` |"
+        )
+        lines.append("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+        for mid, lbl in (
+            ("ibm-granite/granite-4.0-h-micro", "granite-micro (`hd=64`)"),
+            ("ibm-granite/granite-4.0-h-1b", "granite-1b (`hd=128`)"),
+        ):
+            if mid not in r5c.get("models", {}):
+                continue
+            lb = r5c["models"][mid]["longbench_60"]
+            for ak, a in lb["arms"].items():
+                lines.append(
+                    f"| {lbl} | `{ak}` | **{a['macro_f1_pct']:.2f}%** | **{a['pct_of_full']:.2f}%** | "
+                    f"{a['2wikimqa_f1_pct']:.2f}% | {a['hotpotqa_f1_pct']:.2f}% | {a['musique_f1_pct']:.2f}% | "
+                    f"{a['mean_eff_r']:.4f} | {_fmt(a.get('mean_k15_cos_drift'), 5)} | {_fmt(a.get('mean_h14_drift'), 5)} |"
+                )
+        lines.append("")
+        lines.append("#### Runtime Drift Monitor AUROC (Dự báo suy giảm tại `r=0.15`)")
+        lines.append("")
+        lines.append("| Model / Benchmark | `n_err` | `warm_l5_top5/q75_depth` | `warm_l5_weighted_depth` | `sal_entropy` | **`k15_cos_drift_pay`** | `h_ssm_drift_L14` |")
+        lines.append("|---|---:|---:|---:|---:|---:|---:|")
+        if r5a:
+            for mid, lbl in (
+                ("ibm-granite/granite-4.0-h-micro", "granite-micro"),
+                ("ibm-granite/granite-4.0-h-1b", "granite-1b"),
+            ):
+                if mid not in r5a.get("models", {}):
+                    continue
+                for wk in ("long_exact_2.7k", "long_exact_4k"):
+                    ma = r5a["models"][mid]["benchmarks"][wk]["monitor_auroc_predicting_r15_errors"]
+                    lines.append(
+                        f"| {lbl} `{wk}` (R5A) | {ma['n_errors_at_r15']} | {_fmt(ma['auroc_warm_l5_top5_depth'], 4)} | "
+                        f"{_fmt(ma['auroc_warm_l5_weighted_depth'], 4)} | {_fmt(ma['auroc_warm_l5_sal_entropy'], 4)} | "
+                        f"**{_fmt(ma['auroc_k15_cos_drift_pay'], 4)}** | {_fmt(ma['auroc_h_ssm_drift_L14'], 4)} |"
+                    )
+        for mid, lbl in (
+            ("ibm-granite/granite-4.0-h-micro", "granite-micro"),
+            ("ibm-granite/granite-4.0-h-1b", "granite-1b"),
+        ):
+            if mid not in r5c.get("models", {}):
+                continue
+            ma = r5c["models"][mid]["longbench_60"]["monitor_auroc"]
+            lines.append(
+                f"| {lbl} `LongBench-60` (R5C) | {ma['n_degraded_vs_full_gt_15pp']} | {_fmt(ma['auroc_body_topk_q75_depth'], 4)} | "
+                f"{_fmt(ma['auroc_body_weighted_depth'], 4)} | {_fmt(ma['auroc_body_entropy'], 4)} | "
+                f"**{_fmt(ma['auroc_k15_cos_drift'], 4)}** | {_fmt(ma['auroc_h14_drift'], 4)} |"
+            )
+        lines.append("")
+
+    return "\n".join(lines)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--r4-json",
-        default=r"d:\anti\radixdelta\results_v2_astar\r4_single_binary_fused_v5\r4_single_binary_vllm_fused_results.json",
+        default=r"d:\anti\radixdelta\results_v2_astar\r4_single_binary_fused_v6\r4_single_binary_vllm_fused_results.json",
     )
     ap.add_argument(
         "--dry-run-json",
         default=r"d:\anti\radixdelta\results_v2_astar\modal_p2_h100_dry_run_check.json",
+    )
+    ap.add_argument(
+        "--r5a-json",
+        default=r"d:\anti\radixdelta\results_v2_astar\r5a_micro_r_sweep_drift_monitor\r5a_micro_r_sweep_and_drift_monitor_results.json",
+    )
+    ap.add_argument(
+        "--r5b-json",
+        default=r"d:\anti\radixdelta\results_v2_astar\r5b_qwen35_gdn_longbench_sweep\r5b_qwen35_gdn_and_longbench_results.json",
+    )
+    ap.add_argument(
+        "--r5c-json",
+        default=r"d:\anti\radixdelta\results_v2_astar\r5c_longbench60_drift_monitor\r5c_longbench60_and_drift_monitor_results.json",
     )
     ap.add_argument(
         "--out-md",
@@ -275,12 +431,15 @@ def main() -> int:
     args = ap.parse_args()
 
     r4 = json.loads(Path(args.r4_json).read_text(encoding="utf-8"))
-    dry = None
-    dry_p = Path(args.dry_run_json)
-    if dry_p.exists():
-        dry = json.loads(dry_p.read_text(encoding="utf-8"))
+    dry = json.loads(Path(args.dry_run_json).read_text(encoding="utf-8")) if Path(args.dry_run_json).exists() else None
+    r5a = json.loads(Path(args.r5a_json).read_text(encoding="utf-8")) if Path(args.r5a_json).exists() else None
+    r5b = json.loads(Path(args.r5b_json).read_text(encoding="utf-8")) if Path(args.r5b_json).exists() else None
+    r5c = json.loads(Path(args.r5c_json).read_text(encoding="utf-8")) if Path(args.r5c_json).exists() else None
 
     md = build_tables_markdown(r4, dry)
+    r5_md = build_r5_tables_markdown(r5a, r5b, r5c)
+    if r5_md.strip():
+        md = md + "\n\n---\n\n" + r5_md
     out_p = Path(args.out_md)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     out_p.write_text(md, encoding="utf-8")

@@ -3,7 +3,7 @@
   "remote_modal_executed": false,
   "modal_sdk_installed_locally": false,
   "app_name": "zerostate-v1-p2-h100-scaleup",
-  "zerostate_fused_module_loc": 5003,
+  "zerostate_fused_module_loc": 5200,
   "models_verified": [
     "granite-4.0-h-1b",
     "granite-4.0-h-micro",
@@ -162,6 +162,10 @@
     "batched_short_dense_max_err": 3e-08,
     "exact_sparse_diag": {
       "probe_source": "warm_l5_exact_kv_maxpool",
+      "selector": "stratified_256_dilated",
+      "drift_monitor_enabled": true,
+      "eff_keep_ratio": 0.15,
+      "body_topk_q75_depth": 0.4993,
       "c_len": 384,
       "n_prefix_blks": 24,
       "n_nonzero_cent_blks": 24,
@@ -184,6 +188,10 @@
     "batched_short_dense_max_err": 2.4e-08,
     "exact_sparse_diag": {
       "probe_source": "warm_l5_exact_kv_maxpool",
+      "selector": "stratified_256_dilated",
+      "drift_monitor_enabled": true,
+      "eff_keep_ratio": 0.15,
+      "body_topk_q75_depth": 0.5052,
       "c_len": 384,
       "n_prefix_blks": 24,
       "n_nonzero_cent_blks": 24,
@@ -191,7 +199,7 @@
       "sel_blk_q25_q50_q75": [
         1.0,
         2.0,
-        6.0
+        21.0
       ],
       "cow_blocks_used": 0
     },

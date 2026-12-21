@@ -65,7 +65,7 @@ def make_notebook(py_path: Path, nb_path: Path, pip_cmd: str = "", extra_files: 
         f'{REQUIRED_ASSERT}\n',
         'print("2xT4 VERIFIED:", [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())], flush=True)\n',
     ]
-    if pip_cmd:
+    if pip_cmd.strip():
         c1_lines.append(f'subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "-U"] + {pip_cmd.split()!r})\n')
     cells.append({
         "cell_type": "code",
@@ -185,8 +185,8 @@ def push_and_watch(args) -> int:
     pr = subprocess.run(["kaggle", "kernels", "push", "-p", str(stage_dir)], env=env, capture_output=True, text=True)
     push_text = (pr.stdout + "\n" + pr.stderr).strip()
     print(f"[{ts()}] Push rc={pr.returncode} | {push_text}", flush=True)
-    if pr.returncode != 0:
-        return 10
+    if pr.returncode != 0 or "push error:" in push_text.lower() or "maximum batch gpu" in push_text.lower():
+        return 42 if "maximum batch gpu" in push_text.lower() else 10
 
     # Parse ACTUAL Kaggle slug directly from push URL (e.g. https://www.kaggle.com/code/user/real-slug)
     m_url = re.search(r"kaggle\.com/code/([^/\s]+)/([^/\s]+)", push_text)
@@ -257,6 +257,16 @@ def push_and_watch(args) -> int:
         time.sleep(args.poll_sec)
 
 
+def _load_registry_tokens(reg_path: str) -> dict[str, str]:
+    raw = json.loads(Path(reg_path).read_text(encoding="utf-8"))
+    entries = raw if isinstance(raw, list) else list(raw.values())
+    out: dict[str, str] = {}
+    for e in entries:
+        if isinstance(e, dict) and e.get("username") and e.get("token"):
+            out[str(e["username"]).strip()] = str(e["token"]).strip()
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -270,6 +280,7 @@ def main() -> int:
     p.add_argument("--out-dir", required=True)
     p.add_argument("--pip", default="transformers accelerate rouge-score huggingface_hub scipy")
     p.add_argument("--extra-files", default="", help="Comma-separated extra local .py files placed into /kaggle/working/")
+    p.add_argument("--registry", default="", help="Optional local JSON registry to load token in-memory (NEVER printed!)")
     p.add_argument("--poll-sec", type=int, default=30)
     p.add_argument("--initial-delay", type=int, default=15)
     p.add_argument("--max-queued-sec", type=int, default=300)
@@ -278,9 +289,10 @@ def main() -> int:
     c = sub.add_parser("cancel")
     c.add_argument("--username", required=True)
     c.add_argument("--slug", required=True)
+    c.add_argument("--registry", default="")
 
     r = sub.add_parser("rotate")
-    r.add_argument("--users", required=True, help="Comma-separated usernames matching KAGGLE_TOKEN_1,KAGGLE_TOKEN_2,...")
+    r.add_argument("--users", required=True, help="Comma-separated usernames matching --registry or KAGGLE_TOKEN_1..N")
     r.add_argument("--slug", required=True)
     r.add_argument("--title", required=True)
     r.add_argument("--script", required=True)
@@ -288,6 +300,7 @@ def main() -> int:
     r.add_argument("--out-dir", required=True)
     r.add_argument("--pip", default="transformers accelerate rouge-score huggingface_hub scipy")
     r.add_argument("--extra-files", default="", help="Comma-separated extra local .py files placed into /kaggle/working/")
+    r.add_argument("--registry", default="", help="Optional local JSON registry to load tokens in-memory (NEVER printed!)")
     r.add_argument("--poll-sec", type=int, default=30)
     r.add_argument("--initial-delay", type=int, default=15)
     r.add_argument("--max-queued-sec", type=int, default=300)
@@ -296,18 +309,27 @@ def main() -> int:
     r.add_argument("--cooldown-sec", type=int, default=180)
 
     args = ap.parse_args()
+    reg_map = _load_registry_tokens(args.registry) if getattr(args, "registry", "") else {}
     if args.cmd == "run":
+        if reg_map and not os.environ.get("KAGGLE_API_TOKEN"):
+            if args.username not in reg_map:
+                raise RuntimeError(f"Username {args.username} not found in registry!")
+            os.environ["KAGGLE_API_TOKEN"] = reg_map[args.username]
         return push_and_watch(args)
     if args.cmd == "cancel":
+        if reg_map and not os.environ.get("KAGGLE_API_TOKEN"):
+            if args.username not in reg_map:
+                raise RuntimeError(f"Username {args.username} not found in registry!")
+            os.environ["KAGGLE_API_TOKEN"] = reg_map[args.username]
         print(cancel_kernel_api(args.username, args.slug, get_token()), flush=True)
         return 0
     if args.cmd == "rotate":
         users = [u.strip() for u in args.users.split(",") if u.strip()]
         tokens = []
-        for idx, _ in enumerate(users, start=1):
-            tk = os.environ.get(f"KAGGLE_TOKEN_{idx}", "").strip()
+        for idx, u in enumerate(users, start=1):
+            tk = reg_map.get(u, "") if reg_map else os.environ.get(f"KAGGLE_TOKEN_{idx}", "").strip()
             if not tk:
-                raise RuntimeError(f"Missing env var KAGGLE_TOKEN_{idx}")
+                raise RuntimeError(f"Missing token for user {u} (idx={idx})")
             tokens.append(tk)
         base_stage = Path(args.stage_dir)
         for att in range(args.max_attempts):

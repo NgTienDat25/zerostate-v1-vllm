@@ -1,0 +1,105 @@
+[{"stream_name":"stderr","time":8.929250416,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.929299788,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.929304261,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.92930688,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.591538449,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.591567132,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.591571516,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.591579242,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.254662524,"data":"2xT4 VERIFIED: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":20.303602194,"data":"================================================================================\n"}
+,{"stream_name":"stdout","time":20.303633397,"data":"R4 SINGLE-BINARY ZeroState-V1 Fused LIVE vLLM 0.35.0 (2xT4 PARALLEL — CLOSES C11!)\n"}
+,{"stream_name":"stdout","time":20.303639974,"data":"================================================================================\n"}
+,{"stream_name":"stdout","time":20.506581424,"data":"================================================================================\n"}
+,{"stream_name":"stdout","time":20.506612307,"data":"R4 SINGLE-BINARY ZeroState-V1 Fused LIVE vLLM 0.35.0 (2xT4 PARALLEL — CLOSES C11!)\n"}
+,{"stream_name":"stdout","time":20.506616719,"data":"================================================================================\n"}
+,{"stream_name":"stdout","time":33.714455645,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":33.916762261,"data":"[Step 0] Installing upstream vllm (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":55.157505346,"data":"[Step 0] Installing 33 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stdout","time":55.367352293,"data":"[Step 0] Installing 33 lightweight deps (--no-deps) into /tmp/vllm_v1_pkg ...\n"}
+,{"stream_name":"stderr","time":69.401779017,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":69.605024608,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stderr","time":69.605051655,"data":"\n"}
+,{"stream_name":"stderr","time":69.60507965,"data":"WARNING: Target directory /tmp/vllm_v1_pkg/bin already exists. Specify --upgrade to force replacement.\n"}
+,{"stream_name":"stdout","time":96.351787674,"data":"[Step 0] vLLM 0.35.0 ready in /tmp/vllm_v1_pkg (torch=2.11.0+cu130)\n"}
+,{"stream_name":"stdout","time":96.35478178,"data":"[Step 0] Installed single-binary zerostate_v1_fused.py into /tmp/vllm_v1_pkg: {'patched_files': ['/tmp/vllm_v1_pkg/vllm/v1/core/zerostate_v1_fused.py', '/tmp/vllm_v1_pkg/vllm/__init__.py'], 'module_loc': 5200, 'init_hook_loc': 5, 'env_toggle': 'VLLM_ZERO_STATE=1'}\n"}
+,{"stream_name":"stdout","time":96.558859152,"data":"[Step 0] vLLM 0.35.0 ready in /tmp/vllm_v1_pkg (torch=2.11.0+cu130)\n"}
+,{"stream_name":"stdout","time":96.558888096,"data":"[Step 0] Installed single-binary zerostate_v1_fused.py into /tmp/vllm_v1_pkg: {'patched_files': ['/tmp/vllm_v1_pkg/vllm/v1/core/zerostate_v1_fused.py', '/tmp/vllm_v1_pkg/vllm/__init__.py'], 'module_loc': 5200, 'init_hook_loc': 5, 'env_toggle': 'VLLM_ZERO_STATE=1'}\n"}
+,{"stream_name":"stderr","time":96.607858121,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":96.81045878,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":96.810481323,"data":"\n"}
+,{"stream_name":"stderr","time":96.81048556,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":98.418589861,"data":"[Step 0] Loaded 36 THUDM/LongBench 2WikiMQA passages.\n"}
+,{"stream_name":"stdout","time":98.621065907,"data":"[Step 0] Loaded 36 THUDM/LongBench 2WikiMQA passages.\n"}
+,{"stream_name":"stderr","time":98.726402239,"data":"\rFetching 10 files:   0%|          | 0/10 [00:00\u003c?, ?it/s]\rFetching 10 files:  10%|█         | 1/10 [00:00\u003c00:01,  7.94it/s]\rFetching 10 files:   0%|          | 0/10 [00:00\u003c?, ?it/s]\rFetching 10 files:  10%|█         | 1/10 [00:00\u003c00:01,  7.94it/s]\n"}
+,{"stream_name":"stderr","time":98.952219033,"data":"\rFetching 10 files:   0%|          | 0/10 [00:00\u003c?, ?it/s]\rFetching 10 files:  10%|█         | 1/10 [00:00\u003c00:01,  7.94it/s]\rFetching 10 files:  80%|████████  | 8/10 [00:00\u003c00:00, 40.86it/s]\rFetching 10 files:  80%|████████  | 8/10 [00:00\u003c00:00, 40.86it/s]\n"}
+,{"stream_name":"stderr","time":116.930363441,"data":"\rFetching 10 files:  80%|████████  | 8/10 [00:00\u003c00:00, 40.86it/s]\rFetching 10 files:  90%|█████████ | 9/10 [00:18\u003c00:00, 40.86it/s]\rFetching 10 files:  90%|█████████ | 9/10 [00:18\u003c00:00, 40.86it/s]\n"}
+,{"stream_name":"stderr","time":117.023638367,"data":"\rFetching 10 files:  90%|█████████ | 9/10 [00:18\u003c00:00, 40.86it/s]\rFetching 10 files: 100%|██████████| 10/10 [00:18\u003c00:00,  2.49s/it]\rFetching 10 files: 100%|██████████| 10/10 [00:18\u003c00:00,  1.85s/it]\n"}
+,{"stream_name":"stderr","time":117.224793118,"data":"\rFetching 14 files:   0%|          | 0/14 [00:00\u003c?, ?it/s]\rFetching 10 files: 100%|██████████| 10/10 [00:18\u003c00:00,  2.49s/it]\rFetching 10 files: 100%|██████████| 10/10 [00:18\u003c00:00,  1.85s/it]\n"}
+,{"stream_name":"stderr","time":117.224834387,"data":"\rFetching 14 files:   0%|          | 0/14 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":117.224840058,"data":"\rFetching 10 files: 100%|██████████| 10/10 [00:18\u003c00:00,  2.49s/it]\rFetching 10 files: 100%|██████████| 10/10 [00:18\u003c00:00,  1.85s/it]\n"}
+,{"stream_name":"stderr","time":117.462996167,"data":"\rFetching 14 files:   0%|          | 0/14 [00:00\u003c?, ?it/s]\rFetching 14 files:   7%|▋         | 1/14 [00:00\u003c00:01,  9.49it/s]\rFetching 14 files:  57%|█████▋    | 8/14 [00:00\u003c00:00, 43.54it/s]\rFetching 14 files:   7%|▋         | 1/14 [00:00\u003c00:01,  9.49it/s]\rFetching 14 files:  57%|█████▋    | 8/14 [00:00\u003c00:00, 43.54it/s]\n"}
+,{"stream_name":"stderr","time":132.058221827,"data":"\rFetching 14 files:   7%|▋         | 1/14 [00:00\u003c00:01,  9.49it/s]\rFetching 14 files:  57%|█████▋    | 8/14 [00:00\u003c00:00, 43.54it/s]\rFetching 14 files:  93%|█████████▎| 13/14 [00:14\u003c00:01,  1.41s/it]\rFetching 14 files:  93%|█████████▎| 13/14 [00:14\u003c00:01,  1.41s/it]\n"}
+,{"stream_name":"stderr","time":152.065800962,"data":"\rFetching 14 files:  93%|█████████▎| 13/14 [00:14\u003c00:01,  1.41s/it]\rFetching 14 files: 100%|██████████| 14/14 [00:34\u003c00:00,  3.68s/it]\rFetching 14 files: 100%|██████████| 14/14 [00:34\u003c00:00,  2.49s/it]\n"}
+,{"stream_name":"stdout","time":152.065994382,"data":"[Step 0] Pre-downloaded Granite-1B \u0026 Granite-micro in 53.6s.\n"}
+,{"stream_name":"stderr","time":152.270902497,"data":"\rFetching 14 files: 100%|██████████| 14/14 [00:34\u003c00:00,  3.68s/it]\rFetching 14 files: 100%|██████████| 14/14 [00:34\u003c00:00,  2.49s/it]\n"}
+,{"stream_name":"stderr","time":152.270938538,"data":"\n"}
+,{"stream_name":"stderr","time":152.270944471,"data":"\rFetching 14 files: 100%|██████████| 14/14 [00:34\u003c00:00,  3.68s/it]\rFetching 14 files: 100%|██████████| 14/14 [00:34\u003c00:00,  2.49s/it]\n"}
+,{"stream_name":"stdout","time":152.271561227,"data":"[Step 0] Pre-downloaded Granite-1B \u0026 Granite-micro in 53.6s.\n"}
+,{"stream_name":"stderr","time":160.170345451,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":160.372663624,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":160.372701182,"data":"\n"}
+,{"stream_name":"stderr","time":160.372704634,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":161.667893815,"data":"[R4-Fused GPU0:granite-4.0-h-1b] Step A: prewarm_triton_jit...\n"}
+,{"stream_name":"stdout","time":161.874529439,"data":"[R4-Fused GPU0:granite-4.0-h-1b] Step A: prewarm_triton_jit...\n"}
+,{"stream_name":"stderr","time":175.745298511,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":175.952829019,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":175.952859747,"data":"\n"}
+,{"stream_name":"stderr","time":175.952865844,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":177.170949584,"data":"[R4-Fused GPU1:granite-4.0-h-micro] Step A: prewarm_triton_jit...\n"}
+,{"stream_name":"stdout","time":177.375418584,"data":"[R4-Fused GPU1:granite-4.0-h-micro] Step A: prewarm_triton_jit...\n"}
+,{"stream_name":"stdout","time":964.141065507,"data":"[R4-Fused GPU1:granite-4.0-h-micro] prewarm=ok (787.0s)\n"}
+,{"stream_name":"stdout","time":964.145022466,"data":"[R4-Fused GPU1:granite-4.0-h-micro] Step B: Live Stock vLLM 0.35.0 (4 workloads x 3 lambdas)...\n"}
+,{"stream_name":"stdout","time":964.191546758,"data":"[R4-Fused GPU0:granite-4.0-h-1b] prewarm=ok (802.5s)\n"}
+,{"stream_name":"stdout","time":964.191574183,"data":"[R4-Fused GPU0:granite-4.0-h-1b] Step B: Live Stock vLLM 0.35.0 (4 workloads x 3 lambdas)...\n"}
+,{"stream_name":"stdout","time":964.37518889,"data":"[R4-Fused GPU1:granite-4.0-h-micro] prewarm=ok (787.0s)\n"}
+,{"stream_name":"stdout","time":964.375219719,"data":"[R4-Fused GPU1:granite-4.0-h-micro] Step B: Live Stock vLLM 0.35.0 (4 workloads x 3 lambdas)...\n"}
+,{"stream_name":"stdout","time":964.375225887,"data":"[R4-Fused GPU0:granite-4.0-h-1b] prewarm=ok (802.5s)\n"}
+,{"stream_name":"stdout","time":964.375253589,"data":"[R4-Fused GPU0:granite-4.0-h-1b] Step B: Live Stock vLLM 0.35.0 (4 workloads x 3 lambdas)...\n"}
+,{"stream_name":"stdout","time":1213.763591121,"data":"[R4-Fused GPU0:granite-4.0-h-1b] Stock=ok (249.6s) | bs=448 kv_toks=280631 alloc=11684.18MiB\n"}
+,{"stream_name":"stdout","time":1213.763638635,"data":"[R4-Fused GPU0:granite-4.0-h-1b] Step C: Live Patched W=0 (bs=16, 0 replay)...\n"}
+,{"stream_name":"stdout","time":1213.993715592,"data":"[R4-Fused GPU0:granite-4.0-h-1b] Stock=ok (249.6s) | bs=448 kv_toks=280631 alloc=11684.18MiB\n"}
+,{"stream_name":"stdout","time":1213.993766222,"data":"[R4-Fused GPU0:granite-4.0-h-1b] Step C: Live Patched W=0 (bs=16, 0 replay)...\n"}
+,{"stream_name":"stdout","time":1298.207497974,"data":"[R4-Fused GPU1:granite-4.0-h-micro] Stock=ok (334.1s) | bs=576 kv_toks=144062 alloc=11651.15MiB\n"}
+,{"stream_name":"stdout","time":1298.207539714,"data":"[R4-Fused GPU1:granite-4.0-h-micro] Step C: Live Patched W=0 (bs=16, 0 replay)...\n"}
+,{"stream_name":"stdout","time":1298.435877005,"data":"[R4-Fused GPU1:granite-4.0-h-micro] Stock=ok (334.1s) | bs=576 kv_toks=144062 alloc=11651.15MiB\n"}
+,{"stream_name":"stdout","time":1298.435934241,"data":"[R4-Fused GPU1:granite-4.0-h-micro] Step C: Live Patched W=0 (bs=16, 0 replay)...\n"}
+,{"stream_name":"stdout","time":1425.273753205,"data":"[R4-Fused GPU0:granite-4.0-h-1b] Patched(W=0)=ok (211.5s) | bs=16 kv_toks=1045856\n"}
+,{"stream_name":"stdout","time":1425.273806398,"data":"[R4-Fused GPU0:granite-4.0-h-1b] Step D: Live SINGLE-BINARY ZeroState-V1 Fused (bs=16, INT8 Probe + 15% Sparse Replay + F1 Parity + C*=0 Ablation)...\n"}
+,{"stream_name":"stdout","time":1425.496891074,"data":"[R4-Fused GPU0:granite-4.0-h-1b] Patched(W=0)=ok (211.5s) | bs=16 kv_toks=1045856\n"}
+,{"stream_name":"stdout","time":1425.496926149,"data":"[R4-Fused GPU0:granite-4.0-h-1b] Step D: Live SINGLE-BINARY ZeroState-V1 Fused (bs=16, INT8 Probe + 15% Sparse Replay + F1 Parity + C*=0 Ablation)...\n"}
+,{"stream_name":"stdout","time":1513.698048406,"data":"[R4-Fused GPU1:granite-4.0-h-micro] Patched(W=0)=ok (215.5s) | bs=16 kv_toks=600400\n"}
+,{"stream_name":"stdout","time":1513.698111443,"data":"[R4-Fused GPU1:granite-4.0-h-micro] Step D: Live SINGLE-BINARY ZeroState-V1 Fused (bs=16, INT8 Probe + 15% Sparse Replay + F1 Parity + C*=0 Ablation)...\n"}
+,{"stream_name":"stdout","time":1513.921917017,"data":"[R4-Fused GPU1:granite-4.0-h-micro] Patched(W=0)=ok (215.5s) | bs=16 kv_toks=600400\n"}
+,{"stream_name":"stdout","time":1513.921952703,"data":"[R4-Fused GPU1:granite-4.0-h-micro] Step D: Live SINGLE-BINARY ZeroState-V1 Fused (bs=16, INT8 Probe + 15% Sparse Replay + F1 Parity + C*=0 Ablation)...\n"}
+,{"stream_name":"stdout","time":1677.865537198,"data":"[R4-Fused GPU0:granite-4.0-h-1b] ZeroState-Fused=ok (252.6s) | bs=16 kv_toks=1045856 cent=0.7935% parity=True\n"}
+,{"stream_name":"stdout","time":1677.89385352,"data":"[R4-Fused GPU0:granite-4.0-h-1b] COMPLETE in 1524.1s | F1_PASS=True (gain=3.73x, cent=0.7935%)\n"}
+,{"stream_name":"stdout","time":1678.076066804,"data":"[R4-Fused GPU0:granite-4.0-h-1b] ZeroState-Fused=ok (252.6s) | bs=16 kv_toks=1045856 cent=0.7935% parity=True\n"}
+,{"stream_name":"stdout","time":1678.0760986,"data":"[R4-Fused GPU0:granite-4.0-h-1b] COMPLETE in 1524.1s | F1_PASS=True (gain=3.73x, cent=0.7935%)\n"}
+,{"stream_name":"stdout","time":1792.211062292,"data":"[R4-Fused GPU1:granite-4.0-h-micro] ZeroState-Fused=ok (278.5s) | bs=16 kv_toks=600400 cent=0.8057% parity=True\n"}
+,{"stream_name":"stdout","time":1792.230155253,"data":"[R4-Fused GPU1:granite-4.0-h-micro] COMPLETE in 1623.4s | F1_PASS=True (gain=4.17x, cent=0.8057%)\n"}
+,{"stream_name":"stdout","time":1792.421806893,"data":"[R4-Fused GPU1:granite-4.0-h-micro] ZeroState-Fused=ok (278.5s) | bs=16 kv_toks=600400 cent=0.8057% parity=True\n"}
+,{"stream_name":"stdout","time":1792.42185404,"data":"[R4-Fused GPU1:granite-4.0-h-micro] COMPLETE in 1623.4s | F1_PASS=True (gain=4.17x, cent=0.8057%)\n"}
+,{"stream_name":"stdout","time":1793.214605582,"data":"\n"}
+,{"stream_name":"stdout","time":1793.214634406,"data":"[R4 COMPLETE] Saved /kaggle/working/r4_single_binary_vllm_fused_results.json (315,912 bytes) in 1772.9s!\n"}
+,{"stream_name":"stdout","time":1793.416973876,"data":"\n"}
+,{"stream_name":"stdout","time":1793.417008084,"data":"[R4 COMPLETE] Saved /kaggle/working/r4_single_binary_vllm_fused_results.json (315,912 bytes) in 1772.9s!\n"}
+,{"stream_name":"stderr","time":1798.795467388,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1798.795505883,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1798.987481554,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1798.987510587,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1799.853077709,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1799.943152589,"data":"[NbConvertApp] Writing 364071 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1802.702786897,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1803.340850719,"data":"[NbConvertApp] Writing 958516 bytes to __results__.html\n"}
+]

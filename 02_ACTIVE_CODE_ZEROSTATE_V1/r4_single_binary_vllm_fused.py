@@ -848,7 +848,12 @@ def run_open_loop_poisson_serving_loop(
                     "paths_used": dict(Counter(r.get("path", "unknown") for r in recs)),
                     "mean_packed_tokens": round(float(np.mean([r["packed_tokens"] for r in recs if "packed_tokens" in r])), 1) if any("packed_tokens" in r for r in recs) else None,
                     "mean_cow_blocks_used": round(float(np.mean([r["cow_blocks_used"] for r in recs if "cow_blocks_used" in r])), 1) if any("cow_blocks_used" in r for r in recs) else None,
+                    "mean_eff_keep_ratio": round(float(np.mean([r["eff_keep_ratio"] for r in recs if "eff_keep_ratio" in r])), 4) if any("eff_keep_ratio" in r for r in recs) else None,
+                    "drift_escalated_pct": round(100.0 * float(np.mean([1.0 if r.get("drift_escalated") else 0.0 for r in recs if "eff_keep_ratio" in r])), 1) if any("eff_keep_ratio" in r for r in recs) else None,
+                    "mean_body_q75_depth": round(float(np.mean([r["body_topk_q75_depth"] for r in recs if "body_topk_q75_depth" in r])), 4) if any("body_topk_q75_depth" in r for r in recs) else None,
+                    "mean_k_deep_cos_drift": round(float(np.mean([r["k_deep_cos_drift"] for r in recs if "k_deep_cos_drift" in r])), 5) if any("k_deep_cos_drift" in r for r in recs) else None,
                     "exact_sparse_diag": tel_snap.get("exact_sparse_diag"),
+                    "drift_monitor": tel_snap.get("drift_monitor"),
                 }
 
             row_out = {

@@ -1,8 +1,8 @@
 # Hướng Dẫn Bàn Giao Toàn Bộ Dự Án: `ZeroState-V1` (Stateless Hybrid Paged Caching cho `vLLM V1`)
 
-> **Tài liệu khởi đầu cho cộng tác viên mới (`README.md` — Private GitHub Repo `NgTienDat25/zerostate-v1-vllm`)**
-> Gói zip này chứa **100% ngữ cảnh, báo cáo, mã nguồn sạch, kiểm thử tự động, dữ liệu raw JSON/log thực nghiệm GPU thật, và kế hoạch mở rộng H100** của dự án nghiên cứu hướng tới hội nghị hạng A* (**OSDI / SOSP / MLSys / ICML**).
-> Toàn bộ gói đã được quét bảo mật (**0 token/API key rò rỉ**), lọc bỏ toàn bộ rác tạm (`__pycache__`, `.pyc`, `vllm_v1_pkg` 195 MiB, thư mục stage), và đối chiếu `0.00` sai lệch phiên mã với raw JSON gốc.
+> **Tài liệu khởi đầu cho cộng tác viên (`README.md` — Private GitHub Repo `NgTienDat25/zerostate-v1-vllm`)**
+> Kho mã nguồn này chứa **100% ngữ cảnh, báo cáo, mã nguồn sạch, kiểm thử tự động, dữ liệu raw JSON/log thực nghiệm GPU thật (`R4 v6` + `R5A/R5B/R5C`), và kế hoạch mở rộng H100** của dự án nghiên cứu hướng tới hội nghị hạng A* (**OSDI / SOSP / MLSys / ICML**).
+> Toàn bộ repo đã được quét bảo mật (**0 token/API key rò rỉ**), lọc bỏ toàn bộ rác tạm (`__pycache__`, `.pyc`, `vllm_v1_pkg` 195 MiB, thư mục stage), và đối chiếu `0.00` sai lệch phiên mã với raw JSON gốc.
 
 ---
 
@@ -41,13 +41,14 @@ Mọi thí nghiệm đến nay đều chạy **100% miễn phí trên Kaggle `2�
 
 | Hạng mục kiểm chứng | Nguồn raw JSON | Kết quả chính đã xác thực |
 |---|---|---|
-| **Live `vLLM 0.35.0` Single-Binary (`F1` Capacity & Parity)** | `03_ACTIVE_RESULTS_V35_AND_V3/r4_single_binary_fused_v5/` | `granite-1b`: **`3.74×`** KV cap (`1,049,920` vs `280,631`), `0.7935%` cent, `KL=1e-8`; `granite-micro`: **`4.20×`** (`604,464` vs `144,062`), `0.8057%` cent, `KL=0.0`; `0` hook err, `0` RAG leak (`16,344=16,344`), `0` CoW leak (`2,024=2,024` & `2,004=2,004`). |
-| **Live `vLLM 0.35.0` Single-Binary (`F2` Fidelity, `n=24`)** | `03_ACTIVE_RESULTS_V35_AND_V3/r4_single_binary_fused_v5/` | `#51250` & `#45238`: **`100.00% EM`** (vs `W=0` `4.17%–25%`); `reordered_rag_4k`: **`95.83%`** (`1B`) & **`100.00%`** (`micro`) (vs `W=0` `0%–8.3%`); `long_exact`: **`91.67%` (`100%` Stock)** (`1B`) & **`58.33%` (`77.8%` Stock)** (`micro`). |
-| **Live `vLLM 0.35.0` Continuous Batching (`F3` TTFT & QPS)** | `03_ACTIVE_RESULTS_V35_AND_V3/r4_single_binary_fused_v5/` | `reordered_rag_4k` (`λ ∈ {1,2,4}`): hit `0–3.6% → 98.8%`, live TTFT **`1.80×–9.42×`** (đỉnh `3.91×` `1B` / **`9.42×` `micro`** tại `λ=1`), QPS **`1.321×–3.240×`** (đỉnh **`2.99×` / `3.24×`** tại `λ=4`), `0` preemption. |
+| **Live `vLLM 0.35.0` Single-Binary (`R4 v6` — `F1` Capacity & Parity)** | `03_ACTIVE_RESULTS_V35_AND_V3/r4_single_binary_fused_v6/` | `granite-1b`: **`3.73×`** KV cap (`1,045,856` vs `280,631`), `0.7935%` cent, `KL=1e-8`; `granite-micro`: **`4.17×`** (`600,400` vs `144,062`), `0.8057%` cent, `KL=0.0`; `0` hook err, `0` RAG leak, `0` CoW leak (`2,218=2,218` & `2,042=2,042`, `0` fallback). |
+| **Live `vLLM 0.35.0` Single-Binary (`R4 v6` — `F2` Fidelity, `n=24`)** | `03_ACTIVE_RESULTS_V35_AND_V3/r4_single_binary_fused_v6/` | `#51250` & `#45238`: **`100.00% EM`**; `reordered_rag_4k`: **`95.83%`** (`1B`) & **`100.00%`** (`micro`); `long_exact`: **`100.00%` (`24/24 = 109.1%` Stock!)** trên `1B` (`mean r=0.1645`) & **`70.83%` (`17/24 = 94.4%` Stock!, `+12.5 pp` vs `v5` tại `r=0.15`!)** trên `micro`. |
+| **Live `vLLM 0.35.0` Continuous Batching (`R4 v6` — `F3` TTFT & QPS)** | `03_ACTIVE_RESULTS_V35_AND_V3/r4_single_binary_fused_v6/` | `reordered_rag_4k` (`λ ∈ {1,2,4}`): hit `0–3.6% → 98.8%`, live TTFT **`1.67×–10.40×`** (đỉnh **`3.97×`** `1B` tại `λ=4` / **`10.40×`** `micro` tại `λ=1`), QPS **`1.259×–3.311×`** (đỉnh **`2.867×` / `3.311×`** tại `λ=4`), `0` preemption. |
+| **Giải mã Residual Drift (`R5A/R5B/R5C`: `r`-sweep, `Qwen3.5`, LongBench-60)** | `03_ACTIVE_RESULTS_V35_AND_V3/r5{a,b,c}_*/` | **`Qwen3.5-4B` (`Partial-RoPE 64`) = `100.0%` mọi `r ∈ [0.15, 0.30]`** (`KL=1.3e-7`); **Official LongBench-60 (`20 2Wiki + 20 Hotpot + 20 MuSiQue`):** `micro` đạt **`99.23%` Full** tại `r=0.15` (`k15=0.0172`), `1B` tăng mượt `84.1% → 91.3% (r=0.20) → 93.3% (r=0.25)` khi `k15` giảm `0.0323 → 0.0184`; online `k15_cos_drift` đạt AUROC `0.85–0.88` (4K) & `0.60–0.64` (LongBench-60). |
 | **Chẩn đoán nhân quả 11 nhánh (`NoPE Co-Drift` & `Warm-L5`)** | `03_ACTIVE_RESULTS_V35_AND_V3/r4_diag_long_exact_causal/` | `A2` (Oracle header, read-only KV) = `50.0%` (`doc4..9 = 0/12`) → `A7a` (Oracle + 15% KV refresh) = **`95.83%` (`23/24`)** trên `1B`; `A4` (`Warm-L5`) = **`1.00/1.00`** header recall cả 2 model. |
 | **Official LongBench + RULER-8K (`N=315×2=630`, deconfounded)** | `03_ACTIVE_RESULTS_V35_AND_V3/r3b_scaleup_*` | `Granite`: **`99.74%` Oracle** (`62.01%`); `Qwen3.5`: **#1/8 non-Oracle (`74.43%`, `94.65%` Oracle)**, thắng công bằng `LinearKV` (cả anchored & unanchored), `CacheBlend`, `HYPIC`, `Tail-Replay + QBudget` (`+7.39 pp, p=0.0254`). |
 | **PCIe Dual-Stream Overlap & Scaling Law (`n=50` OOS)** | `03_ACTIVE_RESULTS_V35_AND_V3/r3d_p2_*`, `r2c_falcon_lyapunov_v4/` | **`93.3%–99.2%`** hardware DMA overlap trên 2 CUDA stream; Lyapunov `O(r)` vs `O(√r)` `p < 10⁻¹²` (`R² = 0.9979` vs `0.9850`). |
-| **Modal H100 80GB Readiness (`F4`, `$0` CPU Dry-Run)** | `03_ACTIVE_RESULTS_V35_AND_V3/modal_p2_h100_dry_run_check.json` | **13/13** CPU unit test `zerostate_v1_fused.py` + **6/6** `--dry-run` `modal_p2_h100_runner.py` (cả Granite Mamba-2, Qwen3.5 GDN & Nemotron-Nano-9B-v2 `27` Mamba-2 layers). |
+| **Modal H100 80GB Readiness (`F4`, `$0` CPU Dry-Run)** | `03_ACTIVE_RESULTS_V35_AND_V3/modal_p2_h100_dry_run_check.json` | **14/14** CPU unit test `zerostate_v1_fused.py` + **6/6** `--dry-run` `modal_p2_h100_runner.py` (cả Granite Mamba-2, Qwen3.5 GDN & Nemotron-Nano-9B-v2 `27` Mamba-2 layers). |
 
 ---
 
@@ -80,7 +81,7 @@ ZeroState_V1_vLLM_Handoff/
 Yêu cầu: Python 3.10+ có `torch` và `numpy` (chỉ cần CPU, không cần GPU hay `vllm` cài sẵn):
 
 ```bash
-# 1. Chạy toàn bộ 13 suite unit-test lõi Single-Binary (Granite Mamba-2 + Qwen3.5 GDN + CoW-15% + Warm-L5):
+# 1. Chạy toàn bộ 14 suite unit-test lõi Single-Binary (Granite Mamba-2 + Qwen3.5 GDN + Stratified-256 + CoW + Drift Monitor):
 python -W error::SyntaxWarning 02_ACTIVE_CODE_ZEROSTATE_V1/zerostate_v1_fused.py --selftest
 
 # 2. Chạy kiểm tra khô runner Kaggle R4 trên CPU:
@@ -89,10 +90,13 @@ NB_CPU_SELFTEST=1 python -W error::SyntaxWarning 02_ACTIVE_CODE_ZEROSTATE_V1/r4_
 # 3. Chạy 6/6 kiểm tra khô Modal H100 trên CPU ($0 cloud, KHÔNG gọi Modal thật):
 python -W error::SyntaxWarning 02_ACTIVE_CODE_ZEROSTATE_V1/modal_p2_h100_runner.py --dry-run
 
-# 4. Tái sinh toàn bộ bảng V3.5 trực tiếp từ raw JSON R4 v5 (0.00 sai lệch):
+# 4. Tái sinh toàn bộ bảng V3.5 (F1-F5C) trực tiếp từ raw JSON R4 v6 + R5A/B/C (0.00 sai lệch):
 python 02_ACTIVE_CODE_ZEROSTATE_V1/generate_v35_tables_from_json.py \
-  --r4-json 03_ACTIVE_RESULTS_V35_AND_V3/r4_single_binary_fused_v5/r4_single_binary_vllm_fused_results.json \
+  --r4-json 03_ACTIVE_RESULTS_V35_AND_V3/r4_single_binary_fused_v6/r4_single_binary_vllm_fused_results.json \
   --dry-run-json 03_ACTIVE_RESULTS_V35_AND_V3/modal_p2_h100_dry_run_check.json \
+  --r5a-json 03_ACTIVE_RESULTS_V35_AND_V3/r5a_micro_r_sweep_drift_monitor/r5a_micro_r_sweep_and_drift_monitor_results.json \
+  --r5b-json 03_ACTIVE_RESULTS_V35_AND_V3/r5b_qwen35_gdn_longbench_sweep/r5b_qwen35_gdn_and_longbench_results.json \
+  --r5c-json 03_ACTIVE_RESULTS_V35_AND_V3/r5c_longbench60_drift_monitor/r5c_longbench60_and_drift_monitor_results.json \
   --out-md v35_tables_reproduced.md
 ```
 
@@ -103,7 +107,7 @@ python 02_ACTIVE_CODE_ZEROSTATE_V1/generate_v35_tables_from_json.py \
 1. **Chạy Pha 2 trên `1× H100 80GB` (`~6 giờ`, `~$19–$24` trên Modal):**
    - Bật `enforce_eager=False` (**Piecewise CUDA Graphs + FlashAttention-2/3**) để xóa sàn eager T4 `135 ms`, kiểm chứng decode `>=32` token vượt biên block 16 với `CoW-15%`.
    - Chạy live `vLLM 0.35.0` trên **`Qwen3.5-4B`**, **`Qwen3.5-9B`** (GDN + Partial RoPE `0.296%` KV) và **`Nemotron-Nano-9B-v2`** (`27` Mamba-2 layers).
-   - Bổ sung bài tải **đa-tenant làm tràn KV của Stock** để chứng minh lợi thế TTFT/QPS của `3.74×–4.20×` KV capacity ngay trên exact-prefix (không chỉ trên `reordered_rag_4k`), và gộp batch cho recovery sparse ở `λ=4+`.
-   - Khảo sát biên `r ∈ {0.20, 0.25}` cho `granite-4.0-h-micro` (`head_dim=64` NoPE, hiện `doc0..4 = 14/14`, `doc5..9 = 0/10` ở `r=0.15`) đối chiếu với `Qwen3.5` partial-RoPE.
+   - Bổ sung bài tải **đa-tenant làm tràn KV của Stock** để chứng minh lợi thế TTFT/QPS của `3.73×–4.17×` KV capacity ngay trên exact-prefix (không chỉ trên `reordered_rag_4k`), và gộp batch cho recovery sparse ở `λ=4+`.
+   - *(ĐÃ HOÀN THÀNH TRÊN T4 qua `R5A/R5B/R5C` + `R4 v6`!)* Đã quét đủ `r ∈ [0.10, 0.50]` trên Granite-micro/1B (`2.7K`, `4K`, LongBench-60), chứng minh `Qwen3.5-4B` Partial-RoPE đạt `100.0%` mọi mức `r`, và hợp nhất `Stratified-256 + CoW + Online K_deep Drift Monitor` đẩy `granite-micro` live lên `70.83% (94.4% Stock)` và `granite-1b` live lên `100.00% (24/24)`. Trên H100 Pha 2 có thể mở rộng bộ kiểm chứng này lên `16K–32K` và kiểm tra closed-loop EMA guard dựa trên `k_deep_cos_drift > 0.022`.
 2. **Tích hợp `KVConnectorBase_V1` / `LMCache` PCIe Gen5 end-to-end** (tách rõ microbenchmark H2D vs serving thật) + **mở rộng Official LongBench & NVIDIA RULER lên `16K–32K`**.
 3. **Viết bản thảo LaTeX bài báo** (dùng số liệu đã khóa `0.00` sai lệch từ `03_ACTIVE_RESULTS_V35_AND_V3/v35_autogen_tables.md` & `MASTER_AGGREGATED_TABLES.json`, tuân thủ chặt các giới hạn minh bạch đã ghi trong `V3` & `V3.5`).
